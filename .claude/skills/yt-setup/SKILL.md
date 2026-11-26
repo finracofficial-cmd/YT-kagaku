@@ -43,7 +43,7 @@ npm exec --no -- hypit auth login hypihub.default
 
 ## 4. ナレーターの声（初回のみ・有料 数件）
 
-1. `channel/config.yaml` の `voice.design_description` と `sample_line` をオーナーと確認（キャラクター設定）。
+1. `channel/config.yaml` の `voice.design_description` と `sample_line` をオーナーと確認（町工場の職人のキャラクター）。
 2. `python3 tools/ep.py voice-design --n 3` → 有料件数が出て止まる → 承認後 `--yes` で再実行。
 3. 候補 `channel/voice/candidates/*.wav` をオーナーに渡して試聴してもらう（SendUserFile）。
 4. 選ばれたものを `python3 tools/ep.py voice-accept channel/voice/candidates/<file>.wav`。

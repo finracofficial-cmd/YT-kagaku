@@ -1,99 +1,115 @@
 # episode.yaml の完全な例（チャンネル紹介動画）。書き方は channel/style/storyboard-guide.md
-# 本編ではこの10倍ほどの長さ（導入＋9章・約100シーン）になる。
+# 本編はこの約10倍（21〜22分・約110シーン）で、構造は references/channel/STRUCTURE.md に従う。
 slug: 00-trailer
-title: ニッポン技術の授業へようこそ
-next: 第1回の授業（テーマは近日公開）
+title: 日本の技術を、町工場の目で…ニッポン技術の最前線へようこそ
+next: 第1回（テーマは近日公開）
 
 chapters:
-  - title: null                     # 導入は見出しなし
+  # ---- フック＋自己紹介と約束（見出しなし）
+  - title: null
     scenes:
-      - text: 日本のどこかの小さな町で、今日も、世界でまだ誰も作ったことのないものが作られています。
+      - text: 日本のどこかの町で、今日も、世界でまだ誰も作ったことのないものが作られています。
         visual:
           type: photo
           prompt: >-
-            Early morning in a small Japanese coastal town, a modern low-rise factory building
-            beside rice fields, soft mist over green hills, a quiet two-lane road leading to the gate.
-          motion: push-in
+            Aerial view at early morning of a small Japanese coastal town, a new low-rise factory
+            beside rice fields, soft mist over green hills, a two-lane road leading to the gate.
           label: 日本の地方の工場（イメージ）
-      - text: ニュースでは「世界初」という言葉をよく見かけます。けれど、それが本当にすごいことなのか、私たちの暮らしにいつ届くのか、なかなかわかりません。
+      - text: ただし、それはテレビで派手に紹介されるものではありません。小さな部品や、白い粉や、薄い板です。
         visual:
           type: photo
           prompt: >-
-            An older Japanese man seen from behind, reading a folded newspaper at a wooden kitchen
-            table by a window, morning light, a cup of green tea, warm and quiet home interior.
-      - text: このチャンネルでは、日本の会社や大学が生んだ新しい技術を、授業のように、ひとつずつ解説していきます。
-        visual: {type: place, name: 日本の新技術, sub: 毎回ひとつを深く}
-      - text: 毎回、3つの問いに答えます。
+            Close-up of a gloved hand holding a thin polished crystal wafer under clean-room lighting,
+            shallow depth of field, cool white and soft blue tones.
+          frame: true
+      - text: 私は東京・大田区の町工場で四十五年、旋盤で金属を削ってきました。
+        visual:
+          type: map
+          pref: 東京都
+          name: 大田区
+          sub: 東京都
+      - text: 工場では、こう教わりました。一個うまく削るのは腕。千個そろえて削れて、はじめて技術だ。
+        visual:
+          type: photo
+          prompt: >-
+            An old metal lathe in a small Tokyo machine shop, metal shavings curling from the cutting tool,
+            warm tungsten light, a worker's hands seen from the side, no face visible.
+          headline: {text: 千個そろえて、はじめて技術}
+      - text: このチャンネルでは、日本の会社が生んだ新しい技術を、毎回ひとつずつお話しします。
         visual:
           type: bullets
-          title: 今日の3つの問い
-          items:
-            - どこの誰が、どこで作っているのか
-            - なぜ今まで作れなかったのか
-            - いつ、いくらで私たちに届くのか
+          title: 毎回、必ずお伝えすること
+          items: [会社の名前, 作っている場所, 今どこまで来ているか]
 
-  - title: 黒板の時間
+  # ---- 本編の章（見出しあり）
+  - title: 弱点と疑問
     scenes:
-      - text: 黒板の時間。むずかしい仕組みは、身近なたとえに置き換えて説明します。
+      - text: 弱点と疑問。いい話ばかりではありません。理論上の数字と、実際に作れた数字は、きちんと分けてお話しします。
         visual: {type: title}
-      - text: たとえば、電気を止めておく部品は、川の水をせき止める堤防のようなものです。堤防が高いほど、たくさんの水を支えられます。
-        visual:
-          type: board
-          title: 半導体は「電気の堤防」
-          lines: [堤防の高さ ＝ 耐えられる電圧, 高い堤防 ＝ 大きな電気を扱える]
-      - text: 数字は、グラフで比べます。ここ、テストに出しますよ。
-        visual:
-          type: bars
-          title: たとえば、こんなふうに比べます
-          unit: 倍
-          items:
-            - {label: いまの材料, value: 1, display: 1}
-            - {label: 新しい材料, value: 3, display: 3倍}
-          highlight: 1
-          note: ※説明用の例です
-
-  - title: 弱点と課題
-    scenes:
-      - text: 弱点と課題。いいことばかりではありません。理論上の数字と、実際に作れた数字は、きちんと分けてお話しします。
-        visual: {type: title}
-      - text: 研究室でひとつ作れることと、工場で毎日同じものを作れることは、まったく別の話だからです。
+      - text: 研究室でひとつ作れることと、工場で毎日同じものを作れることは、まったく別の仕事だからです。
         visual:
           type: compare
-          left: {title: 研究室, items: [ひとつ作れた, 条件をそろえて測定]}
+          left: {title: 研究室, items: [ひとつ作れた, 条件をそろえて測った]}
           right: {title: 工場, items: [毎日同じ品質で, 安く大量に]}
-      - text: いつ、いくらで手に入るのか。発表されていないことは、発表されていないと、正直にお伝えします。
+
+  - title: いつ買えて、いくらなのか
+    scenes:
+      - text: いつ買えて、いくらなのか。発表されていないことは、発表されていないと、正直にお伝えします。
+        visual: {type: title}
+      - text: 研究、試作、量産、そして製品。今どの段階にあるのかを、毎回はっきりさせます。
         visual:
           type: timeline
-          title: いつ届くのか
+          title: 今どこまで来ているか
           items:
             - {when: 研究, text: 世界初の成功}
             - {when: 試作, text: 工場で試す}
             - {when: 量産, text: 毎日つくる}
             - {when: 製品, text: 私たちの手に}
           now: 1
-
-  - title: 実用化の通信簿
-    scenes:
-      - text: 実用化の通信簿。授業の最後には、その技術に通信簿をつけます。
-        visual: {type: title}
-      - text: 性能、量産、値段、時期、そして世界での立ち位置。この5つを、星の数で採点します。
+      - text: 数字は、比べてお見せします。何倍なのか、何年先なのか。
         visual:
-          type: reportcard
+          type: bars
+          title: 比べてお見せします
+          unit: 倍
           items:
-            - {label: 性能, stars: 5, comment: 理論上の実力}
-            - {label: 量産, stars: 3, comment: 工場で毎日作れるか}
-            - {label: 値段, stars: 2, comment: 私たちが買える値段か}
-            - {label: 時期, stars: 3, comment: いつ届くのか}
-            - {label: 世界での立ち位置, stars: 4, comment: 海外と比べてどうか}
-          note: ※採点の例です
-      - text: そして毎回、みなさんに宿題を出します。答えは、コメント欄で教えてください。
-        visual: {type: question, text: 日本の技術で、いちばん気になる分野は？, choices: [電池・エネルギー, 素材・半導体]}
-      - text: 案内役は、高校で物理を38年教えてきた、私、[[早瀬理一郎|はやせりいちろう]]です。
-        visual: {type: person, name: 早瀬 理一郎, role: 元・高校物理教師, org: 案内役（架空のキャラクター）}
-      - text: ニッポン技術の授業、今日はここまで。また次の授業でお会いしましょう。
+            - {label: いまの材料, value: 1, display: "1"}
+            - {label: 新しい材料, value: 3, display: 3倍}
+          note: ※説明用の例です
+
+  - title: では世界は
+    scenes:
+      - text: では世界は。毎回、最後に、日本がこの競争のどこにいるのかをお話しします。
+        visual: {type: title}
+      - text: 中国、アメリカ、ヨーロッパ。材料と工場をどこが持っているのかが、そのまま国の強さになる時代です。
         visual:
           type: photo
           prompt: >-
-            An empty Japanese high school physics classroom at golden hour, a green chalkboard with
-            faint erased chalk marks, wooden desks, sunlight through tall windows, nostalgic and warm.
+            A large container port at dusk with cranes and stacked shipping containers, ships at the quay,
+            orange sky reflected on calm water.
+          panel:
+            title: 毎回くらべる相手
+            items: [中国, アメリカ, ヨーロッパ, 日本の国内のライバル]
+
+  # ---- 答えと CTA（見出しなし）
+  - title: null
+    scenes:
+      - text: 案内役は、私、[[松本健三|まつもとけんぞう]]です。もちろん、物語を伝えるための架空の職人です。
+        visual:
+          type: photo
+          prompt: >-
+            Interior of a quiet small machine shop after work hours, rows of lathes and milling machines,
+            neatly arranged tools on a wooden bench, soft evening light through a window.
+          name: {name: 松本 健三, role: 旋盤職人（架空の語り手）}
+      - text: さて、皆さんにお聞きします。日本の技術で、いちばん気になるのは、電池ですか、それとも半導体ですか。一言でコメントに書いてください。
+        visual:
+          type: number
+          value: "?"
+          label: 電池か、半導体か
+          sub: コメントで教えてください
+      - text: ニッポン技術の最前線でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+        visual:
+          type: photo
+          prompt: >-
+            Wide view of a Japanese industrial waterfront at golden hour, a modern factory and calm sea,
+            mountains in the distance, warm and hopeful mood.
           motion: pull-out

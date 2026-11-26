@@ -53,9 +53,11 @@ argument-hint: "<slug> [animatic|voice|images|final|thumb|all]"
 
 ## 5. サムネイル・概要欄
 
-1. `python3 tools/ep.py thumbnail $0`（背景画像の生成は有料1件 → 承認後 `--yes`）→ `youtube/thumbnail.png` を見て確認。
+1. `python3 tools/ep.py thumbnail $0`（背景画像の生成は有料1件 → 承認後 `--yes`）→ `youtube/thumbnail.png` を見て確認
+   （日の丸・主役・現地の風景が入っているか、2行の文字が読めるか）。
    文字が読みにくければ meta.yaml の line1/line2 を短くし、`python3 tools/ep.py thumbnail $0` を再実行（背景は再利用）。
-2. `python3 tools/ep.py youtube $0` → title.txt / description.txt（実際のチャプター時刻入り）/ tags.txt / transcript.txt。
+2. `python3 tools/ep.py youtube $0` → title.txt / description.txt / tags.txt / transcript.txt
+   （チャプターは config の publish.chapters が true のときだけ、実際の音声の長さから入る）。
 
 ## 完了
 

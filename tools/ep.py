@@ -44,7 +44,7 @@ import cards  # noqa: E402
 
 HYPIT = ["npm", "exec", "--no", "--", "hypit"]
 PHOTO = "photo"
-CARD_TYPES = set(cards.RENDERERS) - {"label", "endcard"}
+CARD_TYPES = set(cards.RENDERERS) - {"label", "endcard", *cards.OVERLAYS}
 MOTIONS = ["push-in", "pan-left", "pull-out", "pan-right"]
 READING_RE = re.compile(r"\[\[([^\[\]|]+)\|([^\[\]]+)\]\]")
 FACTREF_RE = re.compile(r"〔[^〕]*〕")
@@ -214,6 +214,7 @@ class Episode:
             raise EpError("chapters がありません")
         self.chapters = []
         self.scenes = []
+        self.uses_map = False
         self.images = {}   # id -> prompt
         self.cards = {}    # id -> (type, params, ctx)
         seen_vo = {}
@@ -245,18 +246,35 @@ class Episode:
                         iid = "img-" + h8(self.image_model, self.image_res, full)
                         self.images[iid] = full
                         scene["image"] = iid
+                    scene["framed"] = bool(vis.get("frame"))
+                    kinds = [k for k in cards.OVERLAYS if vis.get(k)]
+                    if len(kinds) > 1:
+                        raise EpError(f"{sid}: 重ね文字（headline/panel/name）は1シーンに1つまで: {kinds}")
+                    if kinds:
+                        k = kinds[0]
+                        params = vis[k] if isinstance(vis[k], dict) else {"text": vis[k]} if k == "headline" else {}
+                        for req in cards.REQUIRED.get(k, []):
+                            if req not in params:
+                                raise EpError(f"{sid}: {k} には {req} が必要です")
+                        scene["overlay"] = self._card(k, params)
                 elif vtype in CARD_TYPES:
-                    params = {k: v for k, v in vis.items() if k not in ("type", "label", "motion")}
+                    params = {k: v for k, v in vis.items() if k not in ("type", "motion")}
                     if vtype == "title":
                         params.setdefault("title", title or "")
-                        params.setdefault("kicker", f"第{ci - 1}章" if ci > 1 else "")
+                    if vtype == "map":
+                        prefs = params["pref"] if isinstance(params.get("pref"), list) else [params.get("pref")]
+                        try:
+                            [cards.pref_id(x) for x in prefs]
+                        except ValueError as e:
+                            raise EpError(f"{sid}: {e}")
+                        self.uses_map = True
                     for req in cards.REQUIRED.get(vtype, []):
                         if req not in params:
                             raise EpError(f"{sid}: {vtype} には {req} が必要です")
                     scene["card"] = self._card(vtype, params)
                 else:
                     raise EpError(f"{sid}: 未知の visual.type={vtype}")
-                if vis.get("label"):
+                if vtype == PHOTO and vis.get("label"):
                     scene["label"] = self._card("label", {"text": vis["label"]})
                 ch_scenes.append(scene)
                 self.scenes.append(scene)
@@ -299,7 +317,8 @@ class Episode:
 def write_cards(ep: Episode, force=False) -> int:
     cdir = ep.dir / "cards"
     cdir.mkdir(parents=True, exist_ok=True)
-    ctx = {"node_modules_rel": cards.node_modules_rel(str(cdir), str(ROOT)), "channel": ep.channel}
+    ctx = {"node_modules_rel": cards.node_modules_rel(str(cdir), str(ROOT)), "channel": ep.channel,
+           "project_root": str(ROOT)}
     wanted = set()
     for cid, (ctype, params) in ep.cards.items():
         wanted.add(cid)
@@ -362,6 +381,7 @@ def motion_xml(xf: int) -> str:
         m("pan-right", [f'at="start" scale="1.12" x="-60" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.12" x="-54" opacity="1"', 'at="end" scale="1.12" x="60" opacity="1"']),
         m("still", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1" opacity="1"', 'at="end" scale="1" opacity="1"']),
         m("card-in", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.003" opacity="1"', 'at="end" scale="1.035" opacity="1"']),
+        m("inset-in", [f'at="start" scale="0.96" opacity="0" easing="ease-out"', f'at="{xf + 6}f" scale="1" opacity="1"', 'at="end" scale="1.03" opacity="1"']),
         m("overlay-in", ['at="start" opacity="0"', f'at="{xf + 8}f" opacity="0" easing="ease-out"', f'at="{xf + 20}f" opacity="1"', 'at="end" opacity="1"']),
     ])
 
@@ -503,33 +523,47 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     a(motion_xml(xf))
     a("")
     # Picture
+    # 同じ Window を1つの Track に2回置けないので、重ねるものは役割ごとに別 Track にする
+    a('  <space:Frame id="pip-frame" within={canvas.bounds} left="16%" top="13%" right="84%" bottom="87%"/>')
     a('  <visual:Track id="picture" timeline={program.timeline}>')
     mi = 0
-    overlays = []
+    extra = {"inset": [], "overlays": [], "labels": []}
     for i, s in enumerate(ep.scenes):
-        z = 100 + 2 * i
+        z = 100 + 4 * i
+        w = win[s["id"]]
         if s["type"] == PHOTO:
             motion = s["visual"].get("motion")
             if motion not in MOTIONS + ["still"]:
                 motion = MOTIONS[mi % len(MOTIONS)]
                 mi += 1
             src = f'image={{{s["image"]}.image}}'
+            if s.get("framed"):
+                a(f'    <visual:Clip id="c-{s["id"]}" {src} extent={{wide}} during={{{w}}} frame={{canvas.bounds}} '
+                  f'z="{z}" fit="cover" treatment={{look.visual.pip-bg}} motion={{push-in}}/>')
+                extra["inset"].append(f'    <visual:Clip id="i-{s["id"]}" {src} extent={{wide}} during={{{w}}} frame={{pip-frame}} '
+                                      f'z="{z + 1}" fit="cover" treatment={{look.visual.pip-inset}} motion={{inset-in}}/>')
+            else:
+                a(f'    <visual:Clip id="c-{s["id"]}" {src} extent={{wide}} during={{{w}}} '
+                  f'frame={{canvas.bounds}} z="{z}" fit="cover" motion={{{motion}}}/>')
         else:
-            motion = "card-in"
-            src = f'image={{{s["card"]}}}'
-        a(f'    <visual:Clip id="c-{s["id"]}" {src} extent={{wide}} during={{{win[s["id"]]}}} '
-          f'frame={{canvas.bounds}} z="{z}" fit="cover" motion={{{motion}}}/>')
+            a(f'    <visual:Clip id="c-{s["id"]}" image={{{s["card"]}}} extent={{wide}} during={{{w}}} '
+              f'frame={{canvas.bounds}} z="{z}" fit="cover" motion={{card-in}}/>')
+        if s.get("overlay"):
+            extra["overlays"].append(f'    <visual:Clip id="o-{s["id"]}" image={{{s["overlay"]}}} extent={{wide}} during={{{w}}} '
+                                     f'frame={{canvas.bounds}} z="{z + 2}" fit="cover" motion={{overlay-in}}/>')
         if s.get("label"):
-            # 同じ Window を1つの Track に2回置けないので、ラベルは別 Track
-            overlays.append(f'    <visual:Clip id="l-{s["id"]}" image={{{s["label"]}}} extent={{wide}} during={{{win[s["id"]]}}} '
-                            f'frame={{canvas.bounds}} z="{z + 1}" fit="cover" motion={{overlay-in}}/>')
+            extra["labels"].append(f'    <visual:Clip id="l-{s["id"]}" image={{{s["label"]}}} extent={{wide}} during={{{w}}} '
+                                   f'frame={{canvas.bounds}} z="{z + 3}" fit="cover" motion={{overlay-in}}/>')
     a(f'    <visual:Clip id="c-endcard" image={{{ep.endcard}}} extent={{wide}} during={{program.outro}} '
-      f'frame={{canvas.bounds}} z="{100 + 2 * len(ep.scenes) + 10}" fit="cover" motion={{card-in}}/>')
+      f'frame={{canvas.bounds}} z="{100 + 4 * len(ep.scenes) + 10}" fit="cover" motion={{card-in}}/>')
     a("  </visual:Track>")
-    if overlays:
-        a('  <visual:Track id="overlays" timeline={program.timeline}>')
-        L.extend(overlays)
-        a("  </visual:Track>")
+    tracks = ["picture"]
+    for name in ("inset", "overlays", "labels"):
+        if extra[name]:
+            a(f'  <visual:Track id="{name}" timeline={{program.timeline}}>')
+            L.extend(extra[name])
+            a("  </visual:Track>")
+            tracks.append(name)
     # Sound
     bgm = ROOT / cfg["audio"].get("bgm", "")
     has_bgm = bool(cfg["audio"].get("bgm")) and bgm.is_file()
@@ -546,9 +580,8 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     a("  </audio:Track>")
     a("")
     a('  <film:Film id="main" canvas={canvas.canvas} timeline={program.timeline} appearance={look.film.main}>')
-    a("    <film:Track source={picture.visual}/>")
-    if overlays:
-        a("    <film:Track source={overlays.visual}/>")
+    for name in tracks:
+        a(f"    <film:Track source={{{name}.visual}}/>")
     a("    <film:Track source={mix.audio}/>")
     a("  </film:Film>")
     a('  <html:Video id="final" composition={main.composition} timeline={program.timeline}/>')
@@ -578,7 +611,9 @@ def build_thumb_svml(ep: Episode, prompt: str) -> str:
 
 LOOK_SVS = """<?svml using="@hypit/recipe@1"?>
 <sheet version="1">
-  film.main { background: #101814; }
+  film.main { background: #081629; }
+  visual.pip-bg { blur: 26; brightness: 0.45; }
+  visual.pip-inset { border-width: 8; border-style: solid; border-color: "#ffffff"; }
 </sheet>
 """
 
@@ -728,15 +763,15 @@ def cmd_lint(args):
             warns.append(f"{s['id']}: 英字があります。読みを [[表記|よみ]] で指定してください: {re.findall(r'[A-Za-z][A-Za-z0-9]+', s['spoken'])[:4]}")
         if re.search(r"[%％→＝=/／]", s["spoken"]):
             warns.append(f"{s['id']}: 記号（% → = / など）は読み上げで不自然になりやすい")
-    for ch in ep.chapters[1:]:
-        if ch["scenes"][0]["type"] != "title":
+    for ch in ep.chapters:
+        if ch["title"] and ch["scenes"][0]["type"] != "title":
             warns.append(f"{ch['seg']}: 最初のシーンは type: title にしてください")
     photos = sum(1 for s in ep.scenes if s["type"] == PHOTO)
     est = sum(ep.est_seconds(len(c["speech"])) for c in ep.chapters) + ep.gap * (len(ep.chapters) - 1) + ep.outro
     print(f"章 {len(ep.chapters)} / シーン {len(ep.scenes)}（写真 {photos}・カード {len(ep.scenes) - photos}）"
           f" / 生成画像 {len(ep.images)}枚 / ナレーション {total}字 / 推定尺 {int(est // 60)}分{int(est % 60):02d}秒")
     for ch in ep.chapters:
-        print(f"  {ch['seg']} {ch['title'] or '導入':<14} {len(ch['speech']):>5}字  {len(ch['scenes']):>3}シーン  ~{ep.est_seconds(len(ch['speech'])):.0f}秒")
+        print(f"  {ch['seg']} {ch['title'] or '（見出しなし）':<14} {len(ch['speech']):>5}字  {len(ch['scenes']):>3}シーン  ~{ep.est_seconds(len(ch['speech'])):.0f}秒")
     if warns:
         print(f"\n注意 {len(warns)}件:")
         for w in warns:
@@ -1027,7 +1062,7 @@ def compose_thumbnail(slug: str):
     tdir = d / "build" / "thumb"
     tdir.mkdir(parents=True, exist_ok=True)
     ctx = {"node_modules_rel": cards.node_modules_rel(str(tdir), str(ROOT)), "channel": ""}
-    html_text = cards.thumbnail_html(rel(bg, tdir), th.get("line1", ""), th.get("line2", ""), th.get("badge", ""), ctx)
+    html_text = cards.thumbnail_html(rel(bg, tdir), th.get("line1", ""), th.get("line2", ""), ctx)
     (tdir / "thumbnail.html").write_text(html_text, encoding="utf-8")
     run(HYPIT + ["capture", "run", "tools/capture-cards.mjs", "--", rel(tdir, ROOT), "--force"])
     shutil.copy(tdir / "thumbnail.png", d / "youtube" / "thumbnail.png")
@@ -1068,16 +1103,25 @@ def cmd_youtube(args):
     meta = load_meta(args.slug)
     if not meta.get("title"):
         raise EpError("youtube/meta.yaml の title が空です（/yt-meta で作成）")
+    cfg = load_config()
     lines = []
-    for t, ch in chapter_starts(args.slug):
-        lines.append(f"{fmt_ts(t)} {ch['title'] or meta.get('intro_chapter', 'はじめに')}")
-    desc = (meta.get("description") or "").replace("{{CHAPTERS}}", "\n".join(lines))
+    for i, (t, ch) in enumerate(chapter_starts(args.slug)):
+        if i == 0:
+            lines.append(f"0:00 {ch['title'] or meta.get('intro_chapter', 'はじめに')}")
+        elif ch["title"]:                       # 見出しのない章（答え・CTA）は前の章に含める
+            lines.append(f"{fmt_ts(t)} {ch['title']}")
+    use_chapters = bool((cfg.get("publish") or {}).get("chapters"))
+    block = ("▼チャプター\n" + "\n".join(lines)) if use_chapters else ""
+    desc = (meta.get("description") or "").replace("{{CHAPTERS}}", block)
+    desc = re.sub(r"\n{3,}", "\n\n", desc)
+    ep = Episode(args.slug, cfg)
+    if ep.uses_map and cards.MAP_CREDIT not in desc:
+        desc = desc.rstrip() + "\n\n" + cards.MAP_CREDIT
     (d / "youtube/title.txt").write_text(meta["title"].strip() + "\n", encoding="utf-8")
     (d / "youtube/description.txt").write_text(desc.strip() + "\n", encoding="utf-8")
     tags = meta.get("tags") or []
     (d / "youtube/tags.txt").write_text("\n".join(tags) + "\n", encoding="utf-8")
     # YouTube の「文字起こしの自動同期」に使えるナレーション全文
-    ep = Episode(args.slug, load_config())
     transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
     (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")
     warn = []
@@ -1087,10 +1131,8 @@ def cmd_youtube(args):
         warn.append("タグの合計が500字を超えています")
     if len(desc) > 5000:
         warn.append("概要欄が5000字を超えています")
-    if "{{CHAPTERS}}" not in (meta.get("description") or ""):
+    if use_chapters and "{{CHAPTERS}}" not in (meta.get("description") or ""):
         warn.append("概要欄に {{CHAPTERS}} がありません（チャプターが入りません）")
-    if lines and not lines[0].startswith("0:00"):
-        warn.append("最初のチャプターが 0:00 ではありません")
     print("書き出し: youtube/title.txt, description.txt, tags.txt, transcript.txt")
     for w in warn:
         print("  注意: " + w)
