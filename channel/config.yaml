@@ -1,0 +1,73 @@
+# チャンネルの機械設定。tools/ep.py と各スキルが読む。
+# 人間向けの方針は CHANNEL.md。【仮】はオーナーが確定させる。
+
+channel:
+  name: ニッポン技術の授業            # 【仮】
+  narrator: 早瀬 理一郎               # 【仮】架空のキャラクター
+  narrator_reading: はやせ りいちろう
+  outro_line: ニッポン技術の授業、今日はここまで。また次の授業でお会いしましょう。
+  handle: ""                          # 例: @nippon-gijutsu  （確定後に記入）
+
+video:
+  width: 1920
+  height: 1080
+  fps: 30
+  chapter_gap_seconds: 0.8            # 章と章の間の無音
+  crossfade_frames: 12                # 絵の切り替えのクロスフェード
+  outro_seconds: 6                    # 最後のエンドカード
+  target_chars: [6500, 7500]          # 台本全体の字数（ナレーション部分）
+  scene_chars: [35, 110]              # 1シーン（=1枚の絵）あたりの字数
+  chars_per_second: 5.6               # 読み上げ速度の見積もり。最初の音声ビルド後に実測値で更新する
+
+voice:
+  # 声の基準（Voice Reference）。/yt-setup-voice で作り、オーナーが試聴して採用したものを置く。
+  reference: channel/voice/narrator.wav
+  clone_model: fish                   # fish = Fish Audio Voice Clone（日本語に強い）
+  design_model: fish                  # 声を新しく作るときのモデル: fish | eleven
+  design_description: >-
+    60代後半の日本人男性。元・高校の物理教師。やや低めで丸みのある、温かく落ち着いた声。
+    はっきりした標準語で、ゆっくり、教室で生徒に語りかけるように話す。要点の前に少し間を置き、
+    穏やかな笑みが声ににじむ。アナウンサーのような硬さはなく、信頼できる先生の話し方。
+  sample_line: >-
+    みなさん、こんにちは。今日の授業は、少し不思議な材料の話から始めます。
+    硬くて、熱に強くて、電気をほとんど通さない。ところが、ある工夫をすると、
+    この材料が電気の流れを自在に操れるようになるんです。なぜそうなるのか。
+    黒板を使って、ゆっくり説明していきましょう。ここ、テストに出しますよ。
+
+images:
+  # nano-banana-2 | nano-banana-pro | gpt-image-2 | seedream-5-lite
+  model: nano-banana-2
+  resolution: 2K
+  # 全プロンプトの先頭に付ける撮影スタイル（英語の方がモデルの再現性が高い）
+  style_prefix: >-
+    Editorial documentary photograph for a Japanese science and industry program,
+    shot on a full-frame camera with natural light, realistic textures, calm and dignified mood,
+    gentle depth of field, 16:9 landscape composition.
+  # 全プロンプトの末尾に付ける禁止事項
+  suffix: >-
+    No readable text, no letters, no numbers, no logos, no brand marks, no watermarks.
+    Any people are anonymous, seen from behind, at a distance, or with faces not clearly visible.
+
+audio:
+  bgm: channel/audio/bgm.mp3          # オーナーが用意（著作権フリーで商用・YouTube利用可のもの）。無ければBGMなし
+  bgm_gain: 0.07
+  voice_gain: 1.0
+
+timing:
+  # align        = 音声をWhisperXでアライメントし、言葉に合わせて絵を切り替える（本番の既定）
+  # proportional = 章の実測秒数を字数比で割り振る（アライメント不要。dryrunの既定）
+  mode: align
+  language: ja
+
+budget:
+  # 1本あたりの承認済み上限（USD）。`ep.py pricing` の結果がこれ以下なら確認なしで進めてよい。
+  # 0 のときは有料ビルドの前に毎回オーナーの承認を取る。【仮】
+  per_episode_usd: 0
+  account: hypihub.default            # 課金に使う Endpoint（hypit.runtime.json）
+
+publish:
+  category: 科学と技術
+  language: ja
+  default_hashtags: ["#日本の技術", "#ニッポン技術の授業"]   # 【仮】チャンネル名確定時に更新
+  made_for_kids: false
+  altered_content: true               # AIで実在の場所等を写実的に描く回は「はい」にする

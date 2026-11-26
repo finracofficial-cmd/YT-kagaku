@@ -1,0 +1,99 @@
+# episode.yaml の完全な例（チャンネル紹介動画）。書き方は channel/style/storyboard-guide.md
+# 本編ではこの10倍ほどの長さ（導入＋9章・約100シーン）になる。
+slug: 00-trailer
+title: ニッポン技術の授業へようこそ
+next: 第1回の授業（テーマは近日公開）
+
+chapters:
+  - title: null                     # 導入は見出しなし
+    scenes:
+      - text: 日本のどこかの小さな町で、今日も、世界でまだ誰も作ったことのないものが作られています。
+        visual:
+          type: photo
+          prompt: >-
+            Early morning in a small Japanese coastal town, a modern low-rise factory building
+            beside rice fields, soft mist over green hills, a quiet two-lane road leading to the gate.
+          motion: push-in
+          label: 日本の地方の工場（イメージ）
+      - text: ニュースでは「世界初」という言葉をよく見かけます。けれど、それが本当にすごいことなのか、私たちの暮らしにいつ届くのか、なかなかわかりません。
+        visual:
+          type: photo
+          prompt: >-
+            An older Japanese man seen from behind, reading a folded newspaper at a wooden kitchen
+            table by a window, morning light, a cup of green tea, warm and quiet home interior.
+      - text: このチャンネルでは、日本の会社や大学が生んだ新しい技術を、授業のように、ひとつずつ解説していきます。
+        visual: {type: place, name: 日本の新技術, sub: 毎回ひとつを深く}
+      - text: 毎回、3つの問いに答えます。
+        visual:
+          type: bullets
+          title: 今日の3つの問い
+          items:
+            - どこの誰が、どこで作っているのか
+            - なぜ今まで作れなかったのか
+            - いつ、いくらで私たちに届くのか
+
+  - title: 黒板の時間
+    scenes:
+      - text: 黒板の時間。むずかしい仕組みは、身近なたとえに置き換えて説明します。
+        visual: {type: title}
+      - text: たとえば、電気を止めておく部品は、川の水をせき止める堤防のようなものです。堤防が高いほど、たくさんの水を支えられます。
+        visual:
+          type: board
+          title: 半導体は「電気の堤防」
+          lines: [堤防の高さ ＝ 耐えられる電圧, 高い堤防 ＝ 大きな電気を扱える]
+      - text: 数字は、グラフで比べます。ここ、テストに出しますよ。
+        visual:
+          type: bars
+          title: たとえば、こんなふうに比べます
+          unit: 倍
+          items:
+            - {label: いまの材料, value: 1, display: 1}
+            - {label: 新しい材料, value: 3, display: 3倍}
+          highlight: 1
+          note: ※説明用の例です
+
+  - title: 弱点と課題
+    scenes:
+      - text: 弱点と課題。いいことばかりではありません。理論上の数字と、実際に作れた数字は、きちんと分けてお話しします。
+        visual: {type: title}
+      - text: 研究室でひとつ作れることと、工場で毎日同じものを作れることは、まったく別の話だからです。
+        visual:
+          type: compare
+          left: {title: 研究室, items: [ひとつ作れた, 条件をそろえて測定]}
+          right: {title: 工場, items: [毎日同じ品質で, 安く大量に]}
+      - text: いつ、いくらで手に入るのか。発表されていないことは、発表されていないと、正直にお伝えします。
+        visual:
+          type: timeline
+          title: いつ届くのか
+          items:
+            - {when: 研究, text: 世界初の成功}
+            - {when: 試作, text: 工場で試す}
+            - {when: 量産, text: 毎日つくる}
+            - {when: 製品, text: 私たちの手に}
+          now: 1
+
+  - title: 実用化の通信簿
+    scenes:
+      - text: 実用化の通信簿。授業の最後には、その技術に通信簿をつけます。
+        visual: {type: title}
+      - text: 性能、量産、値段、時期、そして世界での立ち位置。この5つを、星の数で採点します。
+        visual:
+          type: reportcard
+          items:
+            - {label: 性能, stars: 5, comment: 理論上の実力}
+            - {label: 量産, stars: 3, comment: 工場で毎日作れるか}
+            - {label: 値段, stars: 2, comment: 私たちが買える値段か}
+            - {label: 時期, stars: 3, comment: いつ届くのか}
+            - {label: 世界での立ち位置, stars: 4, comment: 海外と比べてどうか}
+          note: ※採点の例です
+      - text: そして毎回、みなさんに宿題を出します。答えは、コメント欄で教えてください。
+        visual: {type: question, text: 日本の技術で、いちばん気になる分野は？, choices: [電池・エネルギー, 素材・半導体]}
+      - text: 案内役は、高校で物理を38年教えてきた、私、[[早瀬理一郎|はやせりいちろう]]です。
+        visual: {type: person, name: 早瀬 理一郎, role: 元・高校物理教師, org: 案内役（架空のキャラクター）}
+      - text: ニッポン技術の授業、今日はここまで。また次の授業でお会いしましょう。
+        visual:
+          type: photo
+          prompt: >-
+            An empty Japanese high school physics classroom at golden hour, a green chalkboard with
+            faint erased chalk marks, wooden desks, sunlight through tall windows, nostalgic and warm.
+          motion: pull-out

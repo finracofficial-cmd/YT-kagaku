@@ -1,0 +1,31 @@
+node_modules/
+__pycache__/
+.DS_Store
+
+# Hypit の実行データと Build Result（大きなメディア。再利用は各回の state.json が記録）
+.hypit/
+
+# 回ごとの生成物（再生成できる / 大きい）
+productions/*/build/
+productions/*/output/
+productions/*/cards/*.png
+productions/*/review/*.jpg
+productions/_smoke*/
+
+# 参考動画の大きなファイル
+references/**/source.mp4
+
+# 声の候補（採用した narrator.wav はコミットする）
+channel/voice/candidates/
+
+# 生成した音声・画像（ep.py が Build Result から書き出したもの）。大きいので既定ではコミットしない。
+# 別のマシン/セッションで制作を続けるときは、このフォルダを持ち運べば再生成（再課金）せずに済む。
+productions/*/media/
+
+# ep.py compile が毎回 episode.yaml から作り直すもの
+productions/*/authors/
+productions/*/runs/
+productions/*/cards/
+productions/*/review/frames.jpg
+productions/*/review/contact-*.jpg
+productions/*/review/at-*.jpg

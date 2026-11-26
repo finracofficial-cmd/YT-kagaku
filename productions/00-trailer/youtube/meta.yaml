@@ -1,0 +1,37 @@
+# チャンネル紹介動画のメタデータ（例）。本編は /yt-meta が作る。
+title: 日本の新技術を「授業」で解説します…元・物理教師が通信簿をつける理由【チャンネル紹介】
+title_candidates: []
+intro_chapter: はじめに
+thumbnail:
+  line1: 新技術の授業
+  line2: 通信簿つき
+  badge: ★★★★☆
+  prompt: >-
+    Cinematic editorial key visual, 16:9. A green school chalkboard displayed large in the center-right,
+    softly lit, with a modern Japanese factory and green hills visible through a large window behind it.
+    A Japanese national flag hangs on the left side. Strong contrast, vivid but natural colors,
+    the lower 40% of the frame is darker and simple. No text, no letters, no logos, no faces.
+description: |
+  日本の会社・大学・研究所が生んだ新しい技術を、「どこの誰が、どこで作っているのか」「なぜ今まで作れなかったのか」
+  「いつ、いくらで私たちに届くのか」の3つの問いで、授業のようにひとつずつ解説するチャンネルです。
+  理論上の数字と実際に作れた数字を分け、弱点と課題も正直にお伝えします。
+
+  高校で物理を38年教えてきた早瀬理一郎です。毎回、むずかしい仕組みは「黒板の時間」で身近なたとえに置き換え、
+  最後に性能・量産・値段・時期・世界での立ち位置の5つで「実用化の通信簿」をつけます。
+
+  ▼チャプター
+  {{CHAPTERS}}
+
+  ▼今日の宿題
+  日本の技術で、いちばん気になる分野はどれですか？コメントで教えてください。
+
+  ▼ご注意
+  ・ナレーターの早瀬理一郎は、物語を伝えるための架空のキャラクターです。
+  ・音声は合成音声、映像の写真の多くはAIで生成したイメージです。
+  ・各回の内容は公開時点の公開情報にもとづき、出典は概要欄に掲載します。
+
+  #日本の技術 #ニッポン技術の授業 #新技術
+tags: [日本の技術, 新技術, ものづくり, 科学, 技術解説, 半導体, 電池, 新素材, ニッポン技術の授業]
+upload:
+  altered_content: false
+  notes: チャンネル紹介

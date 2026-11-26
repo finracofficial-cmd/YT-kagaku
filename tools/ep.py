@@ -1,0 +1,1272 @@
+#!/usr/bin/env python3
+"""ep.py — 1本の動画を episode.yaml から Hypit で組み立てるコマンド。
+
+    python3 tools/ep.py new <slug> [--title T]       回のフォルダを作る
+    python3 tools/ep.py scriptstats <slug>           script.md の字数と推定尺
+    python3 tools/ep.py lint <slug>                  episode.yaml を検査（字数・尺・必須項目）
+    python3 tools/ep.py animatic <slug> [--fast] [--range A:B]
+                                                     無料のビデオコンテ（仮音声・仮画像）をローカルで書き出す
+    python3 tools/ep.py build <slug> voice|images|final|preview|thumb [--yes] [--range A:B]
+                                                     コンパイル→check→plan→（有料なら承認確認）→Build投入
+    python3 tools/ep.py wait <slug> [build-id]       Build完了まで待ち、成果物を記録（voice後は実測、final後は書き出し）
+    python3 tools/ep.py record <slug> <build-id>     完了済みBuildの成果物を手動で記録
+    python3 tools/ep.py pricing <slug> <stage>       有料リクエストの料金資料を表示
+    python3 tools/ep.py contact <slug>               生成画像のコンタクトシート（review/contact-*.jpg）
+    python3 tools/ep.py thumbnail <slug>             サムネイル（youtube/thumbnail.png）を合成
+    python3 tools/ep.py youtube <slug>               概要欄（チャプター入り）・タグ・字幕用テキストを書き出す
+    python3 tools/ep.py qa <slug>                    完成動画の検査（尺・音量・黒画面・コマ一覧）
+    python3 tools/ep.py status <slug>                この回の進捗
+    python3 tools/ep.py voice-design [--n 3] [--yes] ナレーターの声の候補をつくる（チャンネル初期設定・有料）
+    python3 tools/ep.py voice-accept <file>          候補を channel/voice/narrator.wav として採用
+
+episode.yaml の書き方は channel/style/storyboard-guide.md。
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import textwrap
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import cards  # noqa: E402
+
+HYPIT = ["npm", "exec", "--no", "--", "hypit"]
+PHOTO = "photo"
+CARD_TYPES = set(cards.RENDERERS) - {"label", "endcard"}
+MOTIONS = ["push-in", "pan-left", "pull-out", "pan-right"]
+READING_RE = re.compile(r"\[\[([^\[\]|]+)\|([^\[\]]+)\]\]")
+FACTREF_RE = re.compile(r"〔[^〕]*〕")
+IMAGE_MODELS = {
+    "nano-banana-2": ("nano", "@hypit/nano-banana@1", "Image"),
+    "nano-banana-pro": ("nano", "@hypit/nano-banana@1", "ProImage"),
+    "gpt-image-2": ("gpt", "@hypit/gpt-image@1", "Image"),
+    "seedream-5-lite": ("seedream", "@hypit/seedream@1", "TextImage"),
+}
+
+
+# ------------------------------------------------------------------ utilities
+
+class EpError(Exception):
+    pass
+
+
+def h8(*parts) -> str:
+    return hashlib.sha1("\x1f".join(str(p) for p in parts).encode()).hexdigest()[:8]
+
+
+def file_sha(path: Path) -> str:
+    if not path.exists():
+        return "missing"
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def rel(path: Path, start: Path) -> str:
+    return os.path.relpath(path, start).replace(os.sep, "/")
+
+
+def run(cmd, check=True, capture=False, cwd=ROOT, timeout=None):
+    if capture:
+        p = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, timeout=timeout)
+    else:
+        p = subprocess.run(cmd, cwd=cwd, text=True, timeout=timeout)
+    if check and p.returncode != 0:
+        out = (p.stdout or "") + (p.stderr or "") if capture else ""
+        raise EpError(f"command failed ({p.returncode}): {' '.join(cmd)}\n{out[-3000:]}")
+    return p
+
+
+def hypit_json(args, check=True, timeout=None):
+    p = run(HYPIT + args + ["--json"], check=False, capture=True, timeout=timeout)
+    try:
+        data = json.loads(p.stdout) if p.stdout.strip() else {}
+    except json.JSONDecodeError:
+        data = {}
+    if check and p.returncode != 0 and not data:
+        raise EpError(f"hypit {' '.join(args)} failed:\n{(p.stdout + p.stderr)[-3000:]}")
+    return data, p
+
+
+def load_config() -> dict:
+    return yaml.safe_load((ROOT / "channel/config.yaml").read_text(encoding="utf-8"))
+
+
+def ep_dir(slug: str) -> Path:
+    d = ROOT / "productions" / slug
+    return d
+
+
+def load_episode(slug: str) -> dict:
+    p = ep_dir(slug) / "episode.yaml"
+    if not p.exists():
+        raise EpError(f"{p} がありません。/yt-storyboard で作成してください。")
+    return yaml.safe_load(p.read_text(encoding="utf-8"))
+
+
+def load_state(slug: str) -> dict:
+    p = ep_dir(slug) / "state.json"
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return {"outputs": {}, "builds": [], "durations": {}}
+
+
+def save_state(slug: str, state: dict):
+    p = ep_dir(slug) / "state.json"
+    p.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# ------------------------------------------------------------------ text
+
+CJK = r"\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uff00-\uffef"
+
+
+def clean(text: str) -> str:
+    """事実ID〔F01〕を除き、改行と、日本語の文字に隣接する空白を取り除く（YAML の折り返し対策）。"""
+    text = FACTREF_RE.sub("", str(text or ""))
+    text = re.sub(r"\s*\n\s*", "", text)
+    text = re.sub(rf"(?<=[{CJK}])\s+|\s+(?=[{CJK}])", "", text)
+    return text.strip()
+
+
+def spoken(text: str) -> str:
+    return READING_RE.sub(lambda m: m.group(2), clean(text))
+
+
+def displayed(text: str) -> str:
+    return READING_RE.sub(lambda m: m.group(1), clean(text))
+
+
+def _esc_script(s: str, dual=False) -> str:
+    s = s.replace("\\", "\\\\")
+    for ch in "@<{}|" + (">" if dual else ""):
+        s = s.replace(ch, "\\" + ch)
+    return s
+
+
+def script_prose(text: str) -> str:
+    """episode の文を Hypit Script の本文に変換する（[[表記|よみ]] → <表記|よみ>）。"""
+    t = clean(text)
+    out, pos = [], 0
+    for m in READING_RE.finditer(t):
+        out.append(_esc_script(t[pos:m.start()]))
+        out.append("<" + _esc_script(m.group(1), True) + "|" + _esc_script(m.group(2), True) + ">")
+        pos = m.end()
+    out.append(_esc_script(t[pos:]))
+    return "".join(out).replace("&", "＆")
+
+
+def xml_attr(s: str) -> str:
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace('"', "&quot;").replace("'", "&apos;"))
+
+
+def prompt_text(s: str) -> str:
+    # text:Value 本文。テンプレート記法と XML を壊す文字を除く
+    s = re.sub(r"[{}<>&]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+# ------------------------------------------------------------------ model of an episode
+
+class Episode:
+    """episode.yaml を読み、シーン・章・画像・カードの一覧と、それぞれの安定ID（内容のハッシュ）を作る。"""
+
+    def __init__(self, slug: str, cfg: dict, dryrun=False):
+        self.slug = slug
+        self.cfg = cfg
+        self.dir = ep_dir(slug)
+        self.data = load_episode(slug)
+        self.dryrun = dryrun
+        v = cfg["video"]
+        self.fps = int(v["fps"])
+        self.xfade = int(v["crossfade_frames"])
+        self.gap = float(v["chapter_gap_seconds"])
+        self.outro = float(v["outro_seconds"])
+        self.cps = float(v["chars_per_second"])
+        vc = cfg["voice"]
+        self.voice_ref = ROOT / vc["reference"]
+        self.voice_sha = file_sha(self.voice_ref)
+        self.clone_model = vc.get("clone_model", "fish")
+        im = cfg["images"]
+        self.image_model = im["model"]
+        if self.image_model not in IMAGE_MODELS:
+            raise EpError(f"images.model={self.image_model} は未対応です: {list(IMAGE_MODELS)}")
+        self.image_res = im.get("resolution", "2K")
+        self.prefix = re.sub(r"\s+", " ", im.get("style_prefix", "")).strip()
+        self.suffix = re.sub(r"\s+", " ", im.get("suffix", "")).strip()
+        self.channel = cfg["channel"]["name"]
+        self._build()
+
+    def _build(self):
+        chapters = self.data.get("chapters") or []
+        if not chapters:
+            raise EpError("chapters がありません")
+        self.chapters = []
+        self.scenes = []
+        self.images = {}   # id -> prompt
+        self.cards = {}    # id -> (type, params, ctx)
+        seen_vo = {}
+        n = 0
+        for ci, ch in enumerate(chapters, start=1):
+            seg = f"ch{ci:02d}"
+            title = ch.get("title")
+            scenes = ch.get("scenes") or []
+            if not scenes:
+                raise EpError(f"{seg}: scenes がありません")
+            ch_scenes = []
+            for sc in scenes:
+                n += 1
+                sid = f"s{n:03d}"
+                text = sc.get("text") or ""
+                if not spoken(text):
+                    raise EpError(f"{sid}: text が空です")
+                vis = dict(sc.get("visual") or {})
+                vtype = vis.get("type", PHOTO)
+                scene = {"id": sid, "chapter": seg, "text": text, "visual": vis, "type": vtype,
+                         "spoken": spoken(text), "index": n - 1}
+                if vtype == PHOTO:
+                    if vis.get("reuse"):
+                        scene["image_ref"] = vis["reuse"]
+                    else:
+                        if not vis.get("prompt"):
+                            raise EpError(f"{sid}: photo には prompt が必要です")
+                        full = prompt_text(" ".join([self.prefix, vis["prompt"], self.suffix]))
+                        iid = "img-" + h8(self.image_model, self.image_res, full)
+                        self.images[iid] = full
+                        scene["image"] = iid
+                elif vtype in CARD_TYPES:
+                    params = {k: v for k, v in vis.items() if k not in ("type", "label", "motion")}
+                    if vtype == "title":
+                        params.setdefault("title", title or "")
+                        params.setdefault("kicker", f"第{ci - 1}章" if ci > 1 else "")
+                    for req in cards.REQUIRED.get(vtype, []):
+                        if req not in params:
+                            raise EpError(f"{sid}: {vtype} には {req} が必要です")
+                    scene["card"] = self._card(vtype, params)
+                else:
+                    raise EpError(f"{sid}: 未知の visual.type={vtype}")
+                if vis.get("label"):
+                    scene["label"] = self._card("label", {"text": vis["label"]})
+                ch_scenes.append(scene)
+                self.scenes.append(scene)
+            speech = "".join(s["spoken"] for s in ch_scenes)
+            vo = "vo-" + h8(self.clone_model, self.voice_sha, speech)
+            if vo in seen_vo:
+                raise EpError(f"{seg} と {seen_vo[vo]} の文面が同一です")
+            seen_vo[vo] = seg
+            self.chapters.append({
+                "seg": seg, "index": ci, "title": title, "scenes": ch_scenes, "speech": speech,
+                "vo": vo, "vom": "vom-" + vo[3:], "al": "al-" + h8(vo, seg),
+            })
+        # reuse 参照の解決
+        by_id = {s["id"]: s for s in self.scenes}
+        for s in self.scenes:
+            if "image_ref" in s:
+                ref = by_id.get(s["image_ref"])
+                if not ref or "image" not in ref:
+                    raise EpError(f"{s['id']}: reuse={s['image_ref']} は photo のシーンを指していません")
+                s["image"] = ref["image"]
+        nxt = (self.data.get("next") or {}).get("title") if isinstance(self.data.get("next"), dict) else self.data.get("next")
+        self.endcard = self._card("endcard", {"next": nxt or ""})
+
+    def _card(self, ctype, params):
+        cid = "card-" + h8(cards.CARD_VERSION, ctype, json.dumps(params, ensure_ascii=False, sort_keys=True),
+                           self.channel, json.dumps(cards.THEME, sort_keys=True))
+        self.cards[cid] = (ctype, params)
+        return cid
+
+    # -------------------------------------------------- estimates
+    def est_seconds(self, chars: int) -> float:
+        return chars / self.cps
+
+    def total_chars(self) -> int:
+        return sum(len(c["speech"]) for c in self.chapters)
+
+
+# ------------------------------------------------------------------ rendering of support files
+
+def write_cards(ep: Episode, force=False) -> int:
+    cdir = ep.dir / "cards"
+    cdir.mkdir(parents=True, exist_ok=True)
+    ctx = {"node_modules_rel": cards.node_modules_rel(str(cdir), str(ROOT)), "channel": ep.channel}
+    wanted = set()
+    for cid, (ctype, params) in ep.cards.items():
+        wanted.add(cid)
+        html_path = cdir / f"{cid}.html"
+        if not html_path.exists() or force:
+            html_path.write_text(cards.render(ctype, params, ctx), encoding="utf-8")
+    missing = [cid for cid in wanted if not (cdir / f"{cid}.png").exists()]
+    if missing or force:
+        run(HYPIT + ["capture", "run", "tools/capture-cards.mjs", "--", rel(cdir, ROOT)] + (["--force"] if force else []))
+    still = [cid for cid in wanted if not (cdir / f"{cid}.png").exists()]
+    if still:
+        raise EpError(f"カードの書き出しに失敗: {still[:5]}")
+    return len(wanted)
+
+
+def write_placeholders(ep: Episode) -> dict:
+    """dryrun 用の仮音声（無音）と仮画像（プロンプトを書いた画像）。"""
+    from PIL import Image, ImageDraw, ImageFont
+    pdir = ep.dir / "build" / "placeholders"
+    pdir.mkdir(parents=True, exist_ok=True)
+    files = {}
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 38)
+        big = ImageFont.truetype("DejaVuSans-Bold.ttf", 64)
+    except OSError:
+        font = big = ImageFont.load_default()
+    for iid, prompt in ep.images.items():
+        p = pdir / f"{iid}.png"
+        if not p.exists():
+            sids = [s["id"] for s in ep.scenes if s.get("image") == iid]
+            im = Image.new("RGB", (1920, 1080), (58, 66, 74))
+            d = ImageDraw.Draw(im)
+            d.text((90, 80), f"IMAGE  {', '.join(sids)}", font=big, fill=(242, 207, 99))
+            body = prompt.replace(ep.prefix, "").replace(ep.suffix, "").strip()
+            d.multiline_text((90, 210), "\n".join(textwrap.wrap(body, 78)), font=font, fill=(235, 235, 235), spacing=14)
+            im.save(p)
+        files[iid] = p
+    for ch in ep.chapters:
+        p = pdir / f"{ch['vo']}.wav"
+        secs = max(1.0, round(ep.est_seconds(len(ch["speech"])) * ep.fps) / ep.fps)
+        if not p.exists():
+            run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
+                 f"anoisesrc=color=pink:amplitude=0.004:duration={secs:.3f}", "-ar", "48000", "-ac", "1", str(p)])
+        files[ch["vo"]] = p
+        ep.chapters[ch["index"] - 1]["placeholder_seconds"] = secs
+    return files
+
+
+# ------------------------------------------------------------------ SVML generation
+
+def motion_xml(xf: int) -> str:
+    def m(mid, poses):
+        inner = "\n".join(f'    <visual:Pose {p}/>' for p in poses)
+        return f'  <visual:Motion id="{mid}">\n{inner}\n  </visual:Motion>'
+    fade = f"{xf}f"
+    return "\n".join([
+        m("push-in", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.008" opacity="1"', 'at="end" scale="1.09" opacity="1"']),
+        m("pull-out", [f'at="start" scale="1.09" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.082" opacity="1"', 'at="end" scale="1" opacity="1"']),
+        m("pan-left", [f'at="start" scale="1.12" x="60" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.12" x="54" opacity="1"', 'at="end" scale="1.12" x="-60" opacity="1"']),
+        m("pan-right", [f'at="start" scale="1.12" x="-60" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.12" x="-54" opacity="1"', 'at="end" scale="1.12" x="60" opacity="1"']),
+        m("still", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1" opacity="1"', 'at="end" scale="1" opacity="1"']),
+        m("card-in", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.003" opacity="1"', 'at="end" scale="1.035" opacity="1"']),
+        m("overlay-in", ['at="start" opacity="0"', f'at="{xf + 8}f" opacity="0" easing="ease-out"', f'at="{xf + 20}f" opacity="1"', 'at="end" opacity="1"']),
+    ])
+
+
+def proportional_offsets(ep: Episode, ch: dict, seconds: float) -> list:
+    """章内の各シーン開始位置（章の先頭からのフレーム数）を字数比で求める。"""
+    lead, tail = 0.15, 0.25
+    usable = max(0.5, seconds - lead - tail)
+    total = sum(len(s["spoken"]) for s in ch["scenes"]) or 1
+    acc, out = 0, []
+    for s in ch["scenes"]:
+        t = 0.0 if acc == 0 else lead + usable * acc / total
+        out.append(int(round(t * ep.fps)))
+        acc += len(s["spoken"])
+    return out
+
+
+def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=None, fast=False,
+               estimate_ok=False) -> str:
+    cfg = ep.cfg
+    adir = ep.dir / "authors"
+    W, H = (960, 540) if fast else (cfg["video"]["width"], cfg["video"]["height"])
+    fps = 15 if fast else ep.fps
+    xf = max(4, round(ep.xfade * fps / ep.fps))
+    lang = cfg["timing"].get("language", "ja")
+    alias, module, tag = IMAGE_MODELS[ep.image_model]
+    L = []
+    a = L.append
+    a('<?svml using="@hypit/markup@1"?>')
+    a(f"<!-- 自動生成: tools/ep.py compile ({mode}, timing={timing}). 手で編集しないこと。正本は episode.yaml -->")
+    a("<svml>")
+    for imp in [
+        '<import as="audio" from="@hypit/audio-track@1"/>',
+        '<import as="visual" from="@hypit/visual-track@1"/>',
+        '<import from="@hypit/script@1"/>',
+        '<import as="mediaop" from="@hypit/media-operations@1"/>',
+        '<import as="media" from="@hypit/media@1"/>',
+        '<import as="time" from="@hypit/timeline-author@1"/>',
+        '<import as="space" from="@hypit/spatial@1"/>',
+        '<import as="film" from="@hypit/film@1"/>',
+        '<import as="html" from="@hypit/html-video@1"/>',
+        '<import as="text" from="@hypit/text@1"/>',
+        '<import as="fish" from="@hypit/fishaudio-speech@1"/>',
+        f'<import as="{alias}" from="{module}"/>',
+    ]:
+        a("  " + imp)
+    if timing == "align":
+        a('  <import as="whisperx" from="@hypit/whisperx@1"/>')
+        a('  <import as="semantic" from="@hypit/narrative-temporal@1"/>')
+    a('  <import as="look" source="./look.svs"/>')
+    a("")
+    # Script
+    a('  <script id="story">')
+    for ch in ep.chapters:
+        body = "".join(f"@{{{s['id']}!}}{script_prose(s['text'])}" for s in ch["scenes"])
+        a(f"    <{ch['seg']}>{body}</{ch['seg']}>")
+    a("  </script>")
+    a("")
+    a(f'  <space:Canvas id="canvas" width="{W}" height="{H}"/>')
+    a(f'  <time:Clock id="clock" frame-rate="{fps}"/>')
+    a('  <space:Extent id="wide" width="16" height="9"/>')
+    a(f'  <media:Audio id="narrator" src="{rel(ep.voice_ref, adir)}"/>')
+    a("")
+    # Voice
+    for ch in ep.chapters:
+        a(f"  <!-- {ch['seg']} {ch['title'] or '導入'} ({len(ch['speech'])}字) -->")
+        a(f'  <fish:VoiceClone id="{ch["vo"]}" speech={{story.segment.{ch["seg"]}.speech}} voice={{narrator}}/>')
+        a(f'  <mediaop:Normalize id="{ch["vom"]}" source={{{ch["vo"]}.audio}} clock={{clock}} video="none" audio="default" span-authority="audio"/>')
+        if timing == "align":
+            a(f'  <whisperx:Alignment id="{ch["al"]}" narrative={{story}} segment={{story.segment.{ch["seg"]}}} '
+              f'media={{{ch["vom"]}.media}} domain={{{ch["vom"]}.domain}} language="{lang}"/>')
+    a("")
+    # Timeline
+    last = ep.chapters[-1]["seg"]
+    gap_f = int(round(ep.gap * fps))          # 時間はすべてフレームで書く（15fps でも割り切れるように）
+    a('  <time:Timeline id="program" clock={clock} end="outro.end">')
+    for i, ch in enumerate(ep.chapters):
+        frm = "start" if i == 0 else f"{ep.chapters[i - 1]['seg']}.end+{gap_f}f"
+        a(f'    <time:Window id="{ch["seg"]}" from="{frm}" for={{{ch["vom"]}.extent}}/>')
+    a(f'    <time:Window id="outro" from="{last}.end+{int(round(0.5 * fps))}f" for="{int(round(ep.outro * fps))}f"/>')
+    a(f'    <time:Instant id="lastcut" at="outro.start+{xf}f"/>')
+    starts = {}  # scene id -> expression (proportional)
+    if timing == "proportional":
+        for ch in ep.chapters:
+            secs = durations.get(ch["vo"])
+            if secs is None:
+                if not estimate_ok:
+                    raise EpError(f"{ch['seg']} の音声の長さが未計測です（voice ステージの後に wait/record を実行）")
+                secs = ep.est_seconds(len(ch["speech"]))   # voice/images ステージは描画しないので推定でよい
+            offs = proportional_offsets(ep, ch, secs)
+            offs = [round(o * fps / ep.fps) for o in offs]
+            for s, o in zip(ch["scenes"], offs):
+                starts[s["id"]] = (ch["seg"], o)
+        for i, s in enumerate(ep.scenes):
+            seg, o = starts[s["id"]]
+            frm = "start" if i == 0 else f"{seg}.start+{o}f"
+            if i + 1 < len(ep.scenes):
+                nseg, no = starts[ep.scenes[i + 1]["id"]]
+                until = f"{nseg}.start+{no + xf}f"
+            else:
+                until = "lastcut"
+            a(f'    <time:Window id="w-{s["id"]}" from="{frm}" until="{until}"/>')
+    a("  </time:Timeline>")
+    win = {}
+    if timing == "align":
+        a('  <semantic:Projection id="story-time" narrative={story} timeline={program.timeline}>')
+        for ch in ep.chapters:
+            a(f'    <semantic:Map alignment={{{ch["al"]}.alignment}} domain={{{ch["vom"]}.domain}} window={{program.{ch["seg"]}}}/>')
+        a("  </semantic:Projection>")
+        for s in ep.scenes[1:]:
+            a(f'  <semantic:Instant id="t-{s["id"]}" projection={{story-time}} at={{story.moment.{s["id"]}}}/>')
+        for i, s in enumerate(ep.scenes):
+            if i + 1 < len(ep.scenes):
+                a(f'  <time:Instant id="x-{s["id"]}" timeline={{program.timeline}} at={{t-{ep.scenes[i + 1]["id"]}}} offset="+{xf}f"/>')
+        for i, s in enumerate(ep.scenes):
+            frm = '"start"' if i == 0 else f"{{t-{s['id']}}}"
+            until = f"{{x-{s['id']}}}" if i + 1 < len(ep.scenes) else "{program.lastcut}"
+            a(f'  <time:Window id="w-{s["id"]}" timeline={{program.timeline}} from={frm} until={until}/>')
+            win[s["id"]] = f"w-{s['id']}"
+    else:
+        for s in ep.scenes:
+            win[s["id"]] = f"program.w-{s['id']}"
+    a("")
+    # Images
+    for iid, prompt in ep.images.items():
+        pid = "p-" + iid[4:]
+        a(f'  <text:Value id="{pid}">{prompt}</text:Value>')
+        if module == "@hypit/nano-banana@1":
+            a(f'  <{alias}:{tag} id="{iid}" prompt={{{pid}}} aspect-ratio="16:9" resolution="{ep.image_res}" output-format="png"/>')
+        elif module == "@hypit/gpt-image@1":
+            a(f'  <{alias}:{tag} id="{iid}" prompt={{{pid}}} aspect-ratio="16:9" resolution="{ep.image_res}"/>')
+        else:
+            q = {"1K": "basic", "2K": "basic", "3K": "high", "4K": "ultra"}.get(ep.image_res, "basic")
+            a(f'  <{alias}:{tag} id="{iid}" prompt={{{pid}}} aspect-ratio="16:9" quality="{q}" output-format="png" nsfw-check="true"/>')
+    # Cards
+    for cid in ep.cards:
+        a(f'  <media:Image id="{cid}" src="../cards/{cid}.png"/>')
+    a("")
+    a(motion_xml(xf))
+    a("")
+    # Picture
+    a('  <visual:Track id="picture" timeline={program.timeline}>')
+    mi = 0
+    overlays = []
+    for i, s in enumerate(ep.scenes):
+        z = 100 + 2 * i
+        if s["type"] == PHOTO:
+            motion = s["visual"].get("motion")
+            if motion not in MOTIONS + ["still"]:
+                motion = MOTIONS[mi % len(MOTIONS)]
+                mi += 1
+            src = f'image={{{s["image"]}.image}}'
+        else:
+            motion = "card-in"
+            src = f'image={{{s["card"]}}}'
+        a(f'    <visual:Clip id="c-{s["id"]}" {src} extent={{wide}} during={{{win[s["id"]]}}} '
+          f'frame={{canvas.bounds}} z="{z}" fit="cover" motion={{{motion}}}/>')
+        if s.get("label"):
+            # 同じ Window を1つの Track に2回置けないので、ラベルは別 Track
+            overlays.append(f'    <visual:Clip id="l-{s["id"]}" image={{{s["label"]}}} extent={{wide}} during={{{win[s["id"]]}}} '
+                            f'frame={{canvas.bounds}} z="{z + 1}" fit="cover" motion={{overlay-in}}/>')
+    a(f'    <visual:Clip id="c-endcard" image={{{ep.endcard}}} extent={{wide}} during={{program.outro}} '
+      f'frame={{canvas.bounds}} z="{100 + 2 * len(ep.scenes) + 10}" fit="cover" motion={{card-in}}/>')
+    a("  </visual:Track>")
+    if overlays:
+        a('  <visual:Track id="overlays" timeline={program.timeline}>')
+        L.extend(overlays)
+        a("  </visual:Track>")
+    # Sound
+    bgm = ROOT / cfg["audio"].get("bgm", "")
+    has_bgm = bool(cfg["audio"].get("bgm")) and bgm.is_file()
+    if has_bgm:
+        a(f'  <media:Audio id="bgm" src="{rel(bgm, adir)}"/>')
+        a('  <mediaop:Normalize id="bgm-media" source={bgm} clock={clock} video="none" audio="default" span-authority="audio"/>')
+    a('  <audio:Track id="mix" timeline={program.timeline}>')
+    for ch in ep.chapters:
+        a(f'    <audio:Clip id="a-{ch["seg"]}" source={{{ch["vom"]}.media}} during={{program.{ch["seg"]}}} gain="{cfg["audio"].get("voice_gain", 1.0)}"/>')
+    if has_bgm:
+        a(f'    <audio:Clip id="a-bgm" source={{bgm-media.media}} during={{program.window}} gain="{cfg["audio"].get("bgm_gain", 0.07)}" fade-in="{fps}f" fade-out="{fps * 3}f">')
+        a('      <audio:Map target-at="start" source-at="start" rate="1" wrap-from="start" wrap-until="end"/>')
+        a("    </audio:Clip>")
+    a("  </audio:Track>")
+    a("")
+    a('  <film:Film id="main" canvas={canvas.canvas} timeline={program.timeline} appearance={look.film.main}>')
+    a("    <film:Track source={picture.visual}/>")
+    if overlays:
+        a("    <film:Track source={overlays.visual}/>")
+    a("    <film:Track source={mix.audio}/>")
+    a("  </film:Film>")
+    a('  <html:Video id="final" composition={main.composition} timeline={program.timeline}/>')
+    if preview:
+        s0, s1 = preview
+        a(f'  <html:Video id="preview" composition={{main.composition}} timeline={{program.timeline}} '
+          f'start-frame="{int(s0 * fps)}" end-frame-exclusive="{int(s1 * fps)}"/>')
+    a("</svml>")
+    return "\n".join(L) + "\n"
+
+
+def build_thumb_svml(ep: Episode, prompt: str) -> str:
+    alias, module, tag = IMAGE_MODELS[ep.image_model]
+    attrs = 'aspect-ratio="16:9" resolution="2K" output-format="png"' if module == "@hypit/nano-banana@1" else \
+        'aspect-ratio="16:9" resolution="2K"' if module == "@hypit/gpt-image@1" else \
+        'aspect-ratio="16:9" quality="basic" output-format="png" nsfw-check="true"'
+    return f"""<?svml using="@hypit/markup@1"?>
+<!-- 自動生成: サムネイル背景。正本は youtube/meta.yaml の thumbnail.prompt -->
+<svml>
+  <import as="text" from="@hypit/text@1"/>
+  <import as="{alias}" from="{module}"/>
+  <text:Value id="thumb-prompt">{prompt_text(prompt)}</text:Value>
+  <{alias}:{tag} id="thumb-bg" prompt={{thumb-prompt}} {attrs}/>
+</svml>
+"""
+
+
+LOOK_SVS = """<?svml using="@hypit/recipe@1"?>
+<sheet version="1">
+  film.main { background: #101814; }
+</sheet>
+"""
+
+
+def svrun(author: str, targets: list, reuse: list, files: list = ()) -> str:
+    L = ['<?svml using="@hypit/markup/run@1"?>', '<svrun version="1">', f'  <author source="{author}"/>']
+    for t in targets:
+        L.append(f'  <target output="{t}"/>')
+    for i, (name, build) in enumerate(reuse):
+        L.append(f'  <build-record id="r{i}" build="{build}" output="{name}"/>')
+        L.append(f'  <satisfy output="{name}" candidate="r{i}"/>')
+    for i, (name, path, mtype) in enumerate(files):
+        L.append(f'  <file id="f{i}" type="@hypit/blob@1#Blob" from="{path}" media-type="{mtype}"/>')
+        L.append(f'  <satisfy output="{name}" candidate="f{i}"/>')
+    L.append("</svrun>")
+    return "\n".join(L) + "\n"
+
+
+def stage_outputs(ep: Episode, stage: str, timing: str) -> list:
+    if stage == "voice":
+        outs = []
+        for ch in ep.chapters:
+            outs += [f"{ch['vo']}.audio", f"{ch['vom']}.media", f"{ch['vom']}.domain", f"{ch['vom']}.extent"]
+            if timing == "align":
+                outs.append(f"{ch['al']}.alignment")
+        return outs
+    if stage == "images":
+        return [f"{iid}.image" for iid in ep.images]
+    return []
+
+
+def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=None, timing=None) -> dict:
+    cfg = load_config()
+    ep = Episode(slug, cfg, dryrun=dryrun)
+    state = load_state(slug)
+    timing = timing or ("proportional" if dryrun else cfg["timing"].get("mode", "align"))
+    for sub in ("authors", "runs", "cards", "build", "output", "review", "youtube"):
+        (ep.dir / sub).mkdir(parents=True, exist_ok=True)
+    (ep.dir / "authors/look.svs").write_text(LOOK_SVS, encoding="utf-8")
+    ncards = write_cards(ep)
+
+    durations = dict(state.get("durations", {}))
+    files = []
+    if dryrun:
+        if not ep.voice_ref.exists():
+            stub = ep.dir / "build" / "placeholders" / "narrator-stub.wav"
+            stub.parent.mkdir(parents=True, exist_ok=True)
+            if not stub.exists():
+                run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono",
+                     "-t", "1", str(stub)])
+            ep.voice_ref = stub
+        ph = write_placeholders(ep)
+        for ch in ep.chapters:
+            durations[ch["vo"]] = ch["placeholder_seconds"]
+            files.append((f"{ch['vo']}.audio", rel(ph[ch["vo"]], ep.dir / "runs"), "audio/wav"))
+        for iid in ep.images:
+            files.append((f"{iid}.image", rel(ph[iid], ep.dir / "runs"), "image/png"))
+    elif not ep.voice_ref.exists() and stage != "thumb":
+        raise EpError(f"声の基準ファイル {ep.voice_ref} がありません。/yt-setup-voice を先に実行してください。")
+
+    author_name = "animatic.svml" if dryrun else "main.svml"
+    author = ep.dir / "authors" / author_name
+    author.write_text(build_svml(ep, "dryrun" if dryrun else "real", timing, durations, preview, fast,
+                                 estimate_ok=stage in ("voice", "images", "thumb")), encoding="utf-8")
+
+    # Run の組み立て
+    reusable = stage_outputs(ep, "voice", timing) + stage_outputs(ep, "images", timing)
+    recorded = state.get("outputs", {})
+    reuse = []
+    if not dryrun and recorded:
+        local = local_build_ids()
+        for n in reusable:
+            bid = recorded.get(n)
+            if not bid:
+                continue
+            if bid in local:
+                reuse.append((n, bid))                       # 同じマシンの Build Result から再利用
+            else:
+                f = media_file(slug, n)                      # 別のセッション: 書き出したファイルから再利用
+                if f:
+                    files.append((n, rel(f, ep.dir / "runs"), MEDIA_TYPES[f.suffix]))
+    if stage == "thumb":
+        meta = load_meta(slug)
+        tp = (meta.get("thumbnail") or {}).get("prompt")
+        if not tp:
+            raise EpError("youtube/meta.yaml の thumbnail.prompt がありません")
+        (ep.dir / "authors/thumb.svml").write_text(build_thumb_svml(ep, tp), encoding="utf-8")
+        run_path = ep.dir / "runs/thumb.svrun"
+        run_path.write_text(svrun("../authors/thumb.svml", ["thumb-bg.image"], []), encoding="utf-8")
+        return {"ep": ep, "run": run_path, "author": ep.dir / "authors/thumb.svml", "timing": timing, "cards": ncards}
+    if stage in ("voice", "images"):
+        targets = stage_outputs(ep, stage, timing)
+        reuse = [(n, b) for n, b in reuse if n in targets]
+        files = [f for f in files if f[0] in targets]
+    elif stage == "preview":
+        targets = ["preview.video"]
+    else:
+        targets = ["final.video"]
+    run_name = "animatic.svrun" if dryrun else f"{stage}.svrun"
+    run_path = ep.dir / "runs" / run_name
+    run_path.write_text(svrun(f"../authors/{author_name}", targets, reuse, files), encoding="utf-8")
+    manifest = {
+        "compiled_at": dt.datetime.now().isoformat(timespec="seconds"),
+        "stage": stage, "timing": timing, "dryrun": dryrun,
+        "chapters": [{k: c[k] for k in ("seg", "title", "vo", "vom", "al")} | {"chars": len(c["speech"])} for c in ep.chapters],
+        "scenes": [{"id": s["id"], "chapter": s["chapter"], "type": s["type"], "image": s.get("image"),
+                    "card": s.get("card"), "chars": len(s["spoken"])} for s in ep.scenes],
+        "images": ep.images,
+    }
+    (ep.dir / "build/manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"ep": ep, "run": run_path, "author": author, "timing": timing, "cards": ncards,
+            "reused": len(reuse) + (0 if dryrun else len(files))}
+
+
+# ------------------------------------------------------------------ commands
+
+def cmd_new(args):
+    d = ep_dir(args.slug)
+    if d.exists() and any(d.iterdir()):
+        print(f"既にあります: {rel(d, ROOT)}")
+        return
+    for sub in ("research", "youtube", "review"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    tpl = ROOT / "templates"
+    title = args.title or "（仮）"
+    (d / "BRIEF.md").write_text((tpl / "BRIEF.md").read_text(encoding="utf-8").replace("{{TITLE}}", title)
+                                 .replace("{{SLUG}}", args.slug), encoding="utf-8")
+    shutil.copy(tpl / "facts.md", d / "research/facts.md")
+    shutil.copy(tpl / "meta.yaml", d / "youtube/meta.yaml")
+    print(f"作成しました: {rel(d, ROOT)}")
+
+
+def cmd_lint(args):
+    cfg = load_config()
+    ep = Episode(args.slug, cfg)
+    lo, hi = cfg["video"]["target_chars"]
+    smin, smax = cfg["video"]["scene_chars"]
+    total = ep.total_chars()
+    warns = []
+    if not lo <= total <= hi:
+        warns.append(f"ナレーション合計 {total}字（目標 {lo}〜{hi}字）")
+    for s in ep.scenes:
+        n = len(s["spoken"])
+        if n < smin or n > smax:
+            warns.append(f"{s['id']}: {n}字（目安 {smin}〜{smax}字）「{displayed(s['text'])[:24]}…」")
+        if re.search(r"[A-Za-z]{2,}", s["spoken"]) and "[[" not in s["text"]:
+            warns.append(f"{s['id']}: 英字があります。読みを [[表記|よみ]] で指定してください: {re.findall(r'[A-Za-z][A-Za-z0-9]+', s['spoken'])[:4]}")
+        if re.search(r"[%％→＝=/／]", s["spoken"]):
+            warns.append(f"{s['id']}: 記号（% → = / など）は読み上げで不自然になりやすい")
+    for ch in ep.chapters[1:]:
+        if ch["scenes"][0]["type"] != "title":
+            warns.append(f"{ch['seg']}: 最初のシーンは type: title にしてください")
+    photos = sum(1 for s in ep.scenes if s["type"] == PHOTO)
+    est = sum(ep.est_seconds(len(c["speech"])) for c in ep.chapters) + ep.gap * (len(ep.chapters) - 1) + ep.outro
+    print(f"章 {len(ep.chapters)} / シーン {len(ep.scenes)}（写真 {photos}・カード {len(ep.scenes) - photos}）"
+          f" / 生成画像 {len(ep.images)}枚 / ナレーション {total}字 / 推定尺 {int(est // 60)}分{int(est % 60):02d}秒")
+    for ch in ep.chapters:
+        print(f"  {ch['seg']} {ch['title'] or '導入':<14} {len(ch['speech']):>5}字  {len(ch['scenes']):>3}シーン  ~{ep.est_seconds(len(ch['speech'])):.0f}秒")
+    if warns:
+        print(f"\n注意 {len(warns)}件:")
+        for w in warns:
+            print("  - " + w)
+    else:
+        print("\n注意なし")
+
+
+def plan_summary(run_path: Path) -> dict:
+    data, p = hypit_json(["plan", rel(run_path, ROOT)], check=False, timeout=600)
+    if not data:
+        raise EpError(f"plan に失敗しました:\n{(p.stdout + p.stderr)[-3000:]}")
+    return data
+
+
+def preflight_ok(plan: dict) -> tuple[bool, str]:
+    pf = plan.get("preflight") or {}
+    issues = []
+    for k in ("issues", "findings", "problems"):
+        if isinstance(pf.get(k), list):
+            issues += pf[k]
+    txt = json.dumps(pf, ensure_ascii=False)
+    ok = plan.get("ok", False)
+    return ok, txt[:1500] if not ok else ""
+
+
+def submit(slug: str, comp: dict, stage: str, yes: bool):
+    run_path = comp["run"]
+    run(HYPIT + ["check", rel(comp["author"], ROOT)])
+    plan = plan_summary(run_path)
+    paid = int(plan.get("providerRequestCount", 0))
+    print(f"plan: リクエスト {plan.get('requestCount')}（有料 {paid}・ローカル {plan.get('localRequestCount')}）"
+          f" / 再利用 {comp.get('reused', 0)}件")
+    ok, why = preflight_ok(plan)
+    if not ok:
+        run(HYPIT + ["plan", rel(run_path, ROOT)], check=False)
+        raise EpError("plan が ready ではありません（上の Runtime preflight を確認。HypiHub 未ログインなら "
+                      "`npm exec --no -- hypit auth login hypihub.default`）")
+    if paid and not yes:
+        run(HYPIT + ["pricing", rel(run_path, ROOT)], check=False)
+        print(f"\n有料リクエストが {paid}件あります。予算の範囲内であることを確認してから --yes を付けて再実行してください。")
+        sys.exit(3)
+    data, p = hypit_json(["build", rel(run_path, ROOT), "--title", f"{slug} {stage}"], timeout=600)
+    bid = (data.get("build") or {}).get("id")
+    if not bid:
+        raise EpError(f"Build の投入に失敗:\n{(p.stdout + p.stderr)[-3000:]}")
+    state = load_state(slug)
+    state.setdefault("builds", []).append({"id": bid, "stage": stage, "paid_requests": paid,
+                                            "submitted": dt.datetime.now().isoformat(timespec="seconds"),
+                                            "status": "submitted", "run": rel(run_path, ROOT)})
+    save_state(slug, state)
+    print(f"Build {bid} を投入しました。完了待ち: python3 tools/ep.py wait {slug}")
+    return bid
+
+
+def cmd_build(args):
+    preview = parse_range(args.range) if args.range else None
+    if args.stage == "preview" and not preview:
+        preview = (0, 90)
+    comp = compile_episode(args.slug, args.stage, preview=preview)
+    print(f"compile: {rel(comp['author'], ROOT)} / {rel(comp['run'], ROOT)}（timing={comp['timing']}・カード {comp['cards']}枚）")
+    submit(args.slug, comp, args.stage, args.yes)
+
+
+def cmd_animatic(args):
+    preview = parse_range(args.range) if args.range else None
+    comp = compile_episode(args.slug, "preview" if preview else "final", dryrun=True, fast=args.fast, preview=preview)
+    print(f"compile(dryrun): {rel(comp['author'], ROOT)}")
+    bid = submit(args.slug, comp, "animatic-preview" if preview else "animatic", yes=False)
+    wait_build(args.slug, bid)
+
+
+def cmd_pricing(args):
+    comp = compile_episode(args.slug, args.stage)
+    run(HYPIT + ["pricing", rel(comp["run"], ROOT)], check=False)
+
+
+def parse_range(s: str):
+    a, b = s.split(":")
+    return (float(a), float(b))
+
+
+def record_build(slug: str, bid: str) -> dict:
+    data, _ = hypit_json(["inspect", bid])
+    b = data.get("build") or {}
+    state = load_state(slug)
+    names = [o["name"] for o in b.get("outputs", [])]
+    for n in names:
+        if not n.endswith((".video",)):
+            state.setdefault("outputs", {})[n] = bid
+    for e in state.get("builds", []):
+        if e["id"] == bid:
+            e["status"] = b.get("outcome", "unknown")
+            e["finished"] = b.get("finishedAt")
+    save_state(slug, state)
+    print(f"記録: {bid} の成果物 {len(names)}件（outcome={b.get('outcome')}）")
+    exported = [p for p in (export_output(slug, bid, n) for n in names) if p]
+    if exported:
+        print(f"  media/ に {len(exported)}件を書き出し")
+    return b
+
+
+MEDIA_TYPES = {".wav": "audio/wav", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".flac": "audio/flac",
+               ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+
+
+def media_file(slug: str, name: str) -> Path | None:
+    """生成物のファイル（productions/<slug>/media/ に書き出したもの）を探す。"""
+    base = name.rsplit(".", 1)[0]
+    sub = "voice" if name.endswith(".audio") else "images"
+    for p in sorted((ep_dir(slug) / "media" / sub).glob(base + ".*")):
+        if p.suffix in MEDIA_TYPES:
+            return p
+    return None
+
+
+def export_output(slug: str, bid: str, name: str) -> Path | None:
+    """Build Result の音声・画像を media/ にファイルとして書き出す（別のマシン/セッションでも再利用できるように）。"""
+    if not name.endswith((".audio", ".image")):
+        return None
+    have = media_file(slug, name)
+    if have:
+        return have
+    base = name.rsplit(".", 1)[0]
+    sub = "voice" if name.endswith(".audio") else "images"
+    exts = [".wav", ".mp3", ".m4a", ".ogg"] if sub == "voice" else [".png", ".jpg", ".webp"]
+    d = ep_dir(slug) / "media" / sub
+    d.mkdir(parents=True, exist_ok=True)
+    for ext in exts:
+        dst = d / (base + ext)
+        r = run(HYPIT + ["get", bid, "--output", name, "--to", rel(dst, ROOT)], check=False, capture=True)
+        if r.returncode == 0 and dst.exists():
+            return dst
+    print(f"  注意: {name} を書き出せませんでした（{bid}）")
+    return None
+
+
+def local_build_ids() -> set:
+    data, _ = hypit_json(["builds", "--limit", "1000"], check=False)
+    if not data:
+        data, _ = hypit_json(["builds"], check=False)
+    return {b["id"] for b in data.get("builds", []) if b.get("outcome") in ("complete", "failed", "cancelled")}
+
+
+def measure_voice(slug: str):
+    """voice の成果物から章ごとの音声の長さを実測し、state.durations に保存する。"""
+    state = load_state(slug)
+    ep = Episode(slug, load_config())
+    total_chars = total_secs = 0
+    for ch in ep.chapters:
+        name = f"{ch['vo']}.audio"
+        bid = state.get("outputs", {}).get(name)
+        if not bid:
+            continue
+        dst = media_file(slug, name) or export_output(slug, bid, name)
+        if not dst:
+            continue
+        secs = probe_duration(dst)
+        state.setdefault("durations", {})[ch["vo"]] = secs
+        total_chars += len(ch["speech"])
+        total_secs += secs
+        print(f"  {ch['seg']}: {secs:.1f}秒（{len(ch['speech'])}字, {len(ch['speech']) / secs:.2f}字/秒） {rel(dst, ROOT)}")
+    if total_secs:
+        state["measured_cps"] = round(total_chars / total_secs, 2)
+        print(f"実測の読み上げ速度: {state['measured_cps']}字/秒（config の chars_per_second={ep.cps}）")
+    save_state(slug, state)
+
+
+def probe_duration(path: Path) -> float:
+    p = run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)], capture=True)
+    return float(p.stdout.strip())
+
+
+def wait_build(slug: str, bid: str | None):
+    state = load_state(slug)
+    if not bid:
+        pend = [b for b in state.get("builds", []) if b.get("status") == "submitted"]
+        if not pend:
+            print("待っている Build はありません")
+            return
+        bid = pend[-1]["id"]
+    entry = next((b for b in state.get("builds", []) if b["id"] == bid), {"stage": "?"})
+    print(f"Build {bid}（{entry.get('stage')}）の完了を待っています…")
+    run(HYPIT + ["status", bid, "--watch"], check=False)
+    b = record_build(slug, bid)
+    if b.get("outcome") != "complete":
+        print(f"Build は complete になりませんでした: {b.get('outcome')}。`npm exec --no -- hypit logs {bid} --lines 80` を確認。"
+              "完了済みの成果物は記録済みなので、直してから同じステージを再実行すると続きから進みます。")
+        sys.exit(2)
+    stage = entry.get("stage")
+    d = ep_dir(slug)
+    if stage == "voice":
+        measure_voice(slug)
+    elif stage in ("final", "animatic", "animatic-preview", "preview"):
+        out_name = "final.video"
+        data, _ = hypit_json(["inspect", bid])
+        names = [o["name"] for o in (data.get("build") or {}).get("outputs", [])]
+        if "preview.video" in names:
+            out_name = "preview.video"
+        raw = d / "build" / f"{stage}-{bid[-6:]}.mp4"
+        run(HYPIT + ["get", bid, "--output", out_name, "--to", rel(raw, ROOT)])
+        final = d / "output" / (f"{slug}.mp4" if stage == "final" else f"{slug}-{stage}.mp4")
+        loudnorm(raw, final)
+        state = load_state(slug)
+        state[f"{stage}_video"] = rel(final, ROOT)
+        save_state(slug, state)
+        print(f"書き出し: {rel(final, ROOT)}")
+    elif stage == "thumb":
+        compose_thumbnail(slug)
+
+
+def loudnorm(src: Path, dst: Path):
+    """YouTube 向けに音量をそろえる（-14 LUFS / -1.5 dBTP）。映像は再エンコードしない。"""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "copy", "-af",
+         "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+         "-movflags", "+faststart", str(dst)])
+
+
+def cmd_wait(args):
+    wait_build(args.slug, args.build)
+
+
+def cmd_record(args):
+    b = record_build(args.slug, args.build)
+    entry = next((x for x in load_state(args.slug).get("builds", []) if x["id"] == args.build), None)
+    if entry and entry.get("stage") == "voice" and b.get("outcome") == "complete":
+        measure_voice(args.slug)
+
+
+def cmd_contact(args):
+    from PIL import Image, ImageDraw, ImageFont
+    cfg = load_config()
+    ep = Episode(args.slug, cfg)
+    state = load_state(args.slug)
+    tiles = []
+    for s in ep.scenes:
+        if s["type"] == PHOTO:
+            name = f"{s['image']}.image"
+            bid = state.get("outputs", {}).get(name)
+            dst = media_file(args.slug, name) or (export_output(args.slug, bid, name) if bid else None)
+            tiles.append((s["id"], dst))
+        else:
+            p = ep.dir / "cards" / f"{s['card']}.png"
+            tiles.append((s["id"], p if p.exists() else None))
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 26)
+    except OSError:
+        font = ImageFont.load_default()
+    W, Hh, cols, per = 480, 270, 5, 30
+    out = []
+    for page in range(0, len(tiles), per):
+        chunk = tiles[page:page + per]
+        rows = math.ceil(len(chunk) / cols)
+        sheet = Image.new("RGB", (cols * W + (cols + 1) * 8, rows * (Hh + 8) + 8), (40, 40, 40))
+        for i, (sid, p) in enumerate(chunk):
+            r, c = divmod(i, cols)
+            x, y = 8 + c * (W + 8), 8 + r * (Hh + 8)
+            if p:
+                im = Image.open(p).convert("RGB")
+                im = im.resize((W, int(W * im.height / im.width)))
+                sheet.paste(im.crop((0, 0, W, Hh)), (x, y))
+            d = ImageDraw.Draw(sheet)
+            d.rectangle([x, y, x + 86, y + 34], fill=(0, 0, 0))
+            d.text((x + 6, y + 3), sid, font=font, fill=(255, 230, 120))
+        path = ep.dir / "review" / f"contact-{page // per + 1:02d}.jpg"
+        sheet.save(path, quality=85)
+        out.append(rel(path, ROOT))
+    print("コンタクトシート: " + ", ".join(out))
+
+
+def load_meta(slug: str) -> dict:
+    p = ep_dir(slug) / "youtube/meta.yaml"
+    if not p.exists():
+        return {}
+    return yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+
+
+def compose_thumbnail(slug: str):
+    d = ep_dir(slug)
+    meta = load_meta(slug)
+    th = meta.get("thumbnail") or {}
+    state = load_state(slug)
+    bid = state.get("outputs", {}).get("thumb-bg.image")
+    bg = media_file(slug, "thumb-bg.image") or (export_output(slug, bid, "thumb-bg.image") if bid else None)
+    if not bg:
+        raise EpError("サムネ背景がありません。`python3 tools/ep.py build <slug> thumb --yes` → wait を先に実行")
+    tdir = d / "build" / "thumb"
+    tdir.mkdir(parents=True, exist_ok=True)
+    ctx = {"node_modules_rel": cards.node_modules_rel(str(tdir), str(ROOT)), "channel": ""}
+    html_text = cards.thumbnail_html(rel(bg, tdir), th.get("line1", ""), th.get("line2", ""), th.get("badge", ""), ctx)
+    (tdir / "thumbnail.html").write_text(html_text, encoding="utf-8")
+    run(HYPIT + ["capture", "run", "tools/capture-cards.mjs", "--", rel(tdir, ROOT), "--force"])
+    shutil.copy(tdir / "thumbnail.png", d / "youtube" / "thumbnail.png")
+    print(f"サムネイル: {rel(d / 'youtube/thumbnail.png', ROOT)}")
+
+
+def cmd_thumbnail(args):
+    state = load_state(args.slug)
+    if "thumb-bg.image" not in state.get("outputs", {}) and not media_file(args.slug, "thumb-bg.image"):
+        comp = compile_episode(args.slug, "thumb")
+        bid = submit(args.slug, comp, "thumb", args.yes)
+        wait_build(args.slug, bid)
+        return
+    compose_thumbnail(args.slug)
+
+
+def chapter_starts(slug: str) -> list:
+    cfg = load_config()
+    ep = Episode(slug, cfg)
+    state = load_state(slug)
+    t, out = 0.0, []
+    for ch in ep.chapters:
+        secs = state.get("durations", {}).get(ch["vo"])
+        if secs is None:
+            secs = ep.est_seconds(len(ch["speech"]))
+        out.append((t, ch))
+        t += secs + ep.gap
+    return out
+
+
+def fmt_ts(t: float) -> str:
+    t = int(t)
+    return f"{t // 3600}:{t % 3600 // 60:02d}:{t % 60:02d}" if t >= 3600 else f"{t // 60}:{t % 60:02d}"
+
+
+def cmd_youtube(args):
+    d = ep_dir(args.slug)
+    meta = load_meta(args.slug)
+    if not meta.get("title"):
+        raise EpError("youtube/meta.yaml の title が空です（/yt-meta で作成）")
+    lines = []
+    for t, ch in chapter_starts(args.slug):
+        lines.append(f"{fmt_ts(t)} {ch['title'] or meta.get('intro_chapter', 'はじめに')}")
+    desc = (meta.get("description") or "").replace("{{CHAPTERS}}", "\n".join(lines))
+    (d / "youtube/title.txt").write_text(meta["title"].strip() + "\n", encoding="utf-8")
+    (d / "youtube/description.txt").write_text(desc.strip() + "\n", encoding="utf-8")
+    tags = meta.get("tags") or []
+    (d / "youtube/tags.txt").write_text("\n".join(tags) + "\n", encoding="utf-8")
+    # YouTube の「文字起こしの自動同期」に使えるナレーション全文
+    ep = Episode(args.slug, load_config())
+    transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
+    (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")
+    warn = []
+    if len(meta["title"]) > 100:
+        warn.append("タイトルが100字を超えています")
+    if len(",".join(tags)) > 500:
+        warn.append("タグの合計が500字を超えています")
+    if len(desc) > 5000:
+        warn.append("概要欄が5000字を超えています")
+    if "{{CHAPTERS}}" not in (meta.get("description") or ""):
+        warn.append("概要欄に {{CHAPTERS}} がありません（チャプターが入りません）")
+    if lines and not lines[0].startswith("0:00"):
+        warn.append("最初のチャプターが 0:00 ではありません")
+    print("書き出し: youtube/title.txt, description.txt, tags.txt, transcript.txt")
+    for w in warn:
+        print("  注意: " + w)
+
+
+def cmd_qa(args):
+    d = ep_dir(args.slug)
+    state = load_state(args.slug)
+    video = ROOT / (state.get("final_video") or f"productions/{args.slug}/output/{args.slug}.mp4")
+    if args.video:
+        video = Path(args.video).resolve()
+    if not video.exists():
+        raise EpError(f"{video} がありません")
+    report = []
+    dur = probe_duration(video)
+    report.append(f"尺: {fmt_ts(dur)}（{dur:.1f}秒）")
+    p = run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,r_frame_rate,codec_name",
+             "-of", "csv=p=0", str(video)], capture=True)
+    report.append(f"映像: {p.stdout.strip()}")
+    p = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "ebur128=peak=true", "-f", "null", "-"],
+            capture=True, check=False)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", p.stderr)
+    tp = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", p.stderr)
+    if m:
+        report.append(f"音量: {m[-1]} LUFS（目標 -14 ±1） / ピーク {tp[-1] if tp else '?'} dBFS")
+    p = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-vf", "blackdetect=d=0.8:pix_th=0.06", "-an", "-f", "null", "-"],
+            capture=True, check=False)
+    blacks = re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", p.stderr)
+    report.append(f"黒画面（0.8秒以上）: {len(blacks)}か所 " + " ".join(f"{fmt_ts(float(a))}" for a, _ in blacks[:10]))
+    p = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video), "-af", "silencedetect=n=-45dB:d=2.5", "-vn", "-f", "null", "-"],
+            capture=True, check=False)
+    sil = re.findall(r"silence_start: ([\d.]+)", p.stderr)
+    report.append(f"無音（2.5秒以上）: {len(sil)}か所 " + " ".join(fmt_ts(float(s)) for s in sil[:10]))
+    rdir = d / "review"
+    rdir.mkdir(parents=True, exist_ok=True)
+    every = max(5, int(dur / 60))
+    grid = rdir / "frames.jpg"
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(video), "-vf",
+         f"fps=1/{every},scale=384:-1,tile=6x10:padding=4:color=gray", "-frames:v", "1", str(grid)])
+    report.append(f"コマ一覧（{every}秒ごと）: {rel(grid, ROOT)}")
+    (rdir / "qa.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
+    print("\n".join(report))
+
+
+def cmd_status(args):
+    d = ep_dir(args.slug)
+    state = load_state(args.slug)
+    have = lambda p: "✓" if (d / p).exists() else "·"
+    print(f"[{args.slug}]")
+    for p, label in [("BRIEF.md", "ブリーフ"), ("research/facts.md", "事実シート"), ("script.md", "台本"),
+                     ("research/factcheck.md", "ファクトチェック"), ("episode.yaml", "絵コンテ"),
+                     ("youtube/meta.yaml", "タイトル・概要欄"), (f"output/{args.slug}.mp4", "完成動画"),
+                     ("youtube/thumbnail.png", "サムネイル"), ("youtube/description.txt", "概要欄（確定）"),
+                     ("review/qa.txt", "QA")]:
+        print(f"  {have(p)} {label:<14} {p}")
+    outs = state.get("outputs", {})
+    print(f"  記録済み成果物: 音声 {sum(1 for n in outs if n.startswith('vo-') and n.endswith('.audio'))}章 / "
+          f"画像 {sum(1 for n in outs if n.startswith('img-'))}枚")
+    for b in state.get("builds", [])[-6:]:
+        print(f"  build {b['id']} {b['stage']:<8} {b.get('status')} 有料{b.get('paid_requests', 0)}件")
+
+
+def cmd_scriptstats(args):
+    """script.md のナレーション字数と推定尺（見出し行・箇条書き・〔F..〕・読み指定を除いて数える）。"""
+    cfg = load_config()
+    p = ep_dir(args.slug) / "script.md"
+    if not p.exists():
+        raise EpError(f"{p} がありません")
+    total, rows, cur, buf = 0, [], "（前置き）", []
+    def flush():
+        nonlocal total
+        n = len(re.sub(r"\s", "", spoken("".join(buf))))
+        if n:
+            rows.append((cur, n)); total += n
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            flush(); cur, buf = line[3:].strip(), []
+        elif line.startswith("#") or line.startswith("- ") or line.startswith(">"):
+            continue
+        else:
+            buf.append(line)
+    flush()
+    cps = float(cfg["video"]["chars_per_second"])
+    lo, hi = cfg["video"]["target_chars"]
+    for name, n in rows:
+        print(f"  {name:<16} {n:>5}字  ~{n / cps / 60:.1f}分")
+    print(f"合計 {total}字（目標 {lo}〜{hi}字） / 推定 {total / cps / 60:.1f}分（{cps}字/秒）")
+
+
+# ------------------------------------------------------------------ narrator voice (channel setup)
+
+def cmd_voice_design(args):
+    """config.yaml の design_description と sample_line から、声の候補を n 個つくる（有料）。"""
+    cfg = load_config()
+    vc = cfg["voice"]
+    d = ROOT / "productions" / "_voice"
+    for sub in ("authors", "runs"):
+        (d / sub).mkdir(parents=True, exist_ok=True)
+    model = vc.get("design_model", "fish")
+    alias, module = ("fish", "@hypit/fishaudio-speech@1") if model == "fish" else ("eleven", "@hypit/elevenlabs-speech@1")
+    desc = clean(vc["design_description"])
+    sample = clean(vc["sample_line"])
+    if model == "eleven" and not (100 <= len(sample) <= 1000 and 20 <= len(desc) <= 1000):
+        raise EpError("ElevenLabs は sample_line 100〜1000字・design_description 20〜1000字が必要です")
+    names = [f"narrator-{chr(97 + i)}" for i in range(args.n)]
+    body = "".join(f'  <{alias}:VoiceDesign id="{n}" speech={{story.segment.sample.speech}}>{xml_attr(desc)}</{alias}:VoiceDesign>\n' for n in names)
+    (d / "authors/voice.svml").write_text(f"""<?svml using="@hypit/markup@1"?>
+<!-- 自動生成: python3 tools/ep.py voice-design。正本は channel/config.yaml の voice -->
+<svml>
+  <import from="@hypit/script@1"/>
+  <import as="{alias}" from="{module}"/>
+  <script id="story">
+    <sample>{script_prose(vc["sample_line"])}</sample>
+  </script>
+{body}</svml>
+""", encoding="utf-8")
+    run_path = d / "runs/voice.svrun"
+    run_path.write_text(svrun("../authors/voice.svml", [f"{n}.reference" for n in names], []), encoding="utf-8")
+    comp = {"run": run_path, "author": d / "authors/voice.svml", "reused": 0}
+    (d / "state.json").exists() or save_state("_voice", {"outputs": {}, "builds": [], "durations": {}})
+    bid = submit("_voice", comp, "voice-design", args.yes)
+    run(HYPIT + ["status", bid, "--watch"], check=False)
+    b = record_build("_voice", bid)
+    cdir = ROOT / "channel/voice/candidates"
+    cdir.mkdir(parents=True, exist_ok=True)
+    for n in names:
+        dst = cdir / f"{n}-{bid[-6:]}.wav"
+        r = run(HYPIT + ["get", bid, "--output", f"{n}.reference", "--to", rel(dst, ROOT)], check=False, capture=True)
+        if r.returncode == 0:
+            print(f"候補: {rel(dst, ROOT)}（{probe_duration(dst):.1f}秒）")
+    print("試聴して、採用する候補を `python3 tools/ep.py voice-accept <ファイル>` で確定してください。")
+
+
+def cmd_voice_accept(args):
+    cfg = load_config()
+    src = Path(args.file).resolve()
+    if not src.exists():
+        raise EpError(f"{src} がありません")
+    dst = ROOT / cfg["voice"]["reference"]
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists():
+        backup = dst.with_name(f"narrator-replaced-{dt.datetime.now():%Y%m%d%H%M%S}{dst.suffix}")
+        shutil.move(dst, backup)
+        print(f"以前の声を退避: {rel(backup, ROOT)}（声を変えると全回の音声IDが変わります）")
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-ar", "48000", "-ac", "1", str(dst)])
+    print(f"採用: {rel(dst, ROOT)}（{probe_duration(dst):.1f}秒）")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("new"); p.add_argument("slug"); p.add_argument("--title"); p.set_defaults(f=cmd_new)
+    p = sub.add_parser("lint"); p.add_argument("slug"); p.set_defaults(f=cmd_lint)
+    p = sub.add_parser("scriptstats"); p.add_argument("slug"); p.set_defaults(f=cmd_scriptstats)
+    p = sub.add_parser("animatic"); p.add_argument("slug"); p.add_argument("--fast", action="store_true")
+    p.add_argument("--range"); p.set_defaults(f=cmd_animatic)
+    p = sub.add_parser("build"); p.add_argument("slug"); p.add_argument("stage", choices=["voice", "images", "final", "preview"])
+    p.add_argument("--yes", action="store_true"); p.add_argument("--range"); p.set_defaults(f=cmd_build)
+    p = sub.add_parser("pricing"); p.add_argument("slug"); p.add_argument("stage", choices=["voice", "images", "final"]); p.set_defaults(f=cmd_pricing)
+    p = sub.add_parser("wait"); p.add_argument("slug"); p.add_argument("build", nargs="?"); p.set_defaults(f=cmd_wait)
+    p = sub.add_parser("record"); p.add_argument("slug"); p.add_argument("build"); p.set_defaults(f=cmd_record)
+    p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)
+    p = sub.add_parser("thumbnail"); p.add_argument("slug"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_thumbnail)
+    p = sub.add_parser("youtube"); p.add_argument("slug"); p.set_defaults(f=cmd_youtube)
+    p = sub.add_parser("qa"); p.add_argument("slug"); p.add_argument("--video"); p.set_defaults(f=cmd_qa)
+    p = sub.add_parser("status"); p.add_argument("slug"); p.set_defaults(f=cmd_status)
+    p = sub.add_parser("voice-design"); p.add_argument("--n", type=int, default=3); p.add_argument("--yes", action="store_true")
+    p.set_defaults(f=cmd_voice_design)
+    p = sub.add_parser("voice-accept"); p.add_argument("file"); p.set_defaults(f=cmd_voice_accept)
+    args = ap.parse_args()
+    try:
+        args.f(args)
+    except EpError as e:
+        print(f"エラー: {e}", file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

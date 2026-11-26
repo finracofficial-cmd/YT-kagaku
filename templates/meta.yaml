@@ -1,0 +1,24 @@
+# /yt-meta が埋める。tools/ep.py youtube が title.txt / description.txt / tags.txt を書き出す。
+title: ""
+title_candidates: []        # 採点つきの候補（A/Bテスト用）
+intro_chapter: はじめに      # チャプター一覧で導入に付ける名前
+thumbnail:
+  line1: ""                 # 白文字（4〜9字）
+  line2: ""                 # 赤文字（4〜9字）
+  badge: ""                 # 例: ★★★☆☆（通信簿の総合）
+  prompt: ""                # 背景画像のプロンプト（英語）。thumbnail-rules.md の型
+description: |
+  ここに要約段落
+
+  ▼チャプター
+  {{CHAPTERS}}
+
+  ▼出典
+  ・
+
+  ▼ご注意
+  ・
+tags: []
+upload:
+  altered_content: true     # 実在の場所等をAIで写実的に描いた回は true
+  notes: ""

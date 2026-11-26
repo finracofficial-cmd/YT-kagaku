@@ -1,0 +1,168 @@
+# YT-kagaku：日本の新技術解説チャンネルを Claude Code で自動制作する
+
+「明日をつくる日本の技術」（2026年11月開設、3週間で10本・最大17万回再生）を**型として**分析し、
+同じジャンルの**オリジナル**チャンネル（仮称「ニッポン技術の授業」）の動画を、
+**テーマ選定 → 調査 → 台本 → ファクトチェック → 絵コンテ → タイトル/概要欄 → 音声・画像生成 → 編集 → サムネ → QA**
+まで Claude Code で作るための一式です。動画の組み立てには [Hypit](https://github.com/hypit-ai/hypit) を使います。
+
+## 全体の流れ
+
+```
+/yt-episode  ……… 下の全部を順番に実行（途中で止まるのは「有料の承認」と「要確認の事実」だけ）
+
+ /yt-theme        Web検索で直近の日本発技術を集め、7観点で採点 → 上位3件を提案      無料
+ /yt-research     一次情報から出典つき事実シート research/facts.md                    無料
+ /yt-script       元・物理教師が語る約7,000字・20分の台本 script.md                   無料
+ /yt-factcheck    全主張を出典にさかのぼって検証・読み方の確認                          無料
+ /yt-storyboard   約100シーンに分割、写真プロンプトと図表カードを決定 episode.yaml       無料
+ /yt-meta         タイトル5案を採点、サムネ文字、概要欄（出典・注記）、タグ              無料
+ /yt-produce      ① ビデオコンテ（仮音声・仮画像で全体確認）                            無料
+                  ② 音声：Fish Audio の声クローン（章ごと）                              有料
+                  ③ 画像：Nano Banana 2（約60〜70枚）→ コンタクトシートで確認              有料
+                  ④ 本編：言葉に合わせて絵を切り替え（WhisperX アライメント）、ズーム、     有料（アライメントのみ）
+                     クロスフェード、図表カード、ラベル、BGM → 1920×1080 MP4（-14 LUFS）    レンダリングは無料
+                  ⑤ サムネ背景（1枚）＋文字合成、概要欄にチャプター時刻を差し込み          有料1件
+ /yt-qa           尺・音量・黒画面・コマ一覧・サムネ・概要欄を検査 → 公開前チェックリスト  無料
+```
+
+公開（YouTube へのアップロード）はオーナーが行います（`productions/<slug>/youtube/` に必要なものが揃います）。
+
+## できあがるもの（1本あたり）
+
+```
+productions/<slug>/
+├── output/<slug>.mp4          完成動画（約20分・1920×1080・30fps）
+├── youtube/title.txt          タイトル
+├── youtube/description.txt    概要欄（要約・チャプター・出典・注記・ハッシュタグ）
+├── youtube/tags.txt           タグ
+├── youtube/thumbnail.png      サムネイル（1280×720）
+├── youtube/transcript.txt     字幕用の全文（YouTube の自動同期に使う）
+├── review/CHECKLIST.md        公開前チェックリスト
+├── script.md / research/      台本・事実シート・ファクトチェック記録
+└── episode.yaml               映像と読み上げの正本（直したいときはここを直す）
+```
+
+## セットアップ
+
+### 1. 環境（無料）
+
+```bash
+bash tools/setup.sh
+```
+
+Node.js 22 以上・Python 3.10 以上・ffmpeg が必要です。スクリプトが Hypit スキルのインストール
+（`npx skills add hypit-ai/hypit -g`）、`npm ci`、レンダリング用ブラウザの準備まで行います。
+
+動作確認（課金なし・数分）：
+
+```bash
+python3 tools/ep.py animatic 00-trailer --fast
+```
+
+`productions/00-trailer/output/00-trailer-animatic.mp4` ができれば OK です。
+
+### 2. HypiHub（音声・画像の生成サービス）
+
+1. https://hypit.ai でアカウントを作り、プランかクレジットを購入（2026年11月時点の公開価格：
+   Starter $9.90/月＝1,800クレジット、Pro $39.90/月＝10,000クレジット、追加 2,000クレジット $15〜）
+2. ログイン：
+
+   ```bash
+   npm exec --no -- hypit auth login hypihub.default
+   ```
+
+3. `channel/config.yaml` の `budget.per_episode_usd` に1本あたりの上限を書く（0 のままだと毎回承認を求めます）
+
+### 3. ナレーターの声（初回だけ）
+
+Claude Code で `/yt-setup voice` を実行すると、`config.yaml` の声の設定から候補を3つ作ります。
+試聴して1つ選ぶと `channel/voice/narrator.wav` になり、以後すべての回でこの声を使います。
+
+### 4. 確定させる【仮】の項目
+
+`channel/CHANNEL.md` と `channel/config.yaml` の【仮】（チャンネル名・ナレーターの名前と設定・締めの言葉・
+ハッシュタグ）。BGM を使うなら `channel/audio/bgm.mp3` を置く。
+
+## 使い方
+
+Claude Code で：
+
+```
+/yt-episode
+```
+
+テーマを指定するなら `/yt-episode ペロブスカイト太陽電池の量産`、途中から再開するなら `/yt-episode <slug>`、
+台本までで止めるなら `/yt-episode --until script`。工程ごとに個別のコマンド（`/yt-theme` など）も使えます。
+
+コマンドラインで直接動かす場合（`python3 tools/ep.py --help`）：
+
+```bash
+python3 tools/ep.py lint <slug>               # episode.yaml の検査（字数・推定尺）
+python3 tools/ep.py animatic <slug> --fast    # 無料のビデオコンテ
+python3 tools/ep.py build <slug> voice        # 有料件数と料金資料を表示して停止 → 承認後 --yes
+python3 tools/ep.py wait <slug>               # 完了待ち・成果物の記録
+python3 tools/ep.py build <slug> images --yes && python3 tools/ep.py wait <slug>
+python3 tools/ep.py contact <slug>            # 生成画像のコンタクトシート
+python3 tools/ep.py build <slug> final && python3 tools/ep.py wait <slug>
+python3 tools/ep.py thumbnail <slug> --yes
+python3 tools/ep.py youtube <slug>
+python3 tools/ep.py qa <slug>
+```
+
+## 費用と時間の目安
+
+- **画像**：約60〜70枚。GPT Image 2 換算で1枚 約7クレジット（公開ページの「Starter で約260枚」から逆算）→
+  1本 約450〜500クレジット。Nano Banana 2 の単価は公開ページに無いので、ログイン後に
+  `python3 tools/ep.py pricing <slug> images` で確認してください。
+- **音声（約7,000字）とアライメント（約20分）**：単価は公開ページに無いため、`ep.py pricing <slug> voice` で確認。
+- **再生成は差分だけ**：episode.yaml の一文やプロンプトを直すと、その章の音声・その画像だけが再生成されます
+  （成果物は内容のハッシュで管理され、`state.json` に記録されます）。
+- **レンダリング**：ローカル（無料）。実測で、4コアのクラウド環境で 1080p の2分動画が約5分半（実時間の約2.8倍）。
+  20分の本編は約1時間。コア数の多いマシンほど速くなります（`hypit.runtime.json` の html.local は `"workers": "auto"`）。
+  ビデオコンテ（`animatic --fast`、960×540・15fps）は数倍速く、20分でも十数分です。
+
+## 途中で止めて、あとで続きから作るとき
+
+- 進捗は各回の `BRIEF.md` のチェックと `state.json`（生成済みの成果物の記録）に残ります。`/yt-episode <slug>` で再開できます。
+- 生成した音声・画像は `productions/<slug>/media/` にもファイルとして書き出されます。同じマシンなら Hypit の
+  Build Result から、別のマシン・新しいクラウドセッションならこのファイルから再利用されるので、**再課金されません**
+  （ただしアライメントだけはファイル化できないため、別環境では再実行＝少額の課金になります）。
+- `media/` は大きいので既定では git に入れません。クラウドのセッションをまたぐ場合は、1本を1セッションで
+  仕上げるか、`media/` と `state.json` を保存しておいてください。
+- クラウドの使い捨て環境では HypiHub のログインもセッションごとに必要です（`/yt-setup`）。
+
+## 方針（チャンネル設計の要点）
+
+- 参考チャンネルから踏襲するのは**型**（伸びるテーマの選び方、構成、誠実さ）だけ。語り手・決め台詞・
+  章の名前・配色・サムネ・台本・映像は別物（`channel/CHANNEL.md` 冒頭）。
+- 独自性：元・高校物理教師の語り手、「黒板の時間」（たとえ話）、「実用化の通信簿」（5項目★採点）、
+  「今日の宿題」（コメント質問）。読み仮名指定で読み間違いゼロ、概要欄に出典を必ず掲載。
+- 事実は一次情報の出典つきのみ。実在の人物の顔・ロゴは生成しない。AI画像・合成音声・架空のキャラクターであることを
+  概要欄に明記し、必要に応じて YouTube の「改変または合成されたコンテンツ」を申告。
+- YouTube の収益化ポリシー（大量生産・繰り返しの多いコンテンツ）に当たらないよう、毎回の調査と独自の解説を必須にし、
+  公開前に人間が最終確認する。
+
+## 任意：許可プロンプトを減らす
+
+制作中のコマンド確認が多いと感じたら、オーナー自身の判断で `.claude/settings.json` に次のような許可を追加できます
+（有料の `--yes` と直接の `hypit build` は確認を残す例）：
+
+```json
+{
+  "permissions": {
+    "allow": ["Bash(python3 tools/ep.py *)", "Bash(npm exec --no -- hypit status *)", "Bash(npm exec --no -- hypit logs *)", "WebSearch", "WebFetch"],
+    "ask": ["Bash(python3 tools/ep.py * --yes)", "Bash(npm exec --no -- hypit build *)"]
+  }
+}
+```
+
+## フォルダ
+
+```
+channel/        チャンネル設計書・設定・スタイルガイド・声・BGM・過去回
+references/     参考チャンネル/動画の分析（字幕・メタデータ・ストーリーボード）
+templates/      回のテンプレート（BRIEF・事実シート・meta・episode の例）
+tools/          ep.py（制作コマンド）・cards.py（図表カード）・capture-cards.mjs・setup.sh
+productions/    回ごとのフォルダ（00-trailer はチャンネル紹介動画の例）
+.claude/skills/ Claude Code のスキル（/yt-episode ほか）
+```
