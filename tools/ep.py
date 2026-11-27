@@ -149,8 +149,25 @@ def clean(text: str) -> str:
     return text.strip()
 
 
+_LEXICON: dict | None = None
+
+
+def lexicon() -> dict:
+    """channel/readings.yaml（表記: よみ）。台本で [[表記|よみ]] を付け忘れても、ここにある語は必ずこの読みで読み上げる。"""
+    global _LEXICON
+    if _LEXICON is None:
+        p = ROOT / "channel" / "readings.yaml"
+        _LEXICON = {str(k): str(v) for k, v in (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).items()} if p.exists() else {}
+    return _LEXICON
+
+
 def spoken(text: str) -> str:
-    return READING_RE.sub(lambda m: m.group(2), clean(text))
+    lex = lexicon()
+    if not lex:
+        return READING_RE.sub(lambda m: m.group(2), clean(text))
+    words = "|".join(re.escape(w) for w in sorted(lex, key=len, reverse=True))
+    pat = re.compile(READING_RE.pattern + "|" + words)
+    return pat.sub(lambda m: m.group(2) if m.group(1) is not None else lex[m.group(0)], clean(text))
 
 
 def displayed(text: str) -> str:
