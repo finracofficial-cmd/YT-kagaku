@@ -22,6 +22,16 @@ video:
   chars_per_second: 5.8               # 読み上げ速度の見積もり。最初の音声ビルド後に実測値で更新する
 
 voice:
+  # elevenlabs = ElevenLabs API（ELEVENLABS_API_KEY）で章ごとに読み上げ。文字単位のタイミングも返るので
+  #              言葉に合わせた絵の切り替えが無料で正確にできる（既定）
+  # hypihub    = HypiHub 経由の Fish Audio 声クローン＋WhisperX（下の reference 等を使う）
+  provider: elevenlabs
+  elevenlabs:
+    voice_id: QBFMSBh1y6H4T4Eg1iJP    # 【仮】Yoshiyuki Fujisawa（落ち着いた低めの日本人男性）。試聴: channel/voice/previews/
+    model_id: eleven_multilingual_v2  # 長いナレーションで安定。表情を強めたいなら eleven_v3
+    output_format: mp3_44100_192
+    settings: {stability: 0.6, similarity_boost: 0.8, style: 0.05, use_speaker_boost: true, speed: 1.0}
+  # ---- 以下は provider: hypihub のときに使う
   # 声の基準（Voice Reference）。/yt-setup voice で作り、オーナーが試聴して採用したものを置く。
   reference: channel/voice/narrator.wav
   clone_model: fish                   # fish = Fish Audio Voice Clone（日本語に強い）
@@ -36,7 +46,16 @@ voice:
     一個うまく削るのは腕。千個そろえて削れて、はじめて技術だ。今日は、そんな話をします。
 
 images:
-  # nano-banana-2 | nano-banana-pro | gpt-image-2 | seedream-5-lite
+  # openai  = OpenAI Images API（OPENAI_API_KEY）で直接生成（既定）
+  # hypihub = HypiHub 経由（下の model / resolution）
+  provider: openai
+  openai:
+    model: gpt-image-2
+    size: 1536x1024                   # 横長。保存時に中央を 16:9（1920x1080）に切り抜く
+    quality: medium                   # low | medium | high（本編の写真）
+    thumbnail_quality: high           # サムネ背景
+    concurrency: 4
+  # ---- 以下は provider: hypihub のときに使う（nano-banana-2 | nano-banana-pro | gpt-image-2 | seedream-5-lite）
   model: nano-banana-2
   resolution: 2K
   # 全プロンプトの先頭に付ける撮影スタイル（報道・ドキュメンタリー写真の質感）
@@ -49,22 +68,28 @@ images:
     No readable text, no letters, no numbers, no logos, no brand marks, no watermarks.
     Any people are anonymous, seen from behind, at a distance, or with faces not clearly visible.
 
+stock:
+  # type: video のシーンの実写映像。Pexels（無料・商用/YouTube利用可・クレジット表記不要）の API キー PEXELS_API_KEY が必要
+  provider: pexels
+
 audio:
   bgm: channel/audio/bgm.mp3          # オーナーが用意（YouTube で使えるライセンスのもの）。無ければBGMなし
   bgm_gain: 0.06
   voice_gain: 1.0
 
 timing:
-  # align        = 音声をWhisperXでアライメントし、言葉に合わせて絵を切り替える（本番の既定）
+  # ElevenLabs の音声があれば自動で timestamps（文字単位のタイミング）を使う。以下は HypiHub のとき:
+  # align        = 音声をWhisperXでアライメントし、言葉に合わせて絵を切り替える
   # proportional = 章の実測秒数を字数比で割り振る（アライメント不要。ビデオコンテの既定）
   mode: align
   language: ja
 
 budget:
-  # 1本あたりの承認済み上限（USD）。`ep.py pricing` の結果がこれ以下なら確認なしで進めてよい。
-  # 0 のときは有料ビルドの前に毎回オーナーの承認を取る。【仮】
+  # 1本あたりの承認済み上限（USD）。見積もりがこれ以下なら確認なしで進めてよい。
+  # 0 のときは有料の生成（ep.py gen / build の --yes）の前に毎回オーナーの承認を取る。【仮】
+  # ElevenLabs はプランの月間文字数の範囲なら追加料金なし（ep.py gen が残りを表示）。OpenAI 画像は枚数×単価。
   per_episode_usd: 0
-  account: hypihub.default            # 課金に使う Endpoint（hypit.runtime.json）
+  account: hypihub.default            # HypiHub を使うときの Endpoint（hypit.runtime.json）
 
 publish:
   category: 科学と技術

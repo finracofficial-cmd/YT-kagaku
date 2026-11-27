@@ -1,5 +1,6 @@
 # episode.yaml の完全な例（チャンネル紹介動画）。書き方は channel/style/storyboard-guide.md
-# 本編はこの約10倍（21〜22分・約110シーン）で、構造は references/channel/STRUCTURE.md に従う。
+# 本編はこの約10倍（21〜22分・約150〜160ショット）。構造は references/channel/STRUCTURE.md、
+# 画面の型は references/ship-engine/ANALYSIS.md（実写6割・写真2割・図1割、白フラッシュ12〜18回）。
 slug: 00-trailer
 title: 日本の技術を、町工場の目で…ニッポン技術の最前線へようこそ
 next: 第1回（テーマは近日公開）
@@ -10,10 +11,9 @@ chapters:
     scenes:
       - text: 日本のどこかの町で、今日も、世界でまだ誰も作ったことのないものが作られています。
         visual:
-          type: photo
-          prompt: >-
-            Aerial view at early morning of a small Japanese coastal town, a new low-rise factory
-            beside rice fields, soft mist over green hills, a two-lane road leading to the gate.
+          type: video                      # 実写の映像素材（Pexels の検索語。英語）
+          stock: aerial view industrial factory japan coast
+          prompt: Aerial view at early morning of a small Japanese coastal town with a new low-rise factory beside rice fields, soft mist over green hills.   # Pexels のキーが無いときの代わり
           label: 日本の地方の工場（イメージ）
       - text: ただし、それはテレビで派手に紹介されるものではありません。小さな部品や、白い粉や、薄い板です。
         visual:
@@ -21,41 +21,48 @@ chapters:
           prompt: >-
             Close-up of a gloved hand holding a thin polished crystal wafer under clean-room lighting,
             shallow depth of field, cool white and soft blue tones.
-          frame: true
+          frame: blur                      # ぼかした背景＋白枠
       - text: 私は東京・大田区の町工場で四十五年、旋盤で金属を削ってきました。
-        visual:
-          type: map
-          pref: 東京都
-          name: 大田区
-          sub: 東京都
+        visual: {type: map, pref: 東京都, name: 大田区, sub: 東京都}
       - text: 工場では、こう教わりました。一個うまく削るのは腕。千個そろえて削れて、はじめて技術だ。
+        transition: flash                  # 白フラッシュ＋シュッ（話題の切り替わりに）
+        visual:
+          type: video
+          stock: cnc lathe machining metal close up
+          prompt: Close-up of an old metal lathe cutting a shiny steel part, metal shavings curling, warm tungsten light.
+          headline: {text: 千個そろえて、はじめて技術, style: marker}
+      - text: このチャンネルでは、日本の会社が生んだ新しい技術を、毎回ひとつずつお話しします。
         visual:
           type: photo
           prompt: >-
-            An old metal lathe in a small Tokyo machine shop, metal shavings curling from the cutting tool,
-            warm tungsten light, a worker's hands seen from the side, no face visible.
-          headline: {text: 千個そろえて、はじめて技術}
-      - text: このチャンネルでは、日本の会社が生んだ新しい技術を、毎回ひとつずつお話しします。
-        visual:
-          type: bullets
-          title: 毎回、必ずお伝えすること
-          items: [会社の名前, 作っている場所, 今どこまで来ているか]
+            Engineers in work uniforms and helmets inspecting a large industrial engine in a bright factory hall,
+            seen from behind and the side, faces not visible.
+          panel: {title: 毎回、必ずお伝えすること, items: [会社の名前, 作っている場所, 今どこまで来ているか], side: right}
 
-  # ---- 本編の章（見出しあり）
+  # ---- 本編の章（見出しあり。章タイトルは実写の上）
   - title: 弱点と疑問
     scenes:
       - text: 弱点と疑問。いい話ばかりではありません。理論上の数字と、実際に作れた数字は、きちんと分けてお話しします。
-        visual: {type: title}
+        transition: flash
+        visual:
+          type: title
+          stock: industrial chimney smoke dusk      # 章タイトルを実写の上に（無ければ紺の方眼）
+          prompt: Industrial chimneys releasing white smoke against a dusky grey sky, dark and moody.
       - text: 研究室でひとつ作れることと、工場で毎日同じものを作れることは、まったく別の仕事だからです。
         visual:
-          type: compare
-          left: {title: 研究室, items: [ひとつ作れた, 条件をそろえて測った]}
-          right: {title: 工場, items: [毎日同じ品質で, 安く大量に]}
+          type: photo
+          prompt: >-
+            A dim laboratory bench with a single prototype metal part under a desk lamp, dark background,
+            moody blue and amber light.
+          link: {left: 研究室で1つ, right: 工場で毎日1000個}
 
   - title: いつ買えて、いくらなのか
     scenes:
       - text: いつ買えて、いくらなのか。発表されていないことは、発表されていないと、正直にお伝えします。
-        visual: {type: title}
+        visual:
+          type: title
+          prompt: >-
+            A modern Japanese showroom at night with a covered product on a pedestal, soft spotlights, empty and quiet.
       - text: 研究、試作、量産、そして製品。今どの段階にあるのかを、毎回はっきりさせます。
         visual:
           type: timeline
@@ -68,27 +75,33 @@ chapters:
           now: 1
       - text: 数字は、比べてお見せします。何倍なのか、何年先なのか。
         visual:
-          type: bars
-          title: 比べてお見せします
-          unit: 倍
-          items:
-            - {label: いまの材料, value: 1, display: "1"}
-            - {label: 新しい材料, value: 3, display: 3倍}
-          note: ※説明用の例です
+          type: video
+          stock: cargo ship sailing ocean aerial
+          prompt: Aerial view of a large cargo ship sailing on a deep blue ocean, white wake behind it, clear daylight.
+          bignum: {value: "3", unit: 倍, label: 数字は比べてお見せします}
 
   - title: では世界は
     scenes:
       - text: では世界は。毎回、最後に、日本がこの競争のどこにいるのかをお話しします。
-        visual: {type: title}
+        transition: flash
+        visual:
+          type: title
+          stock: container port cranes night
+          prompt: A container port at night with tall cranes lit by orange lights reflected in calm black water.
       - text: 中国、アメリカ、ヨーロッパ。材料と工場をどこが持っているのかが、そのまま国の強さになる時代です。
+        visual:
+          type: pair
+          left: {prompt: "A huge modern shipyard with red gantry cranes and ships under construction, aerial view, hazy daylight.", caption: 海外の工場}
+          right: {prompt: "A compact, tidy Japanese factory floor with precise machines and workers in blue uniforms seen from behind.", caption: 日本の工場}
+      - text: 量では負けても、質と量産の準備では勝てるのか。そこを毎回、確かめます。
         visual:
           type: photo
           prompt: >-
-            A large container port at dusk with cranes and stacked shipping containers, ships at the quay,
-            orange sky reflected on calm water.
-          panel:
-            title: 毎回くらべる相手
-            items: [中国, アメリカ, ヨーロッパ, 日本の国内のライバル]
+            Technical cutaway illustration of a large marine engine on a clean white background, precise industrial
+            drawing style with soft shading.
+          frame: grid
+          callouts:
+            - {x: 42, y: 40, text: 燃料を入れるところ}
 
   # ---- 答えと CTA（見出しなし）
   - title: null
@@ -102,14 +115,16 @@ chapters:
           name: {name: 松本 健三, role: 旋盤職人（架空の語り手）}
       - text: さて、皆さんにお聞きします。日本の技術で、いちばん気になるのは、電池ですか、それとも半導体ですか。一言でコメントに書いてください。
         visual:
-          type: number
-          value: "?"
-          label: 電池か、半導体か
-          sub: コメントで教えてください
+          type: video
+          stock: engineer hands assembling battery cells factory
+          prompt: Gloved hands of a worker assembling rows of battery cells on a clean factory line, cool white light.
+          headline: {text: 電池か、半導体か, style: glitch}
       - text: ニッポン技術の最前線でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+        transition: flash
         visual:
           type: photo
           prompt: >-
             Wide view of a Japanese industrial waterfront at golden hour, a modern factory and calm sea,
             mountains in the distance, warm and hopeful mood.
-          motion: pull-out
+          frame: dark
+          headline: {text: 2027年 量産へ, style: box}

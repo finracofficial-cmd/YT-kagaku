@@ -15,7 +15,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-CARD_VERSION = "2"  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
+CARD_VERSION = "3"  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
 
 THEME = {
     "navy": "#0c1f3d",
@@ -33,6 +33,7 @@ THEME = {
 }
 
 FONT_SHEETS = [
+    "@fontsource/noto-sans-jp/300.css",
     "@fontsource/noto-sans-jp/400.css",
     "@fontsource/noto-sans-jp/700.css",
     "@fontsource/noto-sans-jp/900.css",
@@ -315,32 +316,113 @@ def card_timeline(v, ctx):
 # ---------------------------------------------------------------- overlays (transparent, over photos)
 
 def card_label(v, ctx):
+    """左下の地名札と、引き出し線つきのラベル（callouts: [{x, y, text}]、x/y は画面の%）。"""
     css = f"""
 .frame{{justify-content:flex-end;padding:0 0 90px 90px}}
 .lb{{align-self:flex-start;background:{THEME['band']};color:#fff;font-weight:700;font-size:42px;
   padding:14px 34px 14px 28px;border-left:10px solid {THEME['gold']};letter-spacing:.05em}}
+.co{{position:absolute;display:flex;align-items:center}}
+.co .dot{{width:22px;height:22px;border-radius:50%;background:{THEME['gold']};box-shadow:0 0 0 5px rgba(255,255,255,.8)}}
+.co .ln{{width:150px;height:3px;background:rgba(255,255,255,.9)}}
+.co .tx{{background:rgba(6,14,28,.85);color:#fff;font-weight:700;font-size:38px;padding:10px 24px;border:2px solid rgba(255,255,255,.8);white-space:nowrap}}
 """
-    return _doc("", f'<div class="lb">{esc(v.get("text",""))}</div>', ctx, css, transparent=True)
+    parts = [f'<div class="lb">{esc(v["text"])}</div>'] if v.get("text") else []
+    for c in v.get("callouts") or []:
+        x, y = float(c.get("x", 50)), float(c.get("y", 50))
+        left = x > 62
+        order = '<div class="tx">{t}</div><div class="ln"></div><div class="dot"></div>' if left else \
+                '<div class="dot"></div><div class="ln"></div><div class="tx">{t}</div>'
+        pos = (f"right:{100 - x}%;margin-right:-11px" if left else f"left:{x}%;margin-left:-11px")
+        parts.append(f'<div class="co" style="{pos};top:{y}%;margin-top:-11px">' + order.format(t=esc(c.get("text", ""))) + "</div>")
+    return _doc("", "".join(parts), ctx, css, transparent=True)
 
 
 def card_headline(v, ctx):
+    """実写に重ねる文字。style: plain（中央に大きく）/ glitch（赤青ずれ）/ marker（黄色いマーカー）/
+    box（角かっこの枠）/ band（暗い帯）"""
     text = v.get("text", "")
-    size = 110 if len(text) <= 8 else 92 if len(text) <= 12 else 76
-    css = f"""
-.frame{{justify-content:center;align-items:center;padding:0}}
-.band{{width:100%;background:{THEME['band']};text-align:center;padding:46px 80px 50px}}
-.hl{{font-weight:900;font-size:{size}px;color:#fff;letter-spacing:.08em;line-height:1.25}}
-.sb{{font-weight:900;font-size:{int(size * .7)}px;color:{THEME['gold']};margin-top:10px;letter-spacing:.06em}}
-"""
+    style = v.get("style", "plain")
+    size = 120 if len(text) <= 7 else 100 if len(text) <= 10 else 84 if len(text) <= 14 else 70
     sub = f'<div class="sb">{esc(v.get("sub"))}</div>' if v.get("sub") else ""
-    return _doc("", f'<div class="band"><div class="hl">{esc(text)}</div>{sub}</div>', ctx, css, transparent=True)
+    base = f"""
+.frame{{justify-content:center;align-items:center;padding:0;text-align:center}}
+.hl{{font-weight:700;font-size:{size}px;color:#fff;letter-spacing:.06em;line-height:1.3}}
+.sb{{font-weight:700;font-size:{int(size * .62)}px;color:{THEME['gold']};margin-top:10px;letter-spacing:.06em}}
+.dim{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.45),rgba(0,0,0,.15) 70%)}}
+"""
+    if style == "glitch":
+        css = base + """.hl{text-shadow:-6px 0 rgba(255,40,80,.85),6px 0 rgba(40,220,255,.85),0 4px 18px rgba(0,0,0,.6)}"""
+        inner = f'<div class="dim"></div><div style="position:relative"><div class="hl">{esc(text)}</div>{sub}</div>'
+    elif style == "marker":
+        css = base + f""".mk{{display:inline;padding:0 .25em;background:linear-gradient(transparent 52%,rgba(232,178,58,.92) 52%,rgba(232,178,58,.92) 92%,transparent 92%);
+-webkit-box-decoration-break:clone}}.hl{{text-shadow:0 3px 14px rgba(0,0,0,.75)}}"""
+        inner = f'<div class="dim"></div><div style="position:relative"><div class="hl"><span class="mk">{esc(text)}</span></div>{sub}</div>'
+    elif style == "box":
+        c = THEME["gold"]
+        css = base + f""".bx{{position:relative;display:inline-block;padding:34px 64px;background:rgba(6,14,28,.72)}}
+.bx i{{position:absolute;width:44px;height:44px;border-color:{c};border-style:solid}}
+.bx .a{{left:-8px;top:-8px;border-width:6px 0 0 6px}}.bx .b{{right:-8px;top:-8px;border-width:6px 6px 0 0}}
+.bx .c{{left:-8px;bottom:-8px;border-width:0 0 6px 6px}}.bx .d{{right:-8px;bottom:-8px;border-width:0 6px 6px 0}}"""
+        inner = f'<div class="bx"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><div class="hl">{esc(text)}</div>{sub}</div>'
+    elif style == "band":
+        css = base + f""".band{{width:100%;background:{THEME['band']};padding:46px 80px 50px}}.hl{{font-weight:900}}"""
+        inner = f'<div class="band"><div class="hl">{esc(text)}</div>{sub}</div>'
+    else:
+        css = base + """.hl{text-shadow:0 4px 22px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.6)}"""
+        inner = f'<div class="dim"></div><div style="position:relative"><div class="hl">{esc(text)}</div>{sub}</div>'
+    return _doc("", inner, ctx, css, transparent=True)
+
+
+def card_chapter(v, ctx):
+    """章タイトルを実写に重ねる（左を暗くして、細い白文字と金色の短い線）。"""
+    title = v.get("title", "")
+    size = 112 if len(title) <= 8 else 96 if len(title) <= 11 else 80
+    css = f"""
+.frame{{padding:0 0 0 160px;justify-content:center}}
+.sh{{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.45) 55%,rgba(0,0,0,.2))}}
+.t{{position:relative;font-weight:300;font-size:{size}px;color:#fff;letter-spacing:.1em;text-shadow:0 3px 16px rgba(0,0,0,.6)}}
+.r{{position:relative;width:200px;height:4px;background:{THEME['gold']};margin-top:30px}}
+"""
+    return _doc("", f'<div class="sh"></div><div class="t">{esc(title)}</div><div class="r"></div>', ctx, css, transparent=True)
+
+
+def card_bignum(v, ctx):
+    """大きな数字を実写に重ねる（「95 / 水素の割合 %以上」）。"""
+    value = str(v.get("value", ""))
+    size = 260 if len(value) <= 4 else 200 if len(value) <= 6 else 150
+    css = f"""
+.frame{{justify-content:center;align-items:center;text-align:center;padding:0}}
+.dim{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.2) 65%)}}
+.v{{position:relative;font-weight:900;font-size:{size}px;color:#fff;line-height:1;text-shadow:0 6px 24px rgba(0,0,0,.6)}}
+.u{{font-size:{int(size * .32)}px;margin-left:12px;color:{THEME['gold']}}}
+.r{{position:relative;width:420px;height:3px;background:rgba(255,255,255,.85);margin:26px auto 18px}}
+.l{{position:relative;font-weight:700;font-size:48px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7)}}
+"""
+    inner = (f'<div class="dim"></div><div class="v">{esc(value)}<span class="u">{esc(v.get("unit", ""))}</span></div>'
+             f'<div class="r"></div><div class="l">{esc(v.get("label", ""))}</div>')
+    return _doc("", inner, ctx, css, transparent=True)
+
+
+def card_link(v, ctx):
+    """2つの箱を点線でつなぐ（「重油 ---- 水素 4倍以上」）。"""
+    css = f"""
+.frame{{flex-direction:row;justify-content:center;align-items:center;padding:0;gap:0}}
+.dim{{position:absolute;inset:0;background:rgba(0,0,0,.45)}}
+.bx{{position:relative;min-width:330px;max-width:520px;padding:44px 40px;background:rgba(10,14,22,.82);border:3px solid rgba(255,255,255,.85);
+  color:#fff;font-weight:700;font-size:64px;text-align:center;line-height:1.3}}
+.ln{{position:relative;width:360px;border-top:5px dashed rgba(255,255,255,.9)}}
+"""
+    inner = (f'<div class="dim"></div><div class="bx">{esc(v.get("left", ""))}</div><div class="ln"></div>'
+             f'<div class="bx">{esc(v.get("right", ""))}</div>')
+    return _doc("", inner, ctx, css, transparent=True)
 
 
 def card_panel(v, ctx):
     items = v.get("items") or []
+    side = "right" if v.get("side") == "right" else "left"
     css = f"""
 .frame{{padding:0}}
-.p{{position:absolute;left:0;top:0;bottom:0;width:820px;background:{THEME['band']};padding:120px 70px 80px 100px;display:flex;flex-direction:column;justify-content:center}}
+.p{{position:absolute;{side}:0;top:0;bottom:0;width:820px;background:{THEME['band']};padding:120px 70px 80px 100px;display:flex;flex-direction:column;justify-content:center}}
 .pt{{font-weight:900;font-size:64px;color:#fff;line-height:1.3;padding-bottom:26px;border-bottom:5px solid {THEME['gold']};margin-bottom:44px}}
 li{{list-style:none;font-weight:700;font-size:52px;color:#fff;line-height:1.4;margin-bottom:28px;padding-left:46px;position:relative}}
 li::before{{content:"";position:absolute;left:0;top:.45em;width:22px;height:22px;background:{THEME['gold']}}}
@@ -361,6 +443,41 @@ def card_name(v, ctx):
                 ctx, css, transparent=True)
 
 
+def card_bg(v, ctx):
+    """枠つき写真の背景: grid（紺の方眼）/ cork（コルクボード）/ dark（暗い星空）"""
+    kind = v.get("kind", "grid")
+    if kind == "cork":
+        css = """body{background:#b98a55;background-image:
+  radial-gradient(rgba(90,55,20,.35) 1.2px,transparent 1.6px),radial-gradient(rgba(255,235,200,.25) 1px,transparent 1.5px),
+  radial-gradient(rgba(70,40,15,.25) 2px,transparent 2.5px);background-size:9px 9px,13px 13px,23px 23px;
+  background-position:0 0,4px 6px,11px 3px}
+body::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(40,20,0,.55)}"""
+        return _doc("", "", ctx, css)
+    if kind == "dark":
+        import random
+        rnd = random.Random(7)
+        stars = ",".join(f"radial-gradient({rnd.choice([1, 1, 1.5, 2])}px {rnd.choice([1, 1, 1.5, 2])}px at {rnd.randint(0, 100)}% {rnd.randint(0, 100)}%,"
+                         f"rgba(255,255,255,{rnd.choice([.25, .4, .6, .8])}),transparent)" for _ in range(140))
+        css = f"body{{background:{stars},radial-gradient(ellipse at 50% 40%,#16213a,#05070d 75%)}}"
+        return _doc("", "", ctx, css)
+    return _doc("dark", "", ctx, "")
+
+
+def card_pair(v, ctx):
+    """2枚並べの背景とキャプション（写真は Hypit が左右の枠に置く）。"""
+    css = f"""
+.frame{{padding:0}}
+.cap{{position:absolute;top:800px;width:740px;text-align:center;color:#fff;font-weight:700;font-size:52px;letter-spacing:.12em}}
+.l{{left:173px}}.r{{right:173px}}
+"""
+    inner = f'<div class="cap l">{esc(v.get("left_caption", ""))}</div><div class="cap r">{esc(v.get("right_caption", ""))}</div>'
+    return _doc("dark", inner, ctx, css)
+
+
+def card_flash(v, ctx):
+    return _doc("", "", ctx, "body{background:#fff}")
+
+
 RENDERERS = {
     "title": card_title,
     "number": card_number,
@@ -376,8 +493,14 @@ RENDERERS = {
     "headline": card_headline,
     "panel": card_panel,
     "name": card_name,
+    "chapter": card_chapter,
+    "bignum": card_bignum,
+    "link": card_link,
+    "bg": card_bg,
+    "pair": card_pair,
+    "flash": card_flash,
 }
-OVERLAYS = ("headline", "panel", "name")     # 写真の上に重ねる（1シーンに1つ）。label は別枠で併用可
+OVERLAYS = ("headline", "panel", "name", "bignum", "link")   # 写真/動画の上に重ねる（1シーンに1つ）。label/callouts は併用可
 
 REQUIRED = {
     "number": ["value", "label"],
@@ -391,6 +514,8 @@ REQUIRED = {
     "headline": ["text"],
     "panel": ["title", "items"],
     "name": ["name"],
+    "bignum": ["value", "label"],
+    "link": ["left", "right"],
 }
 
 

@@ -1,66 +1,65 @@
 ---
 name: yt-produce
-description: episode.yaml と meta.yaml から、Hypit で音声・画像を生成し、本編をレンダリングし、サムネイルと概要欄を完成させる。動画編集、音声生成、画像生成、レンダリング、書き出しのときに使う。
-argument-hint: "<slug> [animatic|voice|images|final|thumb|all]"
+description: episode.yaml と meta.yaml から、ElevenLabs で音声、OpenAI で写真、Pexels で実写素材を用意し、Hypit で本編をレンダリングして、サムネイルと概要欄を完成させる。動画編集、音声生成、画像生成、レンダリング、書き出しのときに使う。
+argument-hint: "<slug> [animatic|voice|images|videos|final|thumb|all]"
 ---
 
-# 制作（音声 → 画像 → 編集 → サムネ → 概要欄）
+# 制作（音声 → 画像・実写 → 編集 → サムネ → 概要欄）
 
 対象: `productions/$0/`　　段階: $1（省略時は all＝残っている工程を順に）
 
-すべて `python3 tools/ep.py ...` で行う（内部で Hypit を呼ぶ）。仕組みの詳細が必要なときだけ `hypit` スキルを読む。
-長い処理（`wait`・`animatic`・final のレンダリング）は Bash の `run_in_background: true` で実行し、
-完了通知を待ってから結果を確認する。待っている間に別の工程（サムネ文言の見直し等）を進めてよい。
+すべて `python3 tools/ep.py ...` で行う。素材の生成は外部APIを直接呼ぶ（`ep.py gen`）、編集とレンダリングは Hypit（ローカル・無料）。
+長い処理（`animatic`・`build final`→`wait`）は Bash の `run_in_background: true` で実行し、完了通知を待ってから確認する。
 
 ## 0. 事前確認
 
-- `python3 tools/ep.py status $0` で進捗と記録済みの成果物を確認する（**記録済みのものは再生成しない**）。
-- `channel/voice/narrator.wav` が無ければ止める → `/yt-setup` の「声を作る」を案内。
-- `npm exec --no -- hypit doctor` で HypiHub にログイン済みか確認。未ログインならオーナーに
-  `npm exec --no -- hypit auth login hypihub.default`（バックグラウンド実行し、表示されたURLを渡す）を依頼。
-- **予算**：`channel/config.yaml` の `budget.per_episode_usd`。0 なら有料ビルドの前に毎回オーナーの承認を取る。
-  `python3 tools/ep.py pricing $0 voice` / `images` で料金資料を表示し、リクエスト数と単価から見積もりを出して伝える。
+- `python3 tools/ep.py status $0` で進捗を確認（**media/ にある素材は再生成しない**。`ep.py gen` も自動でスキップする）。
+- API キー（値は表示しない）：`ELEVENLABS_API_KEY`（音声）、`OPENAI_API_KEY`（写真）、`PEXELS_API_KEY`（実写・任意）。
+  Pexels が無いと `type: video` は `prompt` の写真で代用される（`lint` の「実写 0」で分かる）。参考動画は実写が約6割なので、
+  オーナーに Pexels の無料キー（https://www.pexels.com/api/ ）の追加を勧める。
+- **予算**：`channel/config.yaml` の `budget.per_episode_usd`。0 なら有料生成の前に毎回オーナーの承認を取る。
+  `ep.py gen` は `--yes` が無いと見積もり（章数・字数と ElevenLabs の残り文字数、画像の枚数・モデル・品質）を出して止まる。
+  ElevenLabs はプランの月間文字数の範囲なら追加料金なし。OpenAI 画像は枚数×単価（1本で約70〜80枚＋サムネ）。
 
-## 1. ビデオコンテ（無料・任意だが推奨）
+## 1. ビデオコンテ（無料・推奨）
 
-`python3 tools/ep.py animatic $0 --fast` — 仮音声（字数から推定した長さの無音）と、プロンプトを書いた仮画像で、
-カード・構成・テンポを確認する 960×540 の動画を作る（ローカルのみ・課金なし）。
-`output/$0-animatic.mp4` のコマ一覧（`ep.py qa $0 --video productions/$0/output/$0-animatic.mp4`）を見て、
-カードの文字あふれ・同じ絵の連続・章の長さの偏りを episode.yaml で直す。
+`python3 tools/ep.py animatic $0 --fast` — media/ にある本物の素材はそのまま使い、無いものは仮素材（無音・プロンプトを書いた画像・
+テスト映像）で 960×540 の動画を作る。`ep.py qa $0 --video productions/$0/output/$0-animatic.mp4` のコマ一覧を見て、
+文字あふれ・同じ絵の連続・白フラッシュの位置・章の長さの偏りを episode.yaml で直す。
 
-## 2. 音声（有料）
+## 2. 音声（ElevenLabs）
 
-1. `python3 tools/ep.py build $0 voice` → 有料件数と料金資料が出て止まる → 予算内/承認済みなら `--yes` を付けて再実行。
-2. `python3 tools/ep.py wait $0`（バックグラウンド）→ 完了で章ごとの実測秒数と読み上げ速度が出る。
-3. **試聴**：`media/voice/*` をオーナーに渡す（SendUserFile）。特に読み間違い。直す場合は
-   episode.yaml の該当文に `[[表記|よみ]]` を足して voice を再ビルド（その章だけが再生成される）。
-4. 実測の速度（字/秒）が `config.yaml` の `chars_per_second` と大きく違えば、config を更新する（次回の見積もり用）。
+1. `python3 tools/ep.py gen $0 voice` → 見積もり → 承認後 `--yes`。章ごとに mp3 と文字単位のタイミング（.align.json）が
+   `media/voice/` に保存され、絵の切り替えは言葉に合わせて自動で決まる（WhisperX 不要）。
+2. **試聴**：`media/voice/*.mp3` をオーナーに渡す（SendUserFile）。読み間違いは episode.yaml の該当文に `[[表記|よみ]]` を足して
+   もう一度 `gen voice --yes`（その章だけ作り直す）。
+3. 実測の速度（字/秒）が config の `chars_per_second` と大きく違えば更新する。
 
-## 3. 画像（有料）
+## 3. 写真（OpenAI）と実写（Pexels）
 
-1. `python3 tools/ep.py build $0 images`（→ 承認後 `--yes`）→ `python3 tools/ep.py wait $0`（バックグラウンド）
-2. `python3 tools/ep.py contact $0` → `review/contact-*.jpg` を**実際に見る**。
-   不自然な画像（文字やロゴが出ている、人の顔がはっきり写っている、指や機械が破綻している、テーマと無関係）は
-   episode.yaml の prompt を直し、もう一度 images をビルド（直したものだけ再生成される）。
+1. まず数枚で質を確認：`python3 tools/ep.py gen $0 images --limit 4 --yes` → `python3 tools/ep.py contact $0` を見る。
+2. 良ければ残り：`python3 tools/ep.py gen $0 images --yes`、実写：`python3 tools/ep.py gen $0 videos`（無料）。
+3. `review/contact-*.jpg` を**実際に見る**。文字やロゴ、はっきりした顔、破綻、テーマ違いは prompt（実写は stock の検索語。別の素材は
+   `pick: 1` など）を直して再実行（直したものだけ作り直す）。図解の画像には、ここで `callouts` の位置を決めて書き込む。
 
 ## 4. 本編（ローカル・無料）
 
-1. まず冒頭90秒のプレビュー：`python3 tools/ep.py build $0 preview --range 0:90` → `wait`。
-   出力を `ep.py qa $0 --video <preview>` で確認（絵の切り替えが言葉に合っているか、ラベル、カード）。
-2. 全編：`python3 tools/ep.py build $0 final` → `python3 tools/ep.py wait $0`（20分の動画で数十分）。
+1. 冒頭90秒のプレビュー：`python3 tools/ep.py build $0 preview --range 0:90` → `python3 tools/ep.py wait $0`。
+2. 全編：`python3 tools/ep.py build $0 final` → `python3 tools/ep.py wait $0`（20分で約1時間）。
    完了すると音量を -14 LUFS にそろえて `output/$0.mp4` に書き出される。
-3. 有料件数が 0 でない場合（音声や画像の記録漏れ）は止まる。`status` で原因を確認する。
 
 ## 5. サムネイル・概要欄
 
-1. `python3 tools/ep.py thumbnail $0`（背景画像の生成は有料1件 → 承認後 `--yes`）→ `youtube/thumbnail.png` を見て確認
-   （日の丸・主役・現地の風景が入っているか、2行の文字が読めるか）。
-   文字が読みにくければ meta.yaml の line1/line2 を短くし、`python3 tools/ep.py thumbnail $0` を再実行（背景は再利用）。
-2. `python3 tools/ep.py youtube $0` → title.txt / description.txt / tags.txt / transcript.txt
-   （チャプターは config の publish.chapters が true のときだけ、実際の音声の長さから入る）。
+1. `python3 tools/ep.py thumbnail $0 --yes`（背景画像 1枚・OpenAI 高品質。承認後）→ `youtube/thumbnail.png` を見て確認。
+   文字が読みにくければ meta.yaml の line1/line2 を短くして再実行（背景は再利用）。
+2. `python3 tools/ep.py youtube $0` → title.txt / description.txt / tags.txt / transcript.txt。
+   Pexels の素材を使った回は、クレジットは不要だが `state.json` の video_credits に出典が残っている。
+
+## HypiHub を使う場合（config の provider: hypihub）
+
+音声は `ep.py build $0 voice`、画像は `ep.py build $0 images`（承認後 `--yes`）→ `ep.py wait $0`。以降は同じ。
 
 ## 完了
 
-BRIEF.md の進捗にチェック。`/yt-qa $0` に進む。チャットには、かかった有料リクエスト数、完成動画の尺、
-気になった点を報告する。失敗した Build は `npm exec --no -- hypit logs <build-id> --lines 80` で原因を読み、
-完了済みの成果物は記録されているので、直して同じ段階を再実行する（続きから進む）。
+BRIEF.md の進捗にチェック。`/yt-qa $0` に進む。チャットには、生成した素材の数（音声の字数・画像枚数・実写本数）、
+完成動画の尺、気になった点を報告する。失敗は `ep.py gen` の失敗一覧、または `npm exec --no -- hypit logs <build-id> --lines 80` で原因を読む。

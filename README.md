@@ -18,11 +18,12 @@
  /yt-storyboard   約110シーン（約10秒ごと）に分割、写真プロンプトと図表を決定 episode.yaml 無料
  /yt-meta         タイトル5案を採点、サムネ文字、概要欄（出典・注記）、タグ              無料
  /yt-produce      ① ビデオコンテ（仮音声・仮画像で全体確認）                            無料
-                  ② 音声：Fish Audio の声クローン（章ごと）                              有料
-                  ③ 画像：Nano Banana 2（約70〜80枚）→ コンタクトシートで確認              有料
-                  ④ 本編：言葉に合わせて絵を切り替え（WhisperX アライメント）、ズーム、     有料（アライメントのみ）
-                     クロスフェード、図表カード、ラベル、BGM → 1920×1080 MP4（-14 LUFS）    レンダリングは無料
-                  ⑤ サムネ背景（1枚）＋2行の極太文字を合成、概要欄・タグを書き出し          有料1件
+                  ② 音声：ElevenLabs（章ごと・文字単位のタイミングつき）                 プランの文字数内
+                  ③ 写真：OpenAI gpt-image-2（約50〜70枚）→ コンタクトシートで確認         有料
+                     実写：Pexels の映像素材（約80本）                                    無料（要キー）
+                  ④ 本編（Hypit）：言葉に合わせてショットを切り替え、ズーム、白フラッシュ＋
+                     シュッ、章タイトル・文字・数字・パネル・枠つき写真・地図 → 1080p MP4     無料（ローカル）
+                  ⑤ サムネ背景（1枚）＋2行の極太文字を合成、概要欄・タグを書き出し          有料1枚
  /yt-qa           尺・音量・黒画面・コマ一覧・サムネ・概要欄を検査 → 公開前チェックリスト  無料
 ```
 
@@ -62,22 +63,21 @@ python3 tools/ep.py animatic 00-trailer --fast
 
 `productions/00-trailer/output/00-trailer-animatic.mp4` ができれば OK です。
 
-### 2. HypiHub（音声・画像の生成サービス）
+### 2. API キー（環境変数）
 
-1. https://hypit.ai でアカウントを作り、プランかクレジットを購入（2026年11月時点の公開価格：
-   Starter $9.90/月＝1,800クレジット、Pro $39.90/月＝10,000クレジット、追加 2,000クレジット $15〜）
-2. ログイン：
+| 変数 | 用途 |
+|---|---|
+| `ELEVENLABS_API_KEY` | ナレーション（設定済み・Creator プラン） |
+| `OPENAI_API_KEY` | 写真とサムネ背景（設定済み・gpt-image-2） |
+| `PEXELS_API_KEY` | 実写の映像素材（**未設定**。無料 https://www.pexels.com/api/ 。無いと実写シーンは写真で代用） |
 
-   ```bash
-   npm exec --no -- hypit auth login hypihub.default
-   ```
-
-3. `channel/config.yaml` の `budget.per_episode_usd` に1本あたりの上限を書く（0 のままだと毎回承認を求めます）
+`channel/config.yaml` の `budget.per_episode_usd` に1本あたりの上限を書く（0 のままだと毎回承認を求めます）。
+HypiHub 経由（Fish Audio・Nano Banana・WhisperX）に切り替えることもできます（config の provider: hypihub）。
 
 ### 3. ナレーターの声（初回だけ）
 
-Claude Code で `/yt-setup voice` を実行すると、`config.yaml` の声の設定から候補を3つ作ります。
-試聴して1つ選ぶと `channel/voice/narrator.wav` になり、以後すべての回でこの声を使います。
+`channel/voice/previews/` に ElevenLabs の日本語の声の試聴ファイルがあります（Yoshiyuki Fujisawa・Sho・Daisuke・Ren・Nico）。
+選んだ声の ID（ファイル名の末尾）を `channel/config.yaml` の `voice.elevenlabs.voice_id` に書きます。既定は Yoshiyuki Fujisawa（【仮】）。
 
 ### 4. 確定させる【仮】の項目
 
@@ -98,12 +98,13 @@ Claude Code で：
 コマンドラインで直接動かす場合（`python3 tools/ep.py --help`）：
 
 ```bash
-python3 tools/ep.py lint <slug>               # episode.yaml の検査（字数・推定尺）
+python3 tools/ep.py lint <slug>               # episode.yaml の検査（字数・推定尺・実写/写真/図表の数）
 python3 tools/ep.py animatic <slug> --fast    # 無料のビデオコンテ
-python3 tools/ep.py build <slug> voice        # 有料件数と料金資料を表示して停止 → 承認後 --yes
-python3 tools/ep.py wait <slug>               # 完了待ち・成果物の記録
-python3 tools/ep.py build <slug> images --yes && python3 tools/ep.py wait <slug>
-python3 tools/ep.py contact <slug>            # 生成画像のコンタクトシート
+python3 tools/ep.py gen <slug> voice          # 見積もりを表示して停止 → 承認後 --yes（ElevenLabs）
+python3 tools/ep.py gen <slug> images --limit 4 --yes   # まず数枚で質を確認（OpenAI）
+python3 tools/ep.py gen <slug> images --yes   # 残りの写真
+python3 tools/ep.py gen <slug> videos         # 実写の映像素材（Pexels・無料）
+python3 tools/ep.py contact <slug>            # 写真・カードのコンタクトシート
 python3 tools/ep.py build <slug> final && python3 tools/ep.py wait <slug>
 python3 tools/ep.py thumbnail <slug> --yes
 python3 tools/ep.py youtube <slug>
@@ -112,10 +113,10 @@ python3 tools/ep.py qa <slug>
 
 ## 費用と時間の目安
 
-- **画像**：約60〜70枚。GPT Image 2 換算で1枚 約7クレジット（公開ページの「Starter で約260枚」から逆算）→
-  1本 約450〜500クレジット。Nano Banana 2 の単価は公開ページに無いので、ログイン後に
-  `python3 tools/ep.py pricing <slug> images` で確認してください。
-- **音声（約7,000字）とアライメント（約20分）**：単価は公開ページに無いため、`ep.py pricing <slug> voice` で確認。
+- **音声**：1本 約7,500字。ElevenLabs Creator プラン（月約23万字）の範囲なら追加料金なし（月に約30本分）。
+- **写真**：Pexels のキーがあれば1本 約50〜70枚、無ければ約130枚（実写の代わりも写真）＋サムネ1枚。OpenAI の画像料金
+  （gpt-image-2、1536×1024、quality=medium）×枚数。`--limit` で少数を試してから全体を作れます。
+- **実写**：Pexels は無料。
 - **再生成は差分だけ**：episode.yaml の一文やプロンプトを直すと、その章の音声・その画像だけが再生成されます
   （成果物は内容のハッシュで管理され、`state.json` に記録されます）。
 - **レンダリング**：ローカル（無料）。実測で、4コアのクラウド環境で 1080p の2分動画が約5分半（実時間の約2.8倍）。

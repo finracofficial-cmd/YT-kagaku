@@ -26,9 +26,22 @@ python3 tools/ep.py animatic 00-trailer --fast
 
 仮音声・仮画像で `productions/00-trailer/output/00-trailer-animatic.mp4` ができれば、編集・レンダリングは正常。
 
-## 3. HypiHub（有料の生成サービス）
+## 3. 生成サービスの API キー
 
-音声合成（Fish Audio）・画像生成（Nano Banana 等）・アライメント（WhisperX）は HypiHub 経由。
+既定は **ElevenLabs（音声）＋ OpenAI（写真）＋ Pexels（実写・無料）** を直接呼ぶ（`channel/config.yaml` の provider）。
+キーは環境変数で渡す（値をチャットに貼らせない・表示しない）：
+
+| 変数 | 用途 | 確認（無料） |
+|---|---|---|
+| `ELEVENLABS_API_KEY` | ナレーション | `python3 tools/ep.py gen <slug> voice`（--yes なしで残り文字数を表示） |
+| `OPENAI_API_KEY` | 写真・サムネ背景（gpt-image） | `curl -s -H "Authorization: Bearer $OPENAI_API_KEY" https://api.openai.com/v1/models` |
+| `PEXELS_API_KEY` | 実写の映像素材（任意・無料 https://www.pexels.com/api/ ） | 無ければ実写シーンは写真で代用 |
+
+クラウド環境なら、オーナーに環境の設定（環境変数）へ追加してもらう。
+
+### HypiHub を使う場合（代わりの経路）
+
+音声合成（Fish Audio）・画像生成（Nano Banana 等）・アライメント（WhisperX）を HypiHub 経由にもできる（config の provider: hypihub）。
 **アカウント作成とプラン/クレジットの購入はオーナーが行う**（https://hypit.ai ）。ログイン：
 
 ```bash
@@ -41,8 +54,13 @@ npm exec --no -- hypit auth login hypihub.default
 
 予算：オーナーに1本あたりの上限（USD）を聞き、`channel/config.yaml` の `budget.per_episode_usd` に書く。
 
-## 4. ナレーターの声（初回のみ・有料 数件）
+## 4. ナレーターの声（初回のみ）
 
+**ElevenLabs（既定）**：`channel/voice/previews/` に日本語の声の試聴ファイル（無料で取得済み）がある。オーナーに渡して選んでもらい、
+`channel/config.yaml` の `voice.elevenlabs.voice_id` に書く（ファイル名の末尾がID）。ElevenLabs の Voice Library で
+「Japanese / old / male」などを探して追加した声も使える。**一度決めたら変えない**。
+
+**HypiHub（Fish Audio）の場合**：
 1. `channel/config.yaml` の `voice.design_description` と `sample_line` をオーナーと確認（町工場の職人のキャラクター）。
 2. `python3 tools/ep.py voice-design --n 3` → 有料件数が出て止まる → 承認後 `--yes` で再実行。
 3. 候補 `channel/voice/candidates/*.wav` をオーナーに渡して試聴してもらう（SendUserFile）。

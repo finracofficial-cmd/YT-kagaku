@@ -29,3 +29,9 @@ productions/*/cards/
 productions/*/review/frames.jpg
 productions/*/review/contact-*.jpg
 productions/*/review/at-*.jpg
+
+# 参考動画の解析の中間ファイル（コンタクトシートと ANALYSIS.md はコミットする）
+references/**/evidence/shots/
+references/**/evidence/spec_*.png
+# ElevenLabs の声の試聴ファイル（python3 tools/ep.py voices で取り直せる）
+channel/voice/previews/

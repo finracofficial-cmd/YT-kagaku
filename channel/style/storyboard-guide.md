@@ -1,9 +1,26 @@
 # 絵コンテ（episode.yaml）の書き方
 
-`/yt-storyboard` が `script.md` を **シーン（＝1枚の絵）** に分割し、`productions/<slug>/episode.yaml` を書く。
-`tools/ep.py compile` がこれを Hypit のソース・図表カード・Run に変換する。
-**episode.yaml がこの回の映像と読み上げの正本**。台本の文言を直すときも episode.yaml を直す。
-映像の型は参考チャンネルと同じ（`references/channel/STRUCTURE.md` の「映像の型」）。完全な例：`templates/episode.example.yaml`
+`/yt-storyboard` が `script.md` を **シーン（＝1ショット）** に分割し、`productions/<slug>/episode.yaml` を書く。
+`tools/ep.py` がこれを Hypit のソース・図表・Run に変換する。**episode.yaml がこの回の映像と読み上げの正本**。
+画面の型は参考動画の解析（`references/ship-engine/ANALYSIS.md`）に合わせる。完全な例：`templates/episode.example.yaml`
+
+## 目標の配分（21〜22分・1本あたり）
+
+| 項目 | 目安 | 参考動画 |
+|---|---|---|
+| ショット数 | 140〜170 | 157 |
+| 1ショットの長さ | 35〜110字（約6〜19秒）、平均 45〜55字 | 中央値6.5秒・平均8.4秒 |
+| 実写の動画（`type: video`） | 約5〜6割 | 約6割 |
+| 写真（`type: photo`） | 約2〜3割 | 約2割 |
+| 図・グラフ・地図・2枚並べ | 約1割 | 約1割 |
+| 白フラッシュ（`transition: flash`） | 12〜18回 | 約17回 |
+| 枠つき（`frame:`） | 15〜20回 | 約20回 |
+| 実写の上の文字（`headline`） | 6〜10回 | 約8回 |
+| 情報パネル（`panel`） | 6〜8回 | 約8回 |
+| 2つの箱（`link`） | 4〜6回 | 約5回 |
+| 大きな数字（`bignum`） | 3〜4回 | 3回 |
+
+`python3 tools/ep.py lint <slug>` が実写/写真/図表の数と白フラッシュの回数を表示する。
 
 ## 構造
 
@@ -12,72 +29,60 @@ slug: 20261126-diamond
 title: 仮タイトル
 next: 次回予告のタイトル（エンドカードに出る）
 chapters:
-  - title: null              # フック・自己紹介・答え・CTA は見出しなし（タイトルカードなし）
+  - title: null                    # フック・自己紹介と約束・答え・CTA は見出しなし
     scenes:
-      - text: 2026年5月、福島県[[大熊町|おおくままち]]。     # 読み上げる文（このシーンの間に流れる）
+      - text: 2026年5月、福島県[[大熊町|おおくままち]]。     # 読み上げる文（このショットの間に流れる）
         visual:
-          type: photo
-          prompt: Aerial view of a quiet coastal town in Fukushima at dawn, ...
+          type: video
+          stock: aerial view coastal town japan morning      # Pexels の検索語（英語）
+          prompt: Aerial view at dawn of a quiet coastal town in Fukushima, ...   # キーが無いときの代わりの写真
           label: 福島県大熊町（イメージ）
-  - title: 千葉の白い粉        # 見出しのある章。最初のシーンは type: title
+  - title: シリコンが壊れる場所       # 見出しのある章
     scenes:
-      - text: 千葉の白い粉。…
-        visual: {type: title}
+      - text: シリコンが壊れる場所。…
+        transition: flash             # 話題の切り替わりに白フラッシュ＋シュッ
+        visual: {type: title, stock: nuclear power plant coast aerial, prompt: ...}   # 章タイトルを実写の上に
 ```
-
-script.md の `## フック` `## 自己紹介と約束` `## 答え` `## CTA` は `title: null` の章にする（見出しを読まないので）。
-連続する見出しなしブロック（フック＋自己紹介）は1つの章にまとめてよい。
-
-## シーンの長さ
-
-- 1シーン **35〜110字**（約6〜19秒）。平均55〜70字（参考チャンネルは約10秒ごとに絵が変わる）。1章あたり8〜16シーン。
-- 数字カード・グラフは、その数字を言う文と同じシーンに置く。
-- 見出しのある章の最初のシーンは必ず `type: title`（見出しを読む文）。
 
 ## visual の種類
 
-### 写真（全体の6〜7割）
+### 実写・写真（9割）
 
 | フィールド | 内容 |
 | --- | --- |
-| `type: photo` | AI生成のイメージ写真 |
-| `prompt` | 英語。被写体 → 状況 → 場所 → 光と色（下の「prompt の書き方」） |
-| `motion` | `push-in` / `pull-out` / `pan-left` / `pan-right` / `still`（省略時は自動で変化） |
-| `frame: true` | **枠つき写真**：同じ写真をぼかして暗くした背景の上に、白枠の写真を小さめに重ねる（参考チャンネルで多用） |
-| `reuse: s012` | 別シーンの写真を再利用（別のズームで） |
-| 重ね文字（どれか1つ） | `headline: {text, sub}` 写真の中央に暗い帯と大きな白文字（「本格生産」「2028年度」）／ `panel: {title, items}` 写真の左に暗いパネルと箇条書き／ `name: {name, role, org}` 人物名テロップ（顔の写真は使わず、研究所や工場の写真に重ねる） |
-| `label` | 左下の小さな札（地名・「イメージ」の表示）。重ね文字と併用できる |
+| `type: video` | 実写の映像素材。`stock:` に Pexels の検索語（英語・具体的に「cargo ship sailing ocean aerial」）。`prompt:` を必ず併記（Pexels のキーが無い環境では AI 写真で代用）。`src:` でローカルファイルも可。`start:` で開始秒 |
+| `type: photo` | AI 生成のイメージ写真。`prompt` は英語で「被写体 → 状況 → 場所 → 光と色」 |
+| `motion` | `push-in` / `pull-out` / `pan-left` / `pan-right` / `still`（写真は省略時に自動で変化。実写は既定 still） |
+| `frame` | 枠つき：`blur`（同じ素材をぼかした背景）/ `grid`（紺の方眼）/ `cork`（コルクボード）/ `dark`（暗い星空）。`true` は blur |
+| 重ね文字（1つまで） | `headline: {text, sub, style}` style = `plain`（中央に大きく）/ `glitch`（赤青ずれで出る）/ `marker`（黄色いマーカー）/ `box`（角かっこの枠）/ `band`（暗い帯）<br>`bignum: {value, unit, label}` 大きな数字<br>`panel: {title, items, side: left/right}` 情報パネル<br>`link: {left, right}` 2つの箱を点線でつなぐ<br>`name: {name, role, org}` 人物名（顔の写真は使わない） |
+| `label` | 左下の地名札・「イメージ」の表示 |
+| `callouts` | 引き出し線とラベル `[{x, y, text}]`（x/y は画面の%）。画像を見てから位置を決める（コンタクトシートの後） |
+| `reuse: s012` | 別シーンの写真を再利用 |
 
-### 図表カード
+### 図・カード（1割）
 
 | type | 見た目 | 必須 | 任意 |
 | --- | --- | --- | --- |
-| `title` | 紺の方眼に白い大きな文字（章タイトル） | — （章の `title` を使う） | `title` |
-| `number` | 暗い背景に大きな白い数字 | `value`, `label` | `unit`, `sub`, `note`（出典） |
-| `bars` | 明るい背景の棒グラフ、強調は金色 | `title`, `items: [{label, value, display}]` | `unit`, `note`, `highlight`（0始まり） |
-| `compare` | 明るい背景の2列比較 | `left: {title, items}`, `right: {title, items}` | `title`, `note` |
-| `timeline` | 明るい背景の年表 | `items: [{when, text}]` | `title`, `now`（強調する番号） |
-| `bullets` | 紺の方眼に箇条書き（写真がないとき。写真があるなら photo の `panel`） | `title`, `items` | `note` |
-| `quote` | 暗い背景に人物の言葉 | `text`, `who` | `role`, `note` |
-| `person` | 暗い背景に人物名（写真なし） | `name`, `role` | `org` |
-| `map` | 日本地図で県を金色に | `pref`（県名。例 `福島県`、複数は配列） | `name`（大きな地名）, `sub`, `note` |
+| `title` | 章タイトル。`stock`/`prompt` を付けると**実写/写真の上**に（参考動画の型。基本はこれ）。無ければ紺の方眼 | — | `stock`, `prompt`, `title` |
+| `pair` | 暗い背景に枠つき写真を左右に並べ、下にキャプション | `left: {prompt, caption}`, `right: {prompt, caption}` | — |
+| `map` | 日本地図で県を金色に | `pref` | `name`, `sub`, `note` |
+| `bars` | 明るい方眼の棒グラフ（強調は金色） | `title`, `items: [{label, value, display}]` | `unit`, `note`, `highlight` |
+| `compare` | 2列比較 | `left: {title, items}`, `right: {title, items}` | `title`, `note` |
+| `timeline` | 年表 | `items: [{when, text}]` | `title`, `now` |
+| `number` | 暗い背景に大きな数字（実写がない場合。基本は photo/video の `bignum`） | `value`, `label` | `unit`, `sub`, `note` |
+| `bullets` / `quote` / `person` | 紺の方眼の箇条書き / 引用 / 人物名（写真がない場合） | — | — |
 
-## photo の prompt の書き方
+## 転換
 
-- 英語で、**被写体 → 状況 → 場所 → 光と色** の順に1〜3文。`config.yaml` の `style_prefix` と `suffix` は自動で付く。
-- 参考チャンネルの絵柄：工場の外観・内部、研究室の装置、素材のクローズアップ、町や港の風景、空撮、作業する人の手元。
-  ニュース・ドキュメンタリー写真の質感。
-- 実在の人物の顔、企業ロゴ、看板の文字は描かせない。人物は後ろ姿・遠景・手元・防護服。
-- 実在の施設・製品を写実的に描くときは `label: 〇〇（イメージ）`。
+- 基本はカット（短いクロスフェード）。
+- `transition: flash`（シーン直下に書く）で、そのシーンの頭に **白フラッシュ＋シュッ**。話題が変わるところに1本で12〜18回。
+  章の頭とは限らない（参考動画でも章タイトルの前に無いことがある）。
+
+## prompt / stock の書き方
+
+- `stock`：Pexels の検索語。英語で具体的に（被写体＋動き＋場所＋撮り方）。日本固有のものは「japan」を入れる。
+  実在企業の工場は出てこないので、**同じ種類の現場**（factory workers assembling engine、cargo ship port cranes）で探す。
+- `prompt`：AI 写真。`config.yaml` の `style_prefix` と `suffix` は自動で付く。実在の人物の顔・ロゴ・看板の文字は描かせない。
+  人物は後ろ姿・遠景・手元・防護服。実在の施設を写実的に描くときは `label: 〇〇（イメージ）`。
+- 図解の代わりに「technical cutaway illustration of ..., clean white background」で構造図風の画像を作り、`callouts` で名前を付ける。
 - 似た絵を続けない（寄り/引き、屋内/屋外、物/人/風景を交互に）。
-
-## よくある組み立て（参考チャンネルの並び）
-
-- フック：`photo`（空撮・町）→ `photo + headline`（「世界初」など）→ `number`（主役の数字）→ `photo`
-- 会社紹介：`map` → `photo + label`（工場のイメージ）→ `photo + name`（社長）→ `quote` → `bars`（人員計画など）
-- なぜ〇〇なのか：`title` → `photo` → `compare` or `bars`（性能比較）→ `photo frame:true`
-- 最新成果：`title` → `photo + label` → `number`（記録値）→ `photo frame:true`
-- 弱点と疑問：`title` → `photo + panel`（課題の一覧）→ 各課題の `photo` / `number`
-- いつ買えて、いくらなのか：`title` → `timeline` → `number`（投資額）→ `photo`
-- では世界は：`title` → `map` は使わず `photo + panel`（各国の動き）→ `bars`（特許・シェア）
-- CTA：`photo`（工場や風景の引き）を長めに
