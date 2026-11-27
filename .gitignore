@@ -35,3 +35,6 @@ references/**/evidence/shots/
 references/**/evidence/spec_*.png
 # ElevenLabs の声の試聴ファイル（python3 tools/ep.py voices で取り直せる）
 channel/voice/previews/
+
+# 提携・公式素材の元ファイルのキャッシュ（大きい）
+footage/

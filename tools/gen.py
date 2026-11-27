@@ -9,9 +9,13 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import io
 import json
 import os
+import re
+import shutil
+import subprocess
 import time
 import urllib.error
 import urllib.parse
@@ -148,3 +152,68 @@ def download(url: str, dst: Path):
     dst.parent.mkdir(parents=True, exist_ok=True)
     data = _request("GET", url, {"User-Agent": "Mozilla/5.0"}, raw=True, timeout=600)
     dst.write_bytes(data)
+
+
+# ---------------------------------------------------------------- partner / official footage
+
+MEDIA_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".jpg", ".jpeg", ".png", ".webp")
+
+
+def source_key(url: str) -> str:
+    return hashlib.sha1(url.strip().encode()).hexdigest()[:12]
+
+
+def _drive_id(url: str) -> str | None:
+    m = re.search(r"drive\.google\.com/(?:file/d/|open\?id=|uc\?id=)([A-Za-z0-9_-]{20,})", url)
+    return m.group(1) if m else None
+
+
+def fetch_source(url: str, cache_dir: Path) -> Path:
+    """素材の元ファイルを取得してキャッシュする（同じURLは二度取らない）。
+    Google Drive の共有リンク / 動画・画像ファイルの直リンク / 動画ページ（yt-dlp）に対応。"""
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    key = source_key(url)
+    for p in cache_dir.glob(key + ".*"):
+        if p.suffix in MEDIA_EXT and p.stat().st_size > 0:
+            return p
+    did = _drive_id(url)
+    if did:
+        dst = cache_dir / f"{key}.mp4"
+        download(f"https://drive.usercontent.google.com/download?id={did}&export=download&confirm=t", dst)
+        head = dst.read_bytes()[:16]
+        if b"<!DOCTYPE" in head or b"<html" in head.lower():
+            dst.unlink()
+            raise GenError("Google Drive のファイルを取得できませんでした（共有設定を「リンクを知っている全員」にしてください）")
+        if head[:3] == b"\xff\xd8\xff":
+            dst = dst.rename(dst.with_suffix(".jpg"))
+        elif head[:8] == b"\x89PNG\r\n\x1a\n":
+            dst = dst.rename(dst.with_suffix(".png"))
+        return dst
+    path = urllib.parse.urlparse(url).path.lower()
+    ext = next((e for e in MEDIA_EXT if path.endswith(e)), None)
+    if ext:
+        dst = cache_dir / f"{key}{ext}"
+        download(url, dst)
+        return dst
+    ytdlp = shutil.which("yt-dlp")
+    if not ytdlp:
+        raise GenError("動画ページの取得には yt-dlp が必要です（pip install yt-dlp）")
+    out = str(cache_dir / f"{key}.%(ext)s")
+    p = subprocess.run([ytdlp, "--no-playlist", "-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080]/b",
+                        "--merge-output-format", "mp4", "-o", out, url], capture_output=True, text=True)
+    for f in cache_dir.glob(key + ".*"):
+        if f.suffix in MEDIA_EXT:
+            return f
+    err = (p.stderr or p.stdout)[-400:]
+    raise GenError("動画ページから取得できませんでした。この環境では YouTube 等がダウンロードを制限することがあります。"
+                   "ご自身のPCで取得して Google Drive に置き、その共有リンクを url に書いてください。\n" + err)
+
+
+def cut_video(src: Path, dst: Path, start: float, end: float | None, fps=30):
+    """指定の区間を 1920x1080・30fps・音なしの H.264 に切り出す。"""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dur = (end - start) if end else 15.0
+    vf = f"scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps={fps}"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{dur:.3f}",
+                    "-an", "-vf", vf, "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                    str(dst)], check=True)

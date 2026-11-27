@@ -20,7 +20,7 @@
  /yt-produce      ① ビデオコンテ（仮音声・仮画像で全体確認）                            無料
                   ② 音声：ElevenLabs（章ごと・文字単位のタイミングつき）                 プランの文字数内
                   ③ 写真：OpenAI gpt-image-2（約50〜70枚）→ コンタクトシートで確認         有料
-                     実写：Pexels の映像素材（約80本）                                    無料（要キー）
+                     実写：提携・公式の映像（区間を切り出し・権利台帳に記録）＋Pexels で補う   無料
                   ④ 本編（Hypit）：言葉に合わせてショットを切り替え、ズーム、白フラッシュ＋
                      シュッ、章タイトル・文字・数字・パネル・枠つき写真・地図 → 1080p MP4     無料（ローカル）
                   ⑤ サムネ背景（1枚）＋2行の極太文字を合成、概要欄・タグを書き出し          有料1枚
@@ -69,7 +69,14 @@ python3 tools/ep.py animatic 00-trailer --fast
 |---|---|
 | `ELEVENLABS_API_KEY` | ナレーション（設定済み・Creator プラン） |
 | `OPENAI_API_KEY` | 写真とサムネ背景（設定済み・gpt-image-2） |
-| `PEXELS_API_KEY` | 実写の映像素材（**未設定**。無料 https://www.pexels.com/api/ 。無いと実写シーンは写真で代用） |
+| `PEXELS_API_KEY` | 実写の映像素材の補い（**未設定**。無料。取り方は下） |
+
+**Pexels の API キーの取り方（無料・5分）**
+
+1. https://www.pexels.com/join でアカウントを作る（メールか Google で登録）
+2. https://www.pexels.com/api/ を開き「Your API Key」（または Get Started）→ 用途の欄に「YouTube動画の制作に使う素材検索」などと書いて送信
+3. 同じページにキーが表示される → Claude Code のクラウド環境の設定（セッション上部の環境メニュー → Edit）で
+   環境変数 `PEXELS_API_KEY` として追加（ELEVENLABS_API_KEY と同じ場所）。**チャットには貼らない**。新しいセッションから有効
 
 `channel/config.yaml` の `budget.per_episode_usd` に1本あたりの上限を書く（0 のままだと毎回承認を求めます）。
 HypiHub 経由（Fish Audio・Nano Banana・WhisperX）に切り替えることもできます（config の provider: hypihub）。
@@ -103,7 +110,8 @@ python3 tools/ep.py animatic <slug> --fast    # 無料のビデオコンテ
 python3 tools/ep.py gen <slug> voice          # 見積もりを表示して停止 → 承認後 --yes（ElevenLabs）
 python3 tools/ep.py gen <slug> images --limit 4 --yes   # まず数枚で質を確認（OpenAI）
 python3 tools/ep.py gen <slug> images --yes   # 残りの写真
-python3 tools/ep.py gen <slug> videos         # 実写の映像素材（Pexels・無料）
+python3 tools/ep.py footage <url>             # 提携・公式の映像を取得して時刻つきカット一覧を作る（区間選び用）
+python3 tools/ep.py gen <slug> sources        # 提携・公式の映像/写真の取得と切り出し＋Pexels（無料）
 python3 tools/ep.py contact <slug>            # 写真・カードのコンタクトシート
 python3 tools/ep.py build <slug> final && python3 tools/ep.py wait <slug>
 python3 tools/ep.py thumbnail <slug> --yes
@@ -122,6 +130,21 @@ python3 tools/ep.py qa <slug>
 - **レンダリング**：ローカル（無料）。実測で、4コアのクラウド環境で 1080p の2分動画が約5分半（実時間の約2.8倍）。
   20分の本編は約1時間。コア数の多いマシンほど速くなります（`hypit.runtime.json` の html.local は `"workers": "auto"`）。
   ビデオコンテ（`animatic --fast`、960×540・15fps）は数倍速く、20分でも十数分です。
+
+## 提携・公式素材（報道・企業の映像と写真）
+
+参考チャンネルは約6割が企業・報道の実写映像です。オーナーの提携先の素材を使えるように、`/yt-research` が
+`research/footage.md` に候補（URL・権利者・根拠）を集め、`ep.py footage <url>` のカット一覧から区間を選んで
+`episode.yaml` の `source:` に書きます。取得は Google Drive の共有リンク・動画/画像の直リンク・動画ページ（yt-dlp）に対応。
+このクラウド環境では YouTube からの取得が制限されることがあるので、その場合は自分のPCで取得して Google Drive に置き、
+共有リンクを渡してください。`ep.py youtube` が **権利台帳 `youtube/sources.md`** を作り、公開前に全件を確認します。
+
+## 台本の質のチェック
+
+- `python3 tools/ep.py scriptcheck <slug>`：参考チャンネルの骨組み（フックの型・3つの約束・章末の問い・固定の3章・
+  条件付きの答え・二択）とコメントが伸びる仕掛け（お金の比較・特許/規制・序盤の呼びかけ・テーマ募集）を30項目で検査。
+- `/yt-script` は書いたあと「65歳の視聴者」と「懐疑的なエンジニア」の2人の読者レビュー（subagent）で採点し、
+  11/14点未満なら書き直す。仕掛けの根拠は参考チャンネルの実際のコメント分析（`references/channel/COMMENTS.md`）。
 
 ## 途中で止めて、あとで続きから作るとき
 

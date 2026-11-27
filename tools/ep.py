@@ -3,11 +3,13 @@
 
     python3 tools/ep.py new <slug> [--title T]       回のフォルダを作る
     python3 tools/ep.py scriptstats <slug>           script.md の字数と推定尺
+    python3 tools/ep.py scriptcheck <slug>           script.md が参考チャンネルの骨組みとコメントの仕掛けを満たすか検査
     python3 tools/ep.py lint <slug>                  episode.yaml を検査（字数・尺・必須項目）
     python3 tools/ep.py animatic <slug> [--fast] [--range A:B]
                                                      無料のビデオコンテ（仮音声・仮画像）をローカルで書き出す
-    python3 tools/ep.py gen <slug> voice|images|videos|thumb|all [--yes]
-                                                     ElevenLabs（音声）・OpenAI（画像）・Pexels（映像）で素材を作る
+    python3 tools/ep.py gen <slug> voice|images|sources|thumb|all [--yes]
+                                                     ElevenLabs（音声）・OpenAI（写真）・提携/公式の映像と写真・Pexels で素材を用意
+    python3 tools/ep.py footage <url>                映像を取得してカット一覧（時刻つきコンタクトシート）を作る
     python3 tools/ep.py build <slug> voice|images|final|preview|thumb [--yes] [--range A:B]
                                                      コンパイル→check→plan→（有料なら承認確認）→Build投入
     python3 tools/ep.py wait <slug> [build-id]       Build完了まで待ち、成果物を記録（voice後は実測、final後は書き出し）
@@ -235,8 +237,10 @@ class Episode:
         self.scenes = []
         self.uses_map = False
         self.flash_card = None
+        self.sources = {}      # 提携・公式の素材の台帳（url#区間 -> 情報）
         self.images = {}   # id -> prompt
-        self.videos = {}   # id -> {"stock": query, "src": path}
+        self.videos = {}   # id -> {"stock": query} | {"src": path} | {"source": {...}}
+        self.src_images = {}   # id -> source（提携・公式の写真）
         self.cards = {}    # id -> (type, params, ctx)
         seen_vo = {}
         n = 0
@@ -261,7 +265,7 @@ class Episode:
                     # 章タイトルを実写/写真の上に重ねる（参考チャンネルの型）
                     chapter_over = vis.get("title") or title or ""
                     vtype = PHOTO if (vis.get("prompt") and (no_stock or not vis.get("stock"))) else VIDEO
-                if vtype == VIDEO and vis.get("stock") and not vis.get("src") and no_stock and vis.get("prompt"):
+                if vtype == VIDEO and vis.get("stock") and not vis.get("src") and not vis.get("source") and no_stock and vis.get("prompt"):
                     vtype = PHOTO          # Pexels のキーが無いときは prompt の写真で代用（キーを入れれば実写になる）
                 scene = {"id": sid, "chapter": seg, "text": text, "visual": vis, "type": vtype,
                          "spoken": spoken(text), "index": n - 1,
@@ -269,9 +273,14 @@ class Episode:
                 if vtype == PHOTO:
                     if vis.get("reuse"):
                         scene["image_ref"] = vis["reuse"]
+                    elif vis.get("source"):
+                        src = self._source(sid, vis["source"], "image")
+                        iid = "img-" + h8("source", src["url"])
+                        self.src_images[iid] = src
+                        scene["image"] = iid
                     else:
                         if not vis.get("prompt"):
-                            raise EpError(f"{sid}: photo には prompt が必要です")
+                            raise EpError(f"{sid}: photo には prompt（AI写真）か source（提携・公式の写真）が必要です")
                         full = prompt_text(" ".join([self.prefix, vis["prompt"], self.suffix]))
                         iid = "img-" + h8(*self.image_key, full)
                         self.images[iid] = full
@@ -279,14 +288,18 @@ class Episode:
                     self._frame(scene, vis)
                     self._overlay(scene, vis)
                 elif vtype == VIDEO:
-                    if vis.get("src"):
+                    if vis.get("source"):
+                        src = self._source(sid, vis["source"], "video")
+                        vid = "vid-" + h8("source", src["url"], src.get("start", 0), src.get("end"))
+                        self.videos.setdefault(vid, {"source": src})
+                    elif vis.get("src"):
                         vid = "vid-" + h8("src", vis["src"])
                         self.videos.setdefault(vid, {"src": vis["src"]})
                     elif vis.get("stock"):
                         vid = "vid-" + h8("pexels", vis["stock"].strip().lower(), vis.get("pick", 0))
                         self.videos.setdefault(vid, {"stock": vis["stock"].strip(), "pick": int(vis.get("pick", 0))})
                     else:
-                        raise EpError(f"{sid}: video には stock（Pexelsの検索語・英語）か src（ファイル）が必要です")
+                        raise EpError(f"{sid}: video には source（提携・公式の映像）か stock（Pexelsの検索語）か src（ファイル）が必要です")
                     scene["video"] = vid
                     scene["video_start"] = float(vis.get("start", 0))
                     self._frame(scene, vis)
@@ -351,6 +364,15 @@ class Episode:
                 s["image"] = ref["image"]
         nxt = (self.data.get("next") or {}).get("title") if isinstance(self.data.get("next"), dict) else self.data.get("next")
         self.endcard = self._card("endcard", {"next": nxt or ""})
+
+    def _source(self, sid, src, kind):
+        if isinstance(src, str):
+            src = {"url": src}
+        if not src.get("url"):
+            raise EpError(f"{sid}: source には url が必要です")
+        src = dict(src, kind=kind, scenes=sorted(set(self.sources.get(src["url"], {}).get("scenes", [])) | {sid}))
+        self.sources[src["url"] + f"#{src.get('start', '')}-{src.get('end', '')}"] = src
+        return src
 
     def _frame(self, scene, vis):
         f = vis.get("frame")
@@ -434,13 +456,25 @@ def write_placeholders(ep: Episode, skip: set = frozenset()) -> dict:
             d.multiline_text((90, 210), "\n".join(textwrap.wrap(body, 78)), font=font, fill=(235, 235, 235), spacing=14)
             im.save(p)
         files[iid] = p
+    for iid, src in ep.src_images.items():
+        if iid in skip:
+            continue
+        p = pdir / f"{iid}.png"
+        if not p.exists():
+            im = Image.new("RGB", (1920, 1080), (40, 52, 70))
+            d = ImageDraw.Draw(im)
+            d.text((90, 80), "SOURCE PHOTO", font=big, fill=(120, 200, 255))
+            d.multiline_text((90, 210), "\n".join(textwrap.wrap(f"{src.get('owner', '')}  {src['url']}", 70)), font=font, fill=(235, 235, 235), spacing=14)
+            im.save(p)
+        files[iid] = p
     for vid, info in ep.videos.items():
         if vid in skip:
             continue
         p = pdir / f"{vid}.mp4"
         if not p.exists():
             sids = ",".join(s["id"] for s in ep.scenes if s.get("video") == vid)
-            label = (info.get("stock") or info.get("src") or "").replace(":", " ").replace("'", "")[:60]
+            label = (info.get("stock") or info.get("src") or (info.get("source") or {}).get("owner") or "source")
+            label = re.sub(r"[^\w\s./-]", " ", str(label))[:60]
             run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=1920x1080:r=30:d=8",
                  "-vf", f"drawbox=x=0:y=0:w=1920:h=200:color=black@0.7:t=fill,"
                         f"drawtext=text='VIDEO {sids}  {label}':x=60:y=70:fontsize=56:fontcolor=yellow",
@@ -655,6 +689,11 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     a("")
     # Images（生成済みファイル or Hypit で生成）
     img_ref = {}
+    for iid in ep.src_images:                      # 提携・公式の写真
+        if iid not in files:
+            raise EpError(f"写真 {iid} のファイルがありません（python3 tools/ep.py gen <slug> sources）")
+        a(f'  <media:Image id="{iid}" src="{rel(files[iid], adir)}"/>')
+        img_ref[iid] = f"{{{iid}}}"
     for iid, prompt in ep.images.items():
         if iid in files:
             a(f'  <media:Image id="{iid}" src="{rel(files[iid], adir)}"/>')
@@ -875,7 +914,7 @@ def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=Non
 
     durations = dict(state.get("durations", {}))
     real = {}
-    for mid in [c["vo"] for c in ep.chapters] + list(ep.images) + list(ep.videos):
+    for mid in [c["vo"] for c in ep.chapters] + list(ep.images) + list(ep.src_images) + list(ep.videos):
         f = media_for(slug, mid)
         if f:
             real[mid] = f
@@ -898,12 +937,12 @@ def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=Non
             missing = [i for i in ep.images if i not in real]
             if missing and rendering:
                 raise EpError(f"画像がまだ {len(missing)}枚ありません（python3 tools/ep.py gen {slug} images）")
-        missing = [v for v in ep.videos if v not in real]
+        missing = [v for v in list(ep.videos) + list(ep.src_images) if v not in real]
         if missing and rendering:
-            raise EpError(f"映像素材がまだ {len(missing)}本ありません（python3 tools/ep.py gen {slug} videos）")
+            raise EpError(f"映像・写真の素材がまだ {len(missing)}件ありません（python3 tools/ep.py gen {slug} sources）")
         for mid, f in real.items():
             if (mid.startswith("vo-") and ep.voice_provider == "elevenlabs") or \
-               (mid.startswith("img-") and ep.image_provider == "openai") or mid.startswith("vid-"):
+               (mid.startswith("img-") and (ep.image_provider == "openai" or mid in ep.src_images)) or mid.startswith("vid-"):
                 files[mid] = f
     # 実ファイルの音声の長さ（未記録なら測る）
     for ch in ep.chapters:
@@ -1025,6 +1064,11 @@ def cmd_lint(args):
             warns.append(f"{s['id']}: 英字があります。読みを [[表記|よみ]] で指定してください: {re.findall(r'[A-Za-z][A-Za-z0-9]+', s['spoken'])[:4]}")
         if re.search(r"[%％→＝=/／]", s["spoken"]):
             warns.append(f"{s['id']}: 記号（% → = / など）は読み上げで不自然になりやすい")
+    for src in ep.sources.values():
+        if not src.get("owner") or not src.get("basis"):
+            warns.append(f"{','.join(src['scenes'])}: source に owner（権利者）と basis（使用の根拠：提携・公式素材など）を書いてください")
+        elif "要確認" in str(src.get("basis")):
+            warns.append(f"{','.join(src['scenes'])}: 権利の根拠が「要確認」です（公開前にオーナーが確認）")
     for ch in ep.chapters:
         if ch["title"] and ch["scenes"][0]["type"] != "title":
             warns.append(f"{ch['seg']}: 最初のシーンは type: title にしてください")
@@ -1032,7 +1076,8 @@ def cmd_lint(args):
     videos = sum(1 for s in ep.scenes if s["type"] == VIDEO)
     flashes = sum(1 for s in ep.scenes if s.get("flash"))
     est = sum(ep.est_seconds(len(c["speech"])) for c in ep.chapters) + ep.gap * (len(ep.chapters) - 1) + ep.outro
-    print(f"章 {len(ep.chapters)} / シーン {len(ep.scenes)}（実写 {videos}・写真 {photos}・図表 {len(ep.scenes) - photos - videos}）"
+    n_src = sum(1 for s in ep.scenes if (s["type"] == VIDEO and "source" in ep.videos.get(s.get("video"), {})) or s.get("image") in ep.src_images)
+    print(f"章 {len(ep.chapters)} / シーン {len(ep.scenes)}（実写 {videos}・写真 {photos}・図表 {len(ep.scenes) - photos - videos}／うち提携・公式素材 {n_src}）"
           f" / 白フラッシュ {flashes}回"
           f" / 生成画像 {len(ep.images)}枚 / ナレーション {total}字 / 推定尺 {int(est // 60)}分{int(est % 60):02d}秒")
     for ch in ep.chapters:
@@ -1392,6 +1437,21 @@ def cmd_youtube(args):
     (d / "youtube/description.txt").write_text(desc.strip() + "\n", encoding="utf-8")
     tags = meta.get("tags") or []
     (d / "youtube/tags.txt").write_text("\n".join(tags) + "\n", encoding="utf-8")
+    # 提携・公式素材の台帳（公開前にオーナーが権利を確認する）とクレジット
+    if ep.sources:
+        rows = ["| シーン | 種類 | 権利者 | 根拠 | 区間 | URL |", "|---|---|---|---|---|---|"]
+        credits = []
+        for src in ep.sources.values():
+            seg = f"{src.get('start', 0)}-{src.get('end', '')}s" if src["kind"] == "video" else "—"
+            rows.append(f"| {','.join(src['scenes'])} | {'映像' if src['kind'] == 'video' else '写真'} | {src.get('owner', '（未記入）')} | "
+                        f"{src.get('basis', '**要確認**')} | {seg} | {src['url']} |")
+            if src.get("credit") and src["credit"] not in credits:
+                credits.append(src["credit"])
+        (d / "youtube/sources.md").write_text("# 素材の権利台帳（公開前にオーナーが確認）\n\n" + "\n".join(rows) + "\n", encoding="utf-8")
+        if credits and "▼映像・写真提供" not in desc:
+            desc = desc.rstrip() + "\n\n▼映像・写真提供\n" + "\n".join(f"・{c}" for c in credits)
+            (d / "youtube/description.txt").write_text(desc.strip() + "\n", encoding="utf-8")
+        print(f"素材の権利台帳: youtube/sources.md（{len(ep.sources)}件）")
     # YouTube の「文字起こしの自動同期」に使えるナレーション全文
     transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
     (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")
@@ -1490,7 +1550,9 @@ def cmd_gen(args):
     slug, what = args.slug, args.what
     cfg = load_config()
     ep = Episode(slug, cfg)
-    want = {"voice", "images", "videos", "thumb"} if what == "all" else {what}
+    if what == "videos":
+        what = "sources"
+    want = {"voice", "images", "sources", "thumb"} if what == "all" else {what}
     lines, paid = [], False
     need_vo = need_img = need_vid = []
     thumb_needed = False
@@ -1521,11 +1583,15 @@ def cmd_gen(args):
             paid = True
             oi = cfg["images"]["openai"]
             lines.append(f"画像: {len(need_img)}枚 → OpenAI {oi['model']} {oi['size']} quality={oi['quality']}")
-    if "videos" in want:
+    need_srcimg = []
+    if "sources" in want:
         need_vid = [v for v in ep.videos if not media_for(slug, v)]
-        if need_vid:
+        need_srcimg = [i for i in ep.src_images if not media_for(slug, i)]
+        if need_vid or need_srcimg:
             n_stock = sum(1 for v in need_vid if ep.videos[v].get("stock"))
-            lines.append(f"映像: {len(need_vid)}本（Pexels {n_stock}本・無料 / ローカル {len(need_vid) - n_stock}本）")
+            n_src = sum(1 for v in need_vid if ep.videos[v].get("source"))
+            lines.append(f"素材: 映像 {len(need_vid)}本（提携・公式 {n_src} / Pexels {n_stock} / ローカル {len(need_vid) - n_stock - n_src}）"
+                         f"・写真 {len(need_srcimg)}枚（提携・公式）— 無料")
     if "thumb" in want and ep.image_provider == "openai" and not media_file(slug, "thumb-bg.image"):
         thumb_needed = paid = True
         lines.append(f"サムネ背景: 1枚 → OpenAI {cfg['images']['openai']['model']} quality={cfg['images']['openai'].get('thumbnail_quality', 'high')}")
@@ -1585,13 +1651,28 @@ def cmd_gen(args):
                 except Exception as e:  # noqa: BLE001
                     failures.append(f"画像 {futs[fut]}（{','.join(x['id'] for x in ep.scenes if x.get('image') == futs[fut])}）: {e}")
         save_state(slug, state)
+    cache = ROOT / "footage"
+    for iid in need_srcimg:
+        src = ep.src_images[iid]
+        try:
+            f = gen.fetch_source(src["url"], cache)
+            gen.save_16x9(f.read_bytes(), ep.dir / "media" / "images" / f"{iid}.jpg")
+            state.setdefault("outputs", {})[f"{iid}.image"] = "source"
+            print(f"  写真 {iid}: {src.get('owner', '')} {src['url'][:70]}")
+        except Exception as e:  # noqa: BLE001
+            failures.append(f"写真 {src['url'][:80]}: {e}")
     if need_vid:
         used = {c.get("pexels_id") for c in state.get("video_credits", {}).values()}
         for vid in need_vid:
             info = ep.videos[vid]
             dst = ep.dir / "media" / "videos" / f"{vid}.mp4"
             try:
-                if info.get("src"):
+                if info.get("source"):
+                    src = info["source"]
+                    f = gen.fetch_source(src["url"], cache)
+                    gen.cut_video(f, dst, float(src.get("start", 0)), float(src["end"]) if src.get("end") else None)
+                    state.setdefault("video_credits", {})[vid] = {k: src.get(k) for k in ("url", "owner", "basis", "credit", "start", "end")}
+                elif info.get("src"):
                     src = Path(info["src"])
                     src = src if src.is_absolute() else ROOT / src
                     dst.parent.mkdir(parents=True, exist_ok=True)
@@ -1604,9 +1685,9 @@ def cmd_gen(args):
                     state.setdefault("video_credits", {})[vid] = {"query": info["stock"], "pexels_id": v["id"],
                                                                  "page_url": v["page_url"], "user": v["user"]}
                 state.setdefault("outputs", {})[f"{vid}.video"] = "stock"
-                print(f"  映像 {vid}: {info.get('stock') or info.get('src')} → {probe_duration(dst):.1f}秒")
+                print(f"  映像 {vid}: {info.get('stock') or info.get('src') or info['source'].get('owner', '') + ' ' + info['source']['url'][:60]} → {probe_duration(dst):.1f}秒")
             except Exception as e:  # noqa: BLE001
-                failures.append(f"映像 {info.get('stock') or info.get('src')}: {e}")
+                failures.append(f"映像 {info.get('stock') or info.get('src') or info['source']['url'][:80]}: {e}")
         save_state(slug, state)
     if thumb_needed:
         try:
@@ -1620,6 +1701,142 @@ def cmd_gen(args):
             print("  - " + str(f)[:400])
         sys.exit(2)
     print("完了")
+
+
+def cmd_footage(args):
+    """映像（URL）を取得して、カットごとの時刻つきコンタクトシートを作る。絵コンテで source の start/end を決めるため。"""
+    from PIL import Image, ImageDraw, ImageFont
+    f = gen.fetch_source(args.url, ROOT / "footage")
+    print(f"取得: {rel(f, ROOT)}")
+    if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+        return
+    dur = probe_duration(f)
+    p = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(f), "-vf", "scale=320:-1,select='gt(scene,0.25)',showinfo",
+             "-an", "-f", "null", "-"], capture=True, check=False)
+    ts = [0.0] + [float(x) for x in re.findall(r"pts_time:([\d.]+)", p.stderr)] + [dur]
+    shots = [(a, b) for a, b in zip(ts, ts[1:]) if b - a >= 0.5]
+    sdir = ROOT / "footage" / "sheets"
+    sdir.mkdir(parents=True, exist_ok=True)
+    key = f.stem
+    (sdir / f"{key}.shots.txt").write_text("\n".join(f"#{i} {a:.2f}-{b:.2f} ({b - a:.1f}s)" for i, (a, b) in enumerate(shots)) + "\n",
+                                           encoding="utf-8")
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 20)
+    except OSError:
+        font = ImageFont.load_default()
+    W, H, cols, per = 384, 216, 6, 36
+    outs = []
+    for k in range(0, len(shots), per):
+        chunk = shots[k:k + per]
+        rows = math.ceil(len(chunk) / cols)
+        sheet = Image.new("RGB", (cols * (W + 4) + 4, rows * (H + 4) + 4), (30, 30, 30))
+        for i, (a, b) in enumerate(chunk):
+            tmp = sdir / f"_{key}.jpg"
+            run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{(a + b) / 2:.2f}", "-i", str(f), "-frames:v", "1",
+                 "-vf", f"scale={W}:{H}", str(tmp)])
+            im = Image.open(tmp)
+            d = ImageDraw.Draw(im)
+            d.rectangle([0, 0, 230, 26], fill=(0, 0, 0))
+            d.text((4, 2), f"#{k + i} {a:.1f}-{b:.1f}s", font=font, fill=(255, 220, 80))
+            r, c = divmod(i, cols)
+            sheet.paste(im, (4 + c * (W + 4), 4 + r * (H + 4)))
+        out = sdir / f"{key}-{k // per + 1:02d}.jpg"
+        sheet.save(out, quality=85)
+        outs.append(rel(out, ROOT))
+    (sdir / f"_{key}.jpg").unlink(missing_ok=True)
+    print(f"{fmt_ts(dur)}・{len(shots)}カット → {', '.join(outs)}（時刻一覧: {rel(sdir / (key + '.shots.txt'), ROOT)}）")
+    print("episode.yaml の source に url と start/end（秒）を書いてください。")
+
+
+UNTITLED = ("フック", "自己紹介と約束", "答え", "CTA")
+FIXED = ("弱点と疑問", "いつ買えて、いくらなのか", "では世界は")
+
+
+def _sections(path: Path) -> list:
+    secs, cur, buf = [], None, []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            if cur is not None:
+                secs.append((cur, "".join(buf)))
+            cur, buf = line[3:].strip(), []
+        elif cur is not None and not line.startswith(("#", "- ", ">")):
+            buf.append(line.strip())
+    if cur is not None:
+        secs.append((cur, "".join(buf)))
+    return secs
+
+
+def cmd_scriptcheck(args):
+    """script.md が参考チャンネルの骨組み（references/channel/STRUCTURE.md）とコメントの仕掛けを満たしているか検査する。"""
+    cfg = load_config()
+    p = ep_dir(args.slug) / "script.md"
+    if not p.exists():
+        raise EpError(f"{p} がありません")
+    secs = _sections(p)
+    names = [n for n, _ in secs]
+    plain = {n: spoken(t) for n, t in secs}
+    raw = {n: t for n, t in secs}
+    full = "".join(plain.values())
+    total = len(re.sub(r"\s", "", full))
+    lo, hi = cfg["video"]["target_chars"]
+    topic = [n for n in names if n not in UNTITLED and n not in FIXED]
+    results = []
+
+    def check(ok, label, hint=""):
+        results.append((bool(ok), label, hint))
+
+    def sec(name):
+        return plain.get(name, "")
+    hook = sec("フック")
+    check(lo <= total <= hi, f"字数 {total:,}字（目標 {lo:,}〜{hi:,}）")
+    order = [n for n in names if n in FIXED]
+    check(order == list(FIXED), "固定の章が順番どおり：弱点と疑問 → いつ買えて、いくらなのか → では世界は", f"今: {order}")
+    check(3 <= len(topic) <= 5, f"本編の章（テーマ固有）が3〜5章（{len(topic)}章: {'、'.join(topic)}）")
+    check(all(n in names for n in UNTITLED), "見出しなしブロック（フック・自己紹介と約束・答え・CTA）がある")
+    check(300 <= len(hook) <= 520, f"フックの長さ {len(hook)}字（400〜450字が目安）")
+    check(re.search(r"\d{4}年|\d+月\d+日", hook[:120]), "フックの冒頭に日付")
+    check(re.search(r"[都道府県市町村区]", hook[:160]), "フックの冒頭に地名")
+    check(re.search(r"ではありません|でもありません", hook), "ひねり「〜ではありません」")
+    check(re.search(r"後でお話し|後でします|後ほど", hook), "伏線「その理由は後でお話しします」")
+    check(re.search(r"私の答え|答えをお話し", hook), "答えの予告「最後に私の答えを」")
+    intro = sec("自己紹介と約束") + hook
+    maxim = clean(cfg["channel"].get("maxim", ""))
+    check(maxim and maxim[:8] in intro, "自己紹介で格言を言う")
+    check(maxim and maxim[:8] in sec("答え"), "答えで格言を回収する")
+    check(all(k in intro for k in ("会社の名前", "作っている場所", "今どこまで来ているか")), "3つの約束（会社の名前・作っている場所・今どこまで来ているか）")
+    early = full[:1600]
+    check(re.search(r"コメント", early), "序盤（1〜2分）の一言コメントの呼びかけ")
+    bridges = [n for n in topic + ["弱点と疑問", "いつ買えて、いくらなのか"] if re.search(r"でしょうか[？?]?\s*$", sec(n).strip()[-60:])]
+    check(len(bridges) >= len(topic), f"章末の「では、〜でしょうか？」（{len(bridges)}/{len(topic) + 2}章）")
+    weak = sec("弱点と疑問")
+    check(re.search(r"(1|一)つ目", weak) and re.search(r"(2|二)つ目", weak) and re.search(r"(3|三)つ目", weak), "弱点を「1つ目・2つ目・3つ目」と数える")
+    check(re.search(r"ネットでは|ネットで|と言われ", weak + hook + "".join(sec(n) for n in topic[:1])), "ネットの誇張の訂正")
+    when = sec("いつ買えて、いくらなのか")
+    check(when.count("いつ買えて") >= 2, "見出し「いつ買えて、いくらなのか」を2回読む")
+    check("正直に" in when, "「正直にお話しします」")
+    check(re.search(r"私の考え|私は.*と答え|私は.*思い", when), "値段と時期について語り手の考え")
+    world = sec("では世界は")
+    check("中国" in world and re.search(r"アメリカ|米国", world) and re.search(r"ヨーロッパ|欧州|ドイツ|イギリス|フランス|韓国", world),
+          "世界：中国・米国・欧州（または韓国）")
+    check(re.search(r"特許|輸出|規制|シェア", world), "世界：特許・輸出規制・シェアなど議論の種")
+    ans = sec("答え")
+    check(re.search(r"答えが出るのは", ans), "「答えが出るのは、あと◯年ほど先です」")
+    check(re.search(r"(なれば|できれば|作れれば)", ans) and re.search(r"(つまずけば|できなければ|作れなければ)", ans), "条件付きの未来（できれば…／できなければ…）")
+    cta = sec("CTA")
+    check(re.search(r"か[、。？?]", cta) and "コメント" in cta, "最後の二択の質問")
+    check("次回" in cta, "次回予告")
+    check(re.search(r"取り上げてほしい", full), "次に取り上げてほしい技術の募集")
+    check(re.search(r"億円|兆円", full) and re.search(r"(アメリカ|中国|ドイツ|欧州|韓国).{0,80}(億|兆)|(億|兆).{0,80}(アメリカ|中国|ドイツ|欧州|韓国)", full),
+          "お金の比較（投資額と海外の金額）")
+    unsourced = [n for n, t in raw.items() if re.search(r"\d", t) and "〔F" not in t and n not in ("CTA", "自己紹介と約束")]
+    check(not unsourced, "数字のある段落に事実ID〔F..〕", f"未記入: {unsourced}")
+    eng = sorted(set(re.findall(r"[A-Za-z][A-Za-z0-9]{1,}", full)))
+    check(not eng, "英字の読みを [[表記|よみ]] で指定", f"未指定: {eng[:8]}")
+    ok = sum(1 for r in results if r[0])
+    for good, label, hint in results:
+        print(("  ✓ " if good else "  ✗ ") + label + ("" if good or not hint else f"  … {hint}"))
+    print(f"\n構造チェック {ok}/{len(results)}。✗ を直してから /yt-factcheck へ。"
+          "（質の採点は script-structure.md の「セルフレビュー」で別に行う）")
 
 
 def cmd_scriptstats(args):
@@ -1734,14 +1951,16 @@ def main():
     p = sub.add_parser("new"); p.add_argument("slug"); p.add_argument("--title"); p.set_defaults(f=cmd_new)
     p = sub.add_parser("lint"); p.add_argument("slug"); p.set_defaults(f=cmd_lint)
     p = sub.add_parser("scriptstats"); p.add_argument("slug"); p.set_defaults(f=cmd_scriptstats)
+    p = sub.add_parser("scriptcheck"); p.add_argument("slug"); p.set_defaults(f=cmd_scriptcheck)
     p = sub.add_parser("animatic"); p.add_argument("slug"); p.add_argument("--fast", action="store_true")
     p.add_argument("--range"); p.set_defaults(f=cmd_animatic)
     p = sub.add_parser("build"); p.add_argument("slug"); p.add_argument("stage", choices=["voice", "images", "final", "preview"])
     p.add_argument("--yes", action="store_true"); p.add_argument("--range"); p.set_defaults(f=cmd_build)
     p = sub.add_parser("pricing"); p.add_argument("slug"); p.add_argument("stage", choices=["voice", "images", "final"]); p.set_defaults(f=cmd_pricing)
-    p = sub.add_parser("gen"); p.add_argument("slug"); p.add_argument("what", choices=["voice", "images", "videos", "thumb", "all"])
+    p = sub.add_parser("gen"); p.add_argument("slug"); p.add_argument("what", choices=["voice", "images", "sources", "videos", "thumb", "all"])
     p.add_argument("--yes", action="store_true"); p.add_argument("--limit", type=int, default=0, help="画像を先頭から N 枚だけ作る（試し用）")
     p.set_defaults(f=cmd_gen)
+    p = sub.add_parser("footage"); p.add_argument("url"); p.set_defaults(f=cmd_footage)
     p = sub.add_parser("wait"); p.add_argument("slug"); p.add_argument("build", nargs="?"); p.set_defaults(f=cmd_wait)
     p = sub.add_parser("record"); p.add_argument("slug"); p.add_argument("build"); p.set_defaults(f=cmd_record)
     p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)

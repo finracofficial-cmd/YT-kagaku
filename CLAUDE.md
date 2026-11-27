@@ -56,11 +56,13 @@ slug は `YYYYMMDD-英小文字の短い名前`（例 `20261126-diamond-semicond
    `episode.yaml` の文や prompt を変えると、その部分だけが再生成（＝再課金）される。
 4. **TTP の線引き**：構造（順番・役割・言い回しの型・映像/サムネ/タイトル/概要欄の型）は忠実に再現する。
    参考チャンネルの台本の文・映像・画像そのもの、チャンネル名・語り手の名前と経歴・格言の文言は使わない。
-   実在の人物の顔・ロゴを生成しない。
-5. **生成物の編集**：`authors/*.svml` と `runs/*.svrun` は `tools/ep.py` が生成する。直すのは `episode.yaml` か `tools/`。
-6. **長い処理**：`ep.py wait` / `animatic` / `build final` のレンダリングは数分〜1時間かかる。
+   AI で実在の人物の顔・ロゴを生成しない。
+5. **素材の権利**：企業・報道の映像と写真は、オーナーの提携・公式素材として `source:`（owner と basis つき）で使ってよい。
+   `ep.py youtube` が `youtube/sources.md`（権利台帳）を作る。**公開前にオーナーが全件を確認・承認する**（`/yt-qa`）。
+6. **生成物の編集**：`authors/*.svml` と `runs/*.svrun` は `tools/ep.py` が生成する。直すのは `episode.yaml` か `tools/`。
+7. **長い処理**：`ep.py wait` / `animatic` / `build final` のレンダリングは数分〜1時間かかる。
    Bash の `run_in_background` で実行し、終わったら結果を確認する。
-7. **完成の定義**：完成動画を `ep.py qa` で検査し、コマ一覧とコンタクトシートを実際に見て、
+8. **完成の定義**：完成動画を `ep.py qa` で検査し、コマ一覧とコンタクトシートを実際に見て、
    オーナーに公開前チェックリスト（`/yt-qa`）を渡すまで。YouTube への公開はオーナーが行う。
 
 ## Hypit について

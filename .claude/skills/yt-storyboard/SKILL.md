@@ -31,7 +31,9 @@ argument-hint: "<slug>"
    - それ以外は `photo`。prompt は英語で「被写体 → 状況 → 場所 → 光と色」。人物は匿名（後ろ姿・遠景・手元・防護服）。
      実在施設を写実的に描くときは `label: 〇〇（イメージ）`。3〜4枚に1枚は `frame: true`（枠つき写真）にする。
    - 配分は storyboard-guide.md の「目標の配分」どおり：**実写の動画 5〜6割**（`type: video` + `stock` + 代わりの `prompt`）、
-     写真 2〜3割、図・カード 1割。白フラッシュ（`transition: flash`）は話題の切り替わりに12〜18回。
+     写真 2〜3割、図・カード 1割。実写は `research/footage.md` の提携・公式素材を優先して
+     `source: {url, start, end, owner, basis, credit}`（区間は `ep.py footage` のカット一覧で決め、シーンより長め＝10〜15秒）、
+     足りなければ `stock`（Pexels）、それも無ければ `prompt`（AI写真）。白フラッシュ（`transition: flash`）は話題の切り替わりに12〜18回。
      章タイトルは `type: title` に `stock`/`prompt` を付けて実写の上に出す。枠つき（`frame: blur/grid/cork/dark`）15〜20回、
      実写の上の文字（`headline` の style を使い分け）6〜10回、`panel` 6〜8回、`link` 4〜6回、`bignum` 3〜4回。
    - カードに出す数字・出典注記（`note`）は facts.md と一致させる。

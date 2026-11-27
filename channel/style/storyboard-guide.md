@@ -50,8 +50,8 @@ chapters:
 
 | フィールド | 内容 |
 | --- | --- |
-| `type: video` | 実写の映像素材。`stock:` に Pexels の検索語（英語・具体的に「cargo ship sailing ocean aerial」）。`prompt:` を必ず併記（Pexels のキーが無い環境では AI 写真で代用）。`src:` でローカルファイルも可。`start:` で開始秒 |
-| `type: photo` | AI 生成のイメージ写真。`prompt` は英語で「被写体 → 状況 → 場所 → 光と色」 |
+| `type: video` | 実写の映像素材。優先順：①**提携・公式の映像** `source: {url, start, end, owner, basis, credit}`（`research/footage.md` から。区間は `ep.py footage <url>` のカット一覧で決め、シーンより長め＝10〜15秒）②Pexels `stock:`（英語の検索語）③`src:`（ローカルファイル）。`prompt:` を併記しておくと素材が無い環境では AI 写真で代用 |
+| `type: photo` | AI 生成のイメージ写真（`prompt`：英語で「被写体 → 状況 → 場所 → 光と色」）、または**提携・公式の写真** `source: {url, owner, basis, credit}`（16:9 に切り抜かれる） |
 | `motion` | `push-in` / `pull-out` / `pan-left` / `pan-right` / `still`（写真は省略時に自動で変化。実写は既定 still） |
 | `frame` | 枠つき：`blur`（同じ素材をぼかした背景）/ `grid`（紺の方眼）/ `cork`（コルクボード）/ `dark`（暗い星空）。`true` は blur |
 | 重ね文字（1つまで） | `headline: {text, sub, style}` style = `plain`（中央に大きく）/ `glitch`（赤青ずれで出る）/ `marker`（黄色いマーカー）/ `box`（角かっこの枠）/ `band`（暗い帯）<br>`bignum: {value, unit, label}` 大きな数字<br>`panel: {title, items, side: left/right}` 情報パネル<br>`link: {left, right}` 2つの箱を点線でつなぐ<br>`name: {name, role, org}` 人物名（顔の写真は使わない） |
@@ -71,6 +71,24 @@ chapters:
 | `timeline` | 年表 | `items: [{when, text}]` | `title`, `now` |
 | `number` | 暗い背景に大きな数字（実写がない場合。基本は photo/video の `bignum`） | `value`, `label` | `unit`, `sub`, `note` |
 | `bullets` / `quote` / `person` | 紺の方眼の箇条書き / 引用 / 人物名（写真がない場合） | — | — |
+
+## 提携・公式素材（source）の書き方
+
+```yaml
+visual:
+  type: video
+  source:
+    url: https://drive.google.com/file/d/XXXX/view     # Google Drive の共有リンク / 動画・画像の直リンク / 動画ページ
+    start: 12.5        # 秒（ep.py footage のカット一覧で決める）
+    end: 26.0
+    owner: ジャパンエンジン                              # 権利者
+    basis: 提携（〇〇との契約）                           # 使用の根拠。わからなければ「要確認」
+    credit: 映像提供：ジャパンエンジン                    # 概要欄の「映像・写真提供」に入る（任意）
+  label: ジャパンエンジン 本社工場
+```
+
+- 素材の音声は使わない（ナレーションだけ）。区間がシーンより短いと繰り返し再生になるので長めに取る。
+- `ep.py youtube` が `youtube/sources.md`（権利台帳）を作り、オーナーが公開前に全件を確認する。
 
 ## 転換
 

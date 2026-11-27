@@ -74,8 +74,9 @@ stock:
 
 audio:
   bgm: channel/audio/bgm.mp3          # オーナーが用意（YouTube で使えるライセンスのもの）。無ければBGMなし
-  bgm_gain: 0.06
+  bgm_gain: 0.04                      # 参考動画は BGM がほぼ聞こえない程度
   voice_gain: 1.0
+  sfx_gain: 0.35                      # 白フラッシュの「シュッ」。うるさいとコメントで叩かれるので控えめに
 
 timing:
   # ElevenLabs の音声があれば自動で timestamps（文字単位のタイミング）を使う。以下は HypiHub のとき:
