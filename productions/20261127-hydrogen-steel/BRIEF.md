@@ -18,8 +18,8 @@
 
 ## 進捗
 - [x] テーマ決定（/yt-theme）
-- [ ] 事実シート（/yt-research）
-- [ ] 台本（/yt-script）
+- [x] 事実シート（/yt-research）— research/facts.md（A・B・C の3パートを統合、約225件）
+- [ ] 台本（/yt-script）— 初稿 7,832字・scriptcheck 30/30、読者レビュー中
 - [ ] ファクトチェック（/yt-factcheck）
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
 - [ ] 素材映像（/yt-footage）
