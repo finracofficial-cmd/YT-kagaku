@@ -1838,7 +1838,7 @@ def cmd_scriptcheck(args):
     check(re.search(r"取り上げてほしい", full), "次に取り上げてほしい技術の募集")
     check(re.search(r"億円|兆円", full) and re.search(r"(アメリカ|中国|ドイツ|欧州|韓国).{0,80}(億|兆)|(億|兆).{0,80}(アメリカ|中国|ドイツ|欧州|韓国)", full),
           "お金の比較（投資額と海外の金額）")
-    unsourced = [n for n, t in raw.items() if re.search(r"\d", t) and "〔F" not in t and n not in ("CTA", "自己紹介と約束")]
+    unsourced = [n for n, t in raw.items() if re.search(r"\d", t) and not re.search(r"〔[^〕]*F\d", t) and n not in ("CTA", "自己紹介と約束")]
     check(not unsourced, "数字のある段落に事実ID〔F..〕", f"未記入: {unsourced}")
     eng = sorted(set(re.findall(r"[A-Za-z][A-Za-z0-9]{1,}", full)))
     check(not eng, "英字の読みを [[表記|よみ]] で指定", f"未指定: {eng[:8]}")
