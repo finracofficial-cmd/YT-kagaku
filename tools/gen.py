@@ -32,14 +32,28 @@ class GenError(Exception):
 
 
 def _key(name: str) -> str:
+    """API キーを環境変数から読む。無ければ ~/.config/yt-kagaku/<name>.key（リポジトリの外・このマシンだけ）を読む。"""
     v = os.environ.get(name, "").strip()
     if not v:
-        raise GenError(f"環境変数 {name} が設定されていません（クラウド環境の設定、または .env で設定してください）")
+        f = Path.home() / ".config" / "yt-kagaku" / f"{name.lower()}.key"
+        if f.exists():
+            v = f.read_text(encoding="utf-8").strip()
+    if not v:
+        raise GenError(f"環境変数 {name} が設定されていません（クラウド環境の設定で追加し、新しいセッションで実行してください）")
     return v
+
+
+def has_key(name: str) -> bool:
+    try:
+        _key(name)
+        return True
+    except GenError:
+        return False
 
 
 def _request(method: str, url: str, headers: dict, payload=None, timeout=300, retries=4, raw=False):
     data = None
+    headers = dict({"User-Agent": "Mozilla/5.0 (compatible; yt-kagaku/1.0)"}, **headers)
     if payload is not None:
         data = json.dumps(payload).encode()
         headers = dict(headers, **{"Content-Type": "application/json"})
@@ -123,13 +137,20 @@ def save_16x9(img_bytes: bytes, dst: Path, width=1920, height=1080, quality=92):
 
 # ---------------------------------------------------------------- Pexels (stock video)
 
-def pexels_video(query: str, min_width=1920, per_page=10, exclude: set | None = None) -> dict:
-    """検索語に合う横長の実写動画を1本選ぶ。{url, id, page_url, user, duration, width, height}"""
+def pexels_search(query: str, per_page=15) -> list:
     q = urllib.parse.urlencode({"query": query, "orientation": "landscape", "size": "large", "per_page": per_page})
     d = _request("GET", f"{PEXELS}/videos/search?{q}", {"Authorization": _key("PEXELS_API_KEY")}, timeout=60)
+    return d.get("videos", [])
+
+
+def pexels_video(query: str, min_width=1920, per_page=15, exclude: set | None = None, pick: int = 0) -> dict:
+    """検索語に合う横長の実写動画を選ぶ（pick 番目の候補）。{url, id, page_url, user, duration, width, height}"""
     exclude = exclude or set()
     best = None
-    for v in d.get("videos", []):
+    videos = pexels_search(query, per_page)
+    if pick:
+        videos = videos[pick:] + videos[:pick]
+    for v in videos:
         if v.get("id") in exclude:
             continue
         files = [f for f in v.get("video_files", []) if (f.get("width") or 0) >= min_width

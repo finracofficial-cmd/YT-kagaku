@@ -1,0 +1,63 @@
+---
+name: yt-footage
+description: 絵コンテ（episode.yaml）の実写シーンに使う素材映像を、公式・報道の映像からリサーチしてダウンロードし、カットを見て区間を選んで各シーンに割り当て、足りない分を Pexels で埋め、切り出しまで自動で行う。素材集め、映像リサーチ、Bロール、実写素材のときに使う。
+argument-hint: "<slug>"
+---
+
+# 素材映像のリサーチ → ダウンロード → 選定 → 割り当て → 切り出し
+
+対象: `productions/$0/`（`episode.yaml` があること）。参考チャンネルは約6割が実写の映像（企業の PR 映像・報道映像）。
+オーナーは報道機関・企業と提携しているので公式・報道の映像を使う。**権利の最終確認は公開前にオーナーが行う**（`youtube/sources.md`）。
+
+## 0. 何が必要か洗い出す
+
+- `python3 tools/ep.py lint $0` で実写/写真/図表の数を確認。目標は実写 5〜6割（`channel/style/storyboard-guide.md`）。
+- `episode.yaml` の `type: video` のシーン（と、実写にしたほうが良い `photo` のシーン）を一覧にし、それぞれ「何が映っていればよいか」を
+  1行で書く（例：s014「ジャパンエンジンの工場でエンジンを組み立てる人」）。`research/facts.md` から会社名・製品名・地名・人物・
+  研究機関を拾う。
+
+## 1. リサーチ（候補を集める）
+
+1. YouTube：`python3 tools/ep.py ytsearch "<会社名> <製品/技術>" --official "<会社名>,<略称>"` を会社・製品・地名・技術ごとに
+   5〜10回。★（公式・報道）を優先。企業の公式チャンネル、報道機関（NHK・日経・テレ東・地方局）、官公庁・自治体、研究機関。
+2. Web：WebSearch で「<会社名> プレスリリース 動画」「<会社名> 映像素材」「<会社名> press kit video」「<会社名> 工場 動画」。
+   企業のニュースルーム・プレスキットには mp4 の直リンクや画像素材があることが多い（この環境から直接取得できる）。
+3. 候補を `research/footage.md` に記録（形式は `templates/footage.md`）：内容・URL・権利者・根拠（提携先なら「提携：〇〇」、
+   公式素材なら「公式PR素材」、わからなければ「要確認」）・長さ・使えそうなシーン。
+
+## 2. ダウンロードとカット一覧
+
+- 候補ごとに `python3 tools/ep.py footage <URL>` → `footage/sheets/<key>-NN.jpg`（時刻つきカット一覧）と `<key>.shots.txt`。
+- **シートを実際に見て**（Read で画像を開く）、使えるカットの時刻を `research/footage.md` に書く。ロゴや字幕・テロップが大きく
+  入ったカット、人物の顔のアップ、他局のウォーターマークは避ける。
+- **YouTube の取得がこの環境で失敗したら**（YouTube がクラウドからのダウンロードを制限している）：その URL を
+  `research/footage.md` の「PCで取得」に入れて先へ進む。オーナーの PC 上のセッション（Claude デスクトップアプリ、または
+  リポジトリで `claude remote-control`）で `/yt-footage $0` を実行すれば同じ手順で取得できる。Google Drive に置かれた
+  共有リンクはこの環境でも取得できる。
+
+## 3. 割り当て（episode.yaml を書き換える）
+
+- 各シーンの言葉と映像の中身が合うカットを選び、`source:` を書く：
+
+  ```yaml
+  visual:
+    type: video
+    source: {url: <URL>, start: 12.5, end: 25.0, owner: <権利者>, basis: <根拠>, credit: "映像提供：<権利者>"}
+    prompt: <元の prompt は残す（素材が無い環境での代わり）>
+  ```
+
+- 区間はシーンより長め（10〜15秒）。同じカットを何度も使わない（1本の素材から複数シーンに別の区間を使うのはよい）。
+- 公式・報道で埋まらないシーンは Pexels：`python3 tools/ep.py stocksearch "<英語の検索語>"` → 一覧画像を見て
+  `stock: <検索語>` と `pick: <番号>` を書く。
+- 実写が合わないシーンは `photo` のまま（AI写真）。
+
+## 4. 切り出しと確認
+
+1. `python3 tools/ep.py gen $0 sources` — 全素材を取得・区間を切り出して `media/videos/` に置く（無料）。
+2. `python3 tools/ep.py contact $0` → `review/contact-*.jpg` を見て、言葉と映像が合っているか、似たカットが続いていないか確認。
+3. `python3 tools/ep.py lint $0` で実写の割合と「権利の根拠」の警告を確認。
+
+## 完了
+
+チャットに：実写シーンの数（公式・報道 / Pexels / AI写真）、取得できなかった URL（PC で取得が必要なもの）、
+権利が「要確認」の素材の数を報告する。権利台帳は `ep.py youtube $0` で `youtube/sources.md` に出る。

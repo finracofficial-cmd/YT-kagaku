@@ -27,6 +27,7 @@ argument-hint: "[テーマ / slug / 空欄=テーマから探す] [--until scrip
 | 3 | 台本 | `yt-script <slug>` | — |
 | 4 | ファクトチェック | `yt-factcheck <slug>` | 「要確認」が残った → オーナーに確認 |
 | 5 | 絵コンテ | `yt-storyboard <slug>` | lint の注意が解消できない |
+| 5b | 素材映像（リサーチ→DL→割り当て→切り出し） | `yt-footage <slug>` | — （取得できない YouTube は PC で取得として記録し先へ） |
 | 6 | タイトル・概要欄 | `yt-meta <slug>` | — |
 | 7 | ビデオコンテ | `yt-produce <slug> animatic` | — |
 | 8 | 音声 | `yt-produce <slug> voice` | **有料**：予算外 or 予算0 → 見積もりを出して承認待ち |

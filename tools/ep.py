@@ -10,6 +10,8 @@
     python3 tools/ep.py gen <slug> voice|images|sources|thumb|all [--yes]
                                                      ElevenLabs（音声）・OpenAI（写真）・提携/公式の映像と写真・Pexels で素材を用意
     python3 tools/ep.py footage <url>                映像を取得してカット一覧（時刻つきコンタクトシート）を作る
+    python3 tools/ep.py ytsearch "<検索語>"          YouTube で素材候補（公式・報道）を探す（ダウンロードしない）
+    python3 tools/ep.py stocksearch "<英語の検索語>"  Pexels の候補を番号つきで一覧（stock と pick を決める）
     python3 tools/ep.py build <slug> voice|images|final|preview|thumb [--yes] [--range A:B]
                                                      コンパイル→check→plan→（有料なら承認確認）→Build投入
     python3 tools/ep.py wait <slug> [build-id]       Build完了まで待ち、成果物を記録（voice後は実測、final後は書き出し）
@@ -260,7 +262,7 @@ class Episode:
                 vis = dict(sc.get("visual") or {})
                 vtype = vis.get("type", PHOTO)
                 chapter_over = None
-                no_stock = not os.environ.get("PEXELS_API_KEY")
+                no_stock = not gen.has_key("PEXELS_API_KEY")
                 if vtype == "title" and any(vis.get(k) for k in ("prompt", "stock", "src")):
                     # 章タイトルを実写/写真の上に重ねる（参考チャンネルの型）
                     chapter_over = vis.get("title") or title or ""
@@ -1043,6 +1045,7 @@ def cmd_new(args):
     (d / "BRIEF.md").write_text((tpl / "BRIEF.md").read_text(encoding="utf-8").replace("{{TITLE}}", title)
                                  .replace("{{SLUG}}", args.slug), encoding="utf-8")
     shutil.copy(tpl / "facts.md", d / "research/facts.md")
+    shutil.copy(tpl / "footage.md", d / "research/footage.md")
     shutil.copy(tpl / "meta.yaml", d / "youtube/meta.yaml")
     print(f"作成しました: {rel(d, ROOT)}")
 
@@ -1324,6 +1327,13 @@ def cmd_contact(args):
             bid = state.get("outputs", {}).get(name)
             dst = media_file(args.slug, name) or (export_output(args.slug, bid, name) if bid else None)
             tiles.append((s["id"], dst))
+        elif s["type"] == VIDEO:
+            v = media_for(args.slug, s["video"])
+            fr = None
+            if v:
+                fr = ep.dir / "review" / f"_{s['video']}.jpg"
+                run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1", "-i", str(v), "-frames:v", "1", "-vf", "scale=480:-1", str(fr)], check=False)
+            tiles.append((s["id"], fr if fr and fr.exists() else None))
         else:
             p = ep.dir / "cards" / f"{s['card']}.png"
             tiles.append((s["id"], p if p.exists() else None))
@@ -1679,7 +1689,7 @@ def cmd_gen(args):
                     shutil.copy(src, dst)
                     state.setdefault("video_credits", {})[vid] = {"src": info["src"]}
                 else:
-                    v = gen.pexels_video(info["stock"], exclude=used)
+                    v = gen.pexels_video(info["stock"], exclude=used, pick=int(info.get("pick", 0)))
                     gen.download(v["url"], dst)
                     used.add(v["id"])
                     state.setdefault("video_credits", {})[vid] = {"query": info["stock"], "pexels_id": v["id"],
@@ -1839,6 +1849,61 @@ def cmd_scriptcheck(args):
           "（質の採点は script-structure.md の「セルフレビュー」で別に行う）")
 
 
+def cmd_ytsearch(args):
+    """YouTube を検索して素材候補（公式チャンネル・報道）を一覧する。ダウンロードはしない。"""
+    p = run(["yt-dlp", f"ytsearch{args.n}:{args.query}", "--flat-playlist", "-J"], capture=True, check=False, timeout=180)
+    try:
+        d = json.loads(p.stdout)
+    except json.JSONDecodeError:
+        raise EpError(f"検索に失敗しました: {(p.stderr or '')[-300:]}")
+    marks = [m.strip() for m in (args.official or "").split(",") if m.strip()] + ["公式", "official", "Official", "NHK", "テレ東", "日経", "TBS", "ANN", "FNN", "JNN", "読売", "朝日", "毎日"]
+    rows = []
+    for e in d.get("entries", []):
+        ch = e.get("channel") or e.get("uploader") or ""
+        flag = "★" if any(m in ch for m in marks) else " "
+        rows.append({"id": e.get("id"), "url": f"https://www.youtube.com/watch?v={e.get('id')}", "channel": ch,
+                     "duration": e.get("duration"), "views": e.get("view_count"), "title": e.get("title"), "official": flag == "★"})
+        dur = fmt_ts(e.get("duration") or 0)
+        print(f"{flag} {rows[-1]['url']}  {dur:>6}  {ch[:24]:<24} {(e.get('title') or '')[:60]}")
+    out = ROOT / "footage" / "search"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"yt-{gen.source_key(args.query)}.json").write_text(json.dumps({"query": args.query, "results": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("★＝公式・報道らしいチャンネル（--official で会社名などを追加）。素材にする候補は research/footage.md に記録し、ep.py footage <url> で取得。")
+
+
+def cmd_stocksearch(args):
+    """Pexels で検索して、候補の動画を番号つきのコンタクトシートで見る（stock: と pick: を決めるため）。"""
+    import urllib.request
+    from PIL import Image, ImageDraw, ImageFont
+    vids = gen.pexels_search(args.query, per_page=args.n)
+    out = ROOT / "footage" / "search"
+    out.mkdir(parents=True, exist_ok=True)
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
+    except OSError:
+        font = ImageFont.load_default()
+    W, H, cols = 384, 216, 5
+    rows = math.ceil(max(len(vids), 1) / cols)
+    sheet = Image.new("RGB", (cols * (W + 4) + 4, rows * (H + 4) + 4), (30, 30, 30))
+    for i, v in enumerate(vids):
+        tmp = out / "_thumb.jpg"
+        try:
+            tmp.write_bytes(gen._request("GET", v.get("image"), {}, raw=True, timeout=60))
+            im = Image.open(tmp).convert("RGB").resize((W, H))
+        except Exception:  # noqa: BLE001
+            im = Image.new("RGB", (W, H), (60, 60, 60))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, 150, 28], fill=(0, 0, 0))
+        d.text((4, 2), f"pick {i}  {v.get('duration')}s", font=font, fill=(255, 220, 80))
+        r, c = divmod(i, cols)
+        sheet.paste(im, (4 + c * (W + 4), 4 + r * (H + 4)))
+        print(f"pick {i}: {v.get('duration')}s {v.get('width')}x{v.get('height')} {v.get('url')}")
+    (out / "_thumb.jpg").unlink(missing_ok=True)
+    path = out / f"pexels-{gen.source_key(args.query)}.jpg"
+    sheet.save(path, quality=85)
+    print(f"候補の一覧: {rel(path, ROOT)}（episode.yaml の stock: と pick: に使う）")
+
+
 def cmd_scriptstats(args):
     """script.md のナレーション字数と推定尺（見出し行・箇条書き・〔F..〕・読み指定を除いて数える）。"""
     cfg = load_config()
@@ -1961,6 +2026,9 @@ def main():
     p.add_argument("--yes", action="store_true"); p.add_argument("--limit", type=int, default=0, help="画像を先頭から N 枚だけ作る（試し用）")
     p.set_defaults(f=cmd_gen)
     p = sub.add_parser("footage"); p.add_argument("url"); p.set_defaults(f=cmd_footage)
+    p = sub.add_parser("ytsearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=15)
+    p.add_argument("--official", help="公式とみなすチャンネル名の一部（カンマ区切り）"); p.set_defaults(f=cmd_ytsearch)
+    p = sub.add_parser("stocksearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=10); p.set_defaults(f=cmd_stocksearch)
     p = sub.add_parser("wait"); p.add_argument("slug"); p.add_argument("build", nargs="?"); p.set_defaults(f=cmd_wait)
     p = sub.add_parser("record"); p.add_argument("slug"); p.add_argument("build"); p.set_defaults(f=cmd_record)
     p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)

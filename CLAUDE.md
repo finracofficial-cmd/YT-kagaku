@@ -22,6 +22,7 @@ Claude Code で作るための一式。参考にしたチャンネルの分析�
 | `/yt-script <slug>` | 台本を書く |
 | `/yt-factcheck <slug>` | 台本の事実・読みを検証 |
 | `/yt-storyboard <slug>` | 台本をシーン分割し episode.yaml（映像の正本）を作る |
+| `/yt-footage <slug>` | 素材映像（公式・報道・Pexels）のリサーチ→ダウンロード→区間選び→割り当て→切り出し |
 | `/yt-meta <slug>` | タイトル・サムネ文字・概要欄・タグ |
 | `/yt-produce <slug>` | ビデオコンテ → 音声 → 画像 → 本編 → サムネ → 概要欄確定 |
 | `/yt-qa <slug>` | 完成品の検査と公開前チェックリスト |
