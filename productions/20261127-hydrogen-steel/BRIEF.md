@@ -19,8 +19,8 @@
 ## 進捗
 - [x] テーマ決定（/yt-theme）
 - [x] 事実シート（/yt-research）— research/facts.md（A・B・C の3パートを統合、約225件）
-- [ ] 台本（/yt-script）— 初稿 7,832字・scriptcheck 30/30、読者レビュー中
-- [ ] ファクトチェック（/yt-factcheck）
+- [x] 台本（/yt-script）— 7,847字・scriptcheck 30/30・読者レビュー 12/14・11/14 → 改稿（research/script-review.md）
+- [x] ファクトチェック（/yt-factcheck）— 173件検証・27件修正・要確認0（research/factcheck.md）→ **オーナーが台本を確認中**
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
 - [ ] 素材映像（/yt-footage）
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
