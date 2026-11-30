@@ -73,9 +73,11 @@ stock:
   provider: pexels
 
 audio:
-  bgm: channel/audio/bgm.mp3          # オーナーが用意（YouTube で使えるライセンスのもの）。無ければBGMなし
+  bgm: channel/audio/bgm.mp3          # 無ければ bgm_url から自動で取得（リポジトリには入れない）
   bgm_gain: 0.04                      # 参考動画は BGM がほぼ聞こえない程度
-  bgm_credit: ""                      # BGM の表記（CC BY の曲は必須）。例: \"Deep Relaxation\" Kevin MacLeod (incompetech.com) / CC BY 4.0。ep.py youtube が概要欄の「▼音楽」に入れる
+  bgm_url: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deep%20Relaxation.mp3   # 無ければ自動で取得（2026-11-30 オーナーが「おまかせ」→ この曲に決定）
+  bgm_minutes: 30                     # 取得した曲をこの長さに切って使う（本編より長ければループしない）
+  bgm_credit: '"Deep Relaxation" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/'   # CC BY は表記が必須。ep.py youtube が概要欄の「▼音楽」に入れる
   voice_gain: 1.0
   sfx_gain: 0.35                      # 白フラッシュの「シュッ」。うるさいとコメントで叩かれるので控えめに
 

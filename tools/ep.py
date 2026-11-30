@@ -855,7 +855,7 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
             a("  </visual:Track>")
             tracks.append(name)
     # Sound
-    bgm = ROOT / cfg["audio"].get("bgm", "")
+    bgm = ensure_bgm(cfg) or ROOT / cfg["audio"].get("bgm", "")
     has_bgm = bool(cfg["audio"].get("bgm")) and bgm.is_file()
     if has_bgm:
         a(f'  <media:Audio id="bgm" src="{rel(bgm, adir)}"/>')
@@ -950,6 +950,29 @@ def stage_outputs(ep: Episode, stage: str, timing: str) -> list:
     if stage == "images":
         return [f"{iid}.image" for iid in ep.images]
     return []
+
+
+def ensure_bgm(cfg: dict) -> Path | None:
+    """BGM のファイルが無ければ config の audio.bgm_url から取得し、bgm_minutes 分に切って保存する（無料・初回だけ）。"""
+    au = cfg.get("audio") or {}
+    if not au.get("bgm"):
+        return None
+    p = ROOT / au["bgm"]
+    if p.is_file() or not au.get("bgm_url"):
+        return p if p.is_file() else None
+    tmp = p.with_name(p.stem + ".download")
+    print(f"BGM を取得: {au['bgm_url']}")
+    try:
+        gen.download(au["bgm_url"], tmp)
+        secs = float(au.get("bgm_minutes", 30)) * 60
+        run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(tmp), "-t", f"{secs:.0f}",
+             "-af", f"afade=t=out:st={secs - 8:.0f}:d=8", "-ac", "2", "-b:a", "128k", str(p)])
+    except Exception as e:  # noqa: BLE001
+        print(f"  BGM を取得できませんでした（BGM なしで続けます）: {str(e)[:160]}")
+        return None
+    finally:
+        tmp.unlink(missing_ok=True)
+    return p
 
 
 def media_for(slug: str, mid: str) -> Path | None:
