@@ -12,6 +12,8 @@
     python3 tools/ep.py footage <url>                映像を取得してカット一覧（時刻つきコンタクトシート）を作る
     python3 tools/ep.py ytsearch "<検索語>"          YouTube で素材候補（公式・報道）を探す（ダウンロードしない）
     python3 tools/ep.py stocksearch "<英語の検索語>"  Pexels の候補を番号つきで一覧（stock と pick を決める）
+    python3 tools/ep.py pressphotos <slug>           facts.md の出典ページ（公式・報道）から写真を集めて一覧と台帳を作る
+    python3 tools/ep.py commons "<検索語>"           Wikimedia Commons の自由ライセンスの写真・映像を一覧（作者・ライセンスつき）
     python3 tools/ep.py build <slug> voice|images|final|preview|thumb [--yes] [--range A:B]
                                                      コンパイル→check→plan→（有料なら承認確認）→Build投入
     python3 tools/ep.py wait <slug> [build-id]       Build完了まで待ち、成果物を記録（voice後は実測、final後は書き出し）
@@ -34,6 +36,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import urllib.parse
 import math
 import os
 import re
@@ -1921,6 +1924,148 @@ def cmd_stocksearch(args):
     print(f"候補の一覧: {rel(path, ROOT)}（episode.yaml の stock: と pick: に使う）")
 
 
+NEWS_DOMAINS = ("nishinippon", "mynavi", "nhk", "jiji", "nikkei", "asahi", "yomiuri", "mainichi", "kyodo", "reuters", "kitco",
+                "eurometal", "gmk.center", "canarymedia", "manufacturingdive", "steelorbis", "khan.co.kr", "heraldcorp",
+                "sbbit", "industrialinfo", "wysu", "xinhuanet", "yzwb", "chinadaily", "bloomberg", "toyokeizai", "itmedia")
+SKIP_IMG = re.compile(r"logo|icon|btn|button|banner|sns|share|arrow|cmn_|common/|header|footer|nav|bg_|spacer|blank|sprite|qr", re.I)
+
+
+def _contact_sheet(items, path: Path, cols=5, W=384, H=216):
+    """[(画像ファイル or None, ラベル)] を番号つきの一覧画像にする。"""
+    from PIL import Image, ImageDraw, ImageFont
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 20)
+    except OSError:
+        font = ImageFont.load_default()
+    rows = math.ceil(max(len(items), 1) / cols)
+    sheet = Image.new("RGB", (cols * (W + 4) + 4, rows * (H + 4) + 4), (30, 30, 30))
+    for i, (f, label) in enumerate(items):
+        try:
+            im = Image.open(f).convert("RGB")
+            im.thumbnail((W, H))
+            canvas = Image.new("RGB", (W, H), (45, 45, 45))
+            canvas.paste(im, ((W - im.width) // 2, (H - im.height) // 2))
+            im = canvas
+        except Exception:  # noqa: BLE001
+            im = Image.new("RGB", (W, H), (60, 60, 60))
+        d = ImageDraw.Draw(im)
+        d.rectangle([0, 0, W, 26], fill=(0, 0, 0))
+        d.text((4, 2), label[:34], font=font, fill=(255, 220, 80))
+        r, c = divmod(i, cols)
+        sheet.paste(im, (4 + c * (W + 4), 4 + r * (H + 4)))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(path, quality=85)
+    return path
+
+
+def cmd_pressphotos(args):
+    """research/facts.md の出典ページ（公式リリース・官公庁・報道）から本文の写真を集め、番号つきの一覧と台帳を作る（無料）。
+    絵コンテで photo の source に使う（owner と basis は台帳の値を確かめて書く）。"""
+    from PIL import Image
+    d = ep_dir(args.slug)
+    facts = (d / "research/facts.md").read_text(encoding="utf-8")
+    srcs = []
+    for m in re.finditer(r"\[((?:[A-Z]-)?S\d+|N-S\d+)\]\s*(.+?)\s(https?://\S+)", facts):
+        sid, title, url = m.group(1), m.group(2).strip(), m.group(3).rstrip("）)")
+        low = url.lower()
+        if low.endswith(".pdf") or "youtube.com" in low or "kotobank" in low or any(x["url"] == url for x in srcs):
+            continue
+        if args.only and not any(k in low for k in args.only.split(",")):
+            continue
+        owner = re.split(r"[\s「（(]", title, 1)[0]
+        kind = "報道" if any(k in low for k in NEWS_DOMAINS) else "公式・官公庁"
+        srcs.append({"sid": sid, "url": url, "owner": owner, "kind": kind, "title": title[:80]})
+    out = ROOT / "footage" / "press"
+    out.mkdir(parents=True, exist_ok=True)
+    found, seen = [], set()
+    for src in srcs[: args.max_pages]:
+        try:
+            html = gen._request("GET", src["url"], {}, raw=True, timeout=40).decode("utf-8", "replace")
+        except Exception as e:  # noqa: BLE001
+            print(f"  ✗ {src['sid']} {src['url'][:70]}: {str(e)[:60]}")
+            continue
+        urls = re.findall(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html)
+        urls += re.findall(r'<img[^>]+?src=["\']([^"\']+\.(?:jpe?g|png|webp))', html, re.I)
+        n = 0
+        for u in urls:
+            u = urllib.parse.urljoin(src["url"], u.strip())
+            if u in seen or SKIP_IMG.search(u):
+                continue
+            seen.add(u)
+            f = out / f"{gen.source_key(u)}{Path(urllib.parse.urlparse(u).path).suffix.lower() or '.jpg'}"
+            try:
+                if not f.exists():
+                    f.write_bytes(gen._request("GET", u, {}, raw=True, timeout=60))
+                with Image.open(f) as im:
+                    w, h = im.size
+            except Exception:  # noqa: BLE001
+                f.unlink(missing_ok=True)
+                continue
+            if w < args.min_width or h < 300 or not (0.5 <= w / h <= 2.6):
+                continue
+            found.append(dict(src, img=u, file=rel(f, ROOT), w=w, h=h))
+            n += 1
+            if n >= 8:
+                break
+        print(f"  {src['sid']:6s} {src['kind']:6s} {n}枚  {src['url'][:80]}")
+    sheet = _contact_sheet([(ROOT / x["file"], f"#{i} {x['sid']} {x['w']}x{x['h']}") for i, x in enumerate(found)],
+                           d / "review" / "press-photos.jpg")
+    lines = ["# 出典ページの写真（自動収集・候補）", "",
+             "絵コンテで photo の `source:` に使う候補。**使う前に**：画像の権利者がページの持ち主と同じか（他社提供・共同通信などの",
+             "クレジットがないか）を確かめ、owner と basis を書く。報道の写真は提携の範囲か確認する。一覧画像: `review/press-photos.jpg`", "",
+             "| # | 出典 | 種類 | 権利者（推定） | 大きさ | 画像URL | ページ |", "|---|---|---|---|---|---|---|"]
+    lines += [f"| {i} | {x['sid']} | {x['kind']} | {x['owner']} | {x['w']}x{x['h']} | {x['img']} | {x['url']} |" for i, x in enumerate(found)]
+    lines += ["", "episode.yaml の書き方（例）:", "```yaml",
+              "visual: {type: photo, source: {url: <画像URL>, owner: <権利者>, basis: 公式プレスリリース画像, credit: \"写真：<権利者>\"}, prompt: <代わりのAI写真>}",
+              "```"]
+    (d / "research" / "press-photos.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{len(found)}枚 → {rel(sheet, ROOT)} / {rel(d / 'research' / 'press-photos.md', ROOT)}")
+
+
+def cmd_commons(args):
+    """Wikimedia Commons で自由に使える写真・映像を探す（キー不要）。ライセンスと作者を一覧にし、番号つきの一覧画像を作る。
+    CC BY / CC BY-SA は作者とライセンスの表記が必須（credit に書く → 概要欄の「映像・写真提供」に出る）。"""
+    kinds = {"photo": "bitmap", "video": "video", "all": "bitmap|video"}[args.kind]
+    q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
+                                "gsrsearch": f"{args.query} filetype:{kinds}", "gsrlimit": args.n, "prop": "imageinfo",
+                                "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 640})
+    data = gen._request("GET", f"https://commons.wikimedia.org/w/api.php?{q}", {"User-Agent": "yt-kagaku/1.0 (footage research tool)"}, timeout=60)
+    pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
+    out = ROOT / "footage" / "search"
+    out.mkdir(parents=True, exist_ok=True)
+    strip = lambda h: re.sub(r"<[^>]+>", "", h or "").strip()
+    rows, items = [], []
+    for pg in pages:
+        ii = (pg.get("imageinfo") or [{}])[0]
+        meta = ii.get("extmetadata") or {}
+        lic = strip((meta.get("LicenseShortName") or {}).get("value"))
+        if not lic or re.search(r"\bNC\b|\bND\b|non-?commercial|no derivatives", lic, re.I):
+            continue
+        artist = strip((meta.get("Artist") or {}).get("value"))[:60] or "不明"
+        attrib = (meta.get("AttributionRequired") or {}).get("value", "")
+        i = len(rows)
+        row = {"n": i, "title": pg.get("title"), "url": ii.get("url"), "page": ii.get("descriptionurl"), "mime": ii.get("mime"),
+               "w": ii.get("width"), "h": ii.get("height"), "license": lic, "artist": artist,
+               "attribution_required": attrib != "false",
+               "credit": f"{'映像' if 'video' in (ii.get('mime') or '') else '写真'}：{artist} / {lic}（Wikimedia Commons）"}
+        rows.append(row)
+        th = out / f"_c{i}.jpg"
+        try:
+            th.write_bytes(gen._request("GET", ii.get("thumburl") or ii.get("url"), {"User-Agent": "yt-kagaku/1.0"}, raw=True, timeout=60))
+        except Exception:  # noqa: BLE001
+            th = None
+        items.append((th, f"#{i} {row['w']}x{row['h']} {lic}"))
+        print(f"#{i:<2} {row['w']}x{row['h']:<5} {lic:<14} {artist[:24]:<24} {row['title'][5:65]}")
+    key = gen.source_key(args.kind + args.query)
+    sheet = _contact_sheet(items, out / f"commons-{key}.jpg")
+    for th, _ in items:
+        if th:
+            th.unlink(missing_ok=True)
+    (out / f"commons-{key}.json").write_text(json.dumps({"query": args.query, "results": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(rows)}件（NC・ND は除外）→ {rel(sheet, ROOT)}（詳細 {rel(out / ('commons-' + key + '.json'), ROOT)}）")
+    print("使うときは source: {url: <url>, owner: <作者>, basis: <ライセンス>（Wikimedia Commons）, credit: <credit>}")
+
+
 def cmd_scriptstats(args):
     """script.md のナレーション字数と推定尺（見出し行・箇条書き・〔F..〕・読み指定を除いて数える）。"""
     cfg = load_config()
@@ -2046,6 +2191,10 @@ def main():
     p = sub.add_parser("ytsearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=15)
     p.add_argument("--official", help="公式とみなすチャンネル名の一部（カンマ区切り）"); p.set_defaults(f=cmd_ytsearch)
     p = sub.add_parser("stocksearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=10); p.set_defaults(f=cmd_stocksearch)
+    p = sub.add_parser("pressphotos"); p.add_argument("slug"); p.add_argument("--only", help="URLに含まれる文字で絞る（カンマ区切り）")
+    p.add_argument("--max-pages", type=int, default=60); p.add_argument("--min-width", type=int, default=800); p.set_defaults(f=cmd_pressphotos)
+    p = sub.add_parser("commons"); p.add_argument("query"); p.add_argument("--kind", choices=["photo", "video", "all"], default="all")
+    p.add_argument("--n", type=int, default=20); p.set_defaults(f=cmd_commons)
     p = sub.add_parser("wait"); p.add_argument("slug"); p.add_argument("build", nargs="?"); p.set_defaults(f=cmd_wait)
     p = sub.add_parser("record"); p.add_argument("slug"); p.add_argument("build"); p.set_defaults(f=cmd_record)
     p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)

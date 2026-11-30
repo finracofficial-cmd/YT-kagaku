@@ -9,6 +9,22 @@ argument-hint: "<slug>"
 対象: `productions/$0/`（`episode.yaml` があること）。参考チャンネルは約6割が実写の映像（企業の PR 映像・報道映像）。
 オーナーは報道機関・企業と提携しているので公式・報道の映像を使う。**権利の最終確認は公開前にオーナーが行う**（`youtube/sources.md`）。
 
+## 素材の優先順位（上から探し、無ければ下へ）
+
+| 順 | 取り方 | コマンド | 向いている場面 | 権利・表記 |
+|---|---|---|---|---|
+| 1 | 提携先・公式の**映像**（報道・企業PR） | `ep.py ytsearch` → `ep.py footage <URL>`（YouTube は**PCで**）／提携先から Drive で受け取る | 現場・式典・工場の稼働・人の作業 | 提携・公式。owner と basis を書き、公開前にオーナーが確認 |
+| 2 | 出典ページの**写真**（公式リリース・官公庁） | `ep.py pressphotos $0` → `research/press-photos.md` と `review/press-photos.jpg` | その回の本物の炉・製品・施設・式典の写真（ゆっくりズーム／枠つき） | 公式プレスリリース画像。写真の中のクレジット（他社提供など）を確認 |
+| 3 | Wikimedia Commons（自由ライセンス） | `ep.py commons "<検索語>" [--kind photo/video]` | 地名・史跡・建物・街並み・古い記録映像 | CC0／パブリックドメイン／CC BY／CC BY-SA のみ（NC・ND は自動で除外）。**作者とライセンスを credit に必ず書く** |
+| 4 | Pexels（無料の実写素材） | `ep.py stocksearch "<英語>"` → `stock:` と `pick:` | 汎用の動き（溶けた金属・火花・工場・港・街・空撮） | Pexels ライセンス（表記不要だが台帳に残る） |
+| 5 | AI 写真（OpenAI） | `prompt:`（有料・承認制） | 撮れないもの（炉の中、将来の工場、仕組みのイメージ） | 「イメージ」と表示。実在の人物の顔・ロゴは描かせない |
+| 6 | 図・アニメーション（cards） | `card:` | 仕組み・数字・比較・地図 | 自前 |
+
+目安（参考チャンネルは実写の映像 約6割・写真 約2割・図 約1割）：1 が取れないクラウド環境では、
+**2＋3 で「その回の本物の写真」を2割以上**、4 で実写の動きを4割前後、残りを 5・6 で埋める。
+YouTube の映像（1）はクラウドから取得できないため、PC（Claude デスクトップアプリ／`claude` をリポジトリで実行）で
+`/yt-footage $0` を動かすか、提携先から受け取ったファイルを Google Drive の共有リンクで渡してもらう。
+
 ## 0. 何が必要か洗い出す
 
 - `python3 tools/ep.py lint $0` で実写/写真/図表の数を確認。目標は実写 5〜6割（`channel/style/storyboard-guide.md`）。
@@ -47,6 +63,8 @@ argument-hint: "<slug>"
   ```
 
 - 区間はシーンより長め（10〜15秒）。同じカットを何度も使わない（1本の素材から複数シーンに別の区間を使うのはよい）。
+- 本物の写真が合うシーンは `pressphotos` の候補（その回の現場）か `commons` の候補（地名・史跡）を `type: photo` の `source:` に。
+  Commons は `footage/search/commons-*.json` の `credit` をそのまま書く（例 `credit: "写真：そらみみ / CC BY-SA 4.0（Wikimedia Commons）"`）。
 - 公式・報道で埋まらないシーンは Pexels：`python3 tools/ep.py stocksearch "<英語の検索語>"` → 一覧画像を見て
   `stock: <検索語>` と `pick: <番号>` を書く。
 - 実写が合わないシーンは `photo` のまま（AI写真）。

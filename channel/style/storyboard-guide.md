@@ -51,7 +51,7 @@ chapters:
 | フィールド | 内容 |
 | --- | --- |
 | `type: video` | 実写の映像素材。優先順：①**提携・公式の映像** `source: {url, start, end, owner, basis, credit}`（`research/footage.md` から。区間は `ep.py footage <url>` のカット一覧で決め、シーンより長め＝10〜15秒）②Pexels `stock:`（英語の検索語）③`src:`（ローカルファイル）。`prompt:` を併記しておくと素材が無い環境では AI 写真で代用 |
-| `type: photo` | AI 生成のイメージ写真（`prompt`：英語で「被写体 → 状況 → 場所 → 光と色」）、または**提携・公式の写真** `source: {url, owner, basis, credit}`（16:9 に切り抜かれる） |
+| `type: photo` | 優先順：①**その回の本物の写真** `source: {url, owner, basis, credit}`（公式リリースの写真＝`ep.py pressphotos`、地名・史跡＝`ep.py commons`。16:9 に切り抜かれる。縦長の写真は `frame: blur` で枠つきに）②AI 生成のイメージ写真（`prompt`：英語で「被写体 → 状況 → 場所 → 光と色」、`label: イメージ`） |
 | `motion` | `push-in` / `pull-out` / `pan-left` / `pan-right` / `still`（写真は省略時に自動で変化。実写は既定 still） |
 | `frame` | 枠つき：`blur`（同じ素材をぼかした背景）/ `grid`（紺の方眼）/ `cork`（コルクボード）/ `dark`（暗い星空）。`true` は blur |
 | 重ね文字（1つまで） | `headline: {text, sub, style}` style = `plain`（中央に大きく）/ `glitch`（赤青ずれで出る）/ `marker`（黄色いマーカー）/ `box`（角かっこの枠）/ `band`（暗い帯）<br>`bignum: {value, unit, label}` 大きな数字<br>`panel: {title, items, side: left/right}` 情報パネル<br>`link: {left, right}` 2つの箱を点線でつなぐ<br>`name: {name, role, org}` 人物名（顔の写真は使わない） |
