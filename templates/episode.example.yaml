@@ -24,13 +24,13 @@ chapters:
           frame: blur                      # ぼかした背景＋白枠
       - text: 私は東京・大田区の町工場で四十五年、旋盤で金属を削ってきました。
         visual: {type: map, pref: 東京都, name: 大田区, sub: 東京都}
-      - text: 工場では、こう教わりました。一個うまく削るのは腕。千個そろえて削れて、はじめて技術だ。
+      - text: 工場では、こう教わりました。試作は腕、量産は技術。
         transition: flash                  # 白フラッシュ＋シュッ（話題の切り替わりに）
         visual:
           type: video
           stock: cnc lathe machining metal close up
           prompt: Close-up of an old metal lathe cutting a shiny steel part, metal shavings curling, warm tungsten light.
-          headline: {text: 千個そろえて、はじめて技術, style: marker}
+          headline: {text: 量産は技術, style: marker}
       - text: このチャンネルでは、日本の会社が生んだ新しい技術を、毎回ひとつずつお話しします。
         visual:
           type: photo
