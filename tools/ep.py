@@ -1116,7 +1116,8 @@ def cmd_lint(args):
     ep = Episode(args.slug, cfg)
     lo, hi = cfg["video"]["target_chars"]
     smin, smax = cfg["video"]["scene_chars"]
-    total = ep.total_chars()
+    # 目標字数は scriptstats / scriptcheck と同じ数え方（年月日は数字のまま）。推定尺は読み上げる文（かな）で計算する
+    total = sum(len(spoken(s["text"], dates=False)) for s in ep.scenes)
     warns = []
     if not lo <= total <= hi:
         warns.append(f"ナレーション合計 {total}字（目標 {lo}〜{hi}字）")
@@ -1134,7 +1135,8 @@ def cmd_lint(args):
         elif "要確認" in str(src.get("basis")):
             warns.append(f"{','.join(src['scenes'])}: 権利の根拠が「要確認」です（公開前にオーナーが確認）")
     for ch in ep.chapters:
-        if ch["title"] and ch["scenes"][0]["type"] != "title":
+        # 実写/写真の上の章タイトルは type が video/photo に変わるので、書かれた visual.type で見る
+        if ch["title"] and (ch["scenes"][0]["visual"] or {}).get("type") != "title":
             warns.append(f"{ch['seg']}: 最初のシーンは type: title にしてください")
     photos = sum(1 for s in ep.scenes if s["type"] == PHOTO)
     videos = sum(1 for s in ep.scenes if s["type"] == VIDEO)

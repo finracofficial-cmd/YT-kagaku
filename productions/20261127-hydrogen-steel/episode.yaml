@@ -1,0 +1,737 @@
+# 絵コンテ（映像と読み上げの正本）。書き方は channel/style/storyboard-guide.md、例は templates/episode.example.yaml
+# text は script.md の文そのまま（変えない）。素材の優先順: 公式写真（research/press-photos.md）→ Wikimedia Commons →
+# 無料の実写（Pexels / Pixabay の stock・provider・pick）→ AI写真（prompt。有料・承認制）。prompt は素材が無いときの代わり。
+# 権利台帳は ep.py youtube が youtube/sources.md に出す（公開前にオーナーが全件確認）。
+slug: 20261127-hydrogen-steel
+title: 日本製鉄が「誰も欲しがらない鉄鉱石」を水素だけで鉄にした…茨城・波崎の60メートルの炉は、石炭の鉄を過去のものにするのか
+next: JR東海の超電導リニア…11兆円の計画は、どこまで来ているのか
+chapters:
+- title: null
+  scenes:
+  - text: 2026年11月4日、茨城県[[神栖市|かみすし]]。日本製鉄の[[波崎|はさき]]研究開発センターにある、高さおよそ60メートルの炉についての発表がありました。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/newsroom/news/2026/__icsFiles/artimage/2026/11/04/cj4_n2026/1104_jpr.jpg', owner: 日本製鉄, basis: 公式プレスリリース画像, credit: 写真：日本製鉄}
+      frame: blur
+      label: 茨城県神栖市 日本製鉄 波崎研究開発センター
+      prompt: Aerial view of a tall steel-framed pilot shaft furnace tower beside low industrial buildings on a flat coastal plain in Ibaraki, Japan, overcast morning light.
+  - text: この炉は300時間を超えて止まらずに動いたこともあり、3月に動き始めてから作った[[還元鉄|かんげんてつ]]、つまり鉄鉱石から酸素を抜いた鉄は、合わせて1,000トンを超えました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/d/d6/Hot-briquetted_iron_Rusted.JPG', owner: Borvan53, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Borvan53 / CC BY-SA 3.0（Wikimedia Commons）}
+      bignum: {value: '1,000', unit: トン超, label: 水素だけで作った還元鉄（累計）}
+      prompt: Close-up of dark grey briquettes of direct reduced iron piled on a steel tray, metallic sheen, soft industrial light.
+  - text: ただし、この鉄は石炭で作ったものではありません。鉄鉱石から酸素を奪うのに使ったのは、100パーセントの水素です。
+    visual: {type: video, stock: hydrogen tank, provider: pexels, pick: 2, prompt: 'Row of white cylindrical high-pressure gas storage tanks at an industrial site, clean bright daylight.'}
+  - text: 日本の鉄のおよそ4分の3は、今も石炭で鉄鉱石から酸素を奪う[[高炉|こうろ]]で作られています。
+    transition: flash
+    visual: {type: video, stock: factory chimney, provider: pexels, pick: 6, prompt: A large blast furnace with tall red-and-white chimneys at a steelworks under a clear blue sky.}
+  - text: 鉄を1トン作ると、およそ2トンの二酸化炭素が出ます。鉄鋼業だけで、日本全体の二酸化炭素のおよそ14パーセントになります。
+    visual: {type: video, stock: factory chimney, provider: pixabay, pick: 7, prompt: A thick white plume rising from an industrial smokestack against a deep blue sky.}
+  - text: ここで不思議なのは、使った鉄鉱石です。この試験では、上等な鉱石ではなく、わざわざ質の低い鉱石を選んだのです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/b/b5/Pelletized_iron_ore_with_scale.jpg', owner: Arnoldius, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Arnoldius / CC BY-SA 3.0（Wikimedia Commons）}
+      headline: {text: わざわざ、質の低い鉱石, style: marker}
+      prompt: Close-up of round reddish-brown iron ore pellets on a white surface next to a ruler, soft studio light.
+  - text: なぜなのか。その理由は後でお話しします。動画の最後に、水素は本当に、石炭で作る鉄を過去のものにするのか、私の答えをお話しします。
+    visual: {type: video, stock: steel mill, provider: pixabay, pick: 9, prompt: 'A steelworks with tall chimneys and blast furnaces at golden sunset, smoke drifting, wide view.'}
+- title: null
+  scenes:
+  - text: 私は東京・大田区の町工場で四十五年、[[旋盤|せんばん]]で金属を削ってきました。工場では、こう教わりました。「試作は腕、量産は技術。」
+    visual:
+      type: video
+      stock: lathe
+      provider: pexels
+      pick: 0
+      headline: {text: 試作は腕、量産は技術, style: marker}
+      prompt: Close-up of an old metal lathe cutting a shiny brass part, metal shavings curling, warm tungsten light.
+  - text: 今日は、125年前に[[八幡|やはた]]で始まった石炭の鉄づくりから、日本の鉄が少しずつ離れようとしている話です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/e/eb/Higashida_First_Blast_Furnace.JPG', owner: Kugel~commonswiki, basis: Public domain（Wikimedia Commons）, credit: 写真：Kugel~commonswiki / Public domain（Wikimedia Commons）}
+      label: 北九州市 東田第一高炉跡（史跡）
+      prompt: A preserved historic blast furnace with white hot-blast stoves in a park under a blue sky in Kitakyushu, Japan.
+  - text: 会社の名前、作っている場所、今どこまで来ているか。この3つは必ずお伝えします。
+    visual:
+      type: video
+      stock: steel mill
+      provider: pexels
+      pick: 1
+      panel:
+        title: 毎回お伝えすること
+        items: [会社の名前, 作っている場所, 今どこまで来ているか]
+        side: right
+      prompt: Aerial view of an old steelworks complex with blast furnaces and pipes, late afternoon light.
+  - text: 始める前に、ひとつ聞かせてください。皆さんのご家族や知り合いに、製鉄所で働いていた方はいますか。いるか、いないか、一言コメントで教えてください。
+    visual: {type: video, stock: steel worker, provider: pexels, pick: 4, prompt: Silhouette of a steelworker in protective clothing seen from behind in front of a glowing furnace with sparks.}
+- title: 波崎の60メートルの炉
+  scenes:
+  - text: 波崎の60メートルの炉。会社の名前は日本製鉄です。2025年の粗鋼の生産は5,778万トンで、世界で3番目に大きな鉄の会社です。海外のグループ会社の分も含めた数字です。
+    transition: flash
+    visual:
+      type: title
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/a/a9/Hasaki_Wind_Farm_01.jpg', owner: Σ64, basis: CC BY 3.0（Wikimedia Commons）, credit: 写真：Σ64 / CC BY 3.0（Wikimedia Commons）}
+      label: 茨城県神栖市 波崎の海岸
+      prompt: Sandy coastline with dunes and a row of wind turbines on the Pacific coast of Ibaraki, Japan, bright blue sky.
+  - text: 試験の場所は、茨城県神栖市の波崎研究開発センターです。1974年に開かれ、敷地は15.9万平方メートルあります。
+    visual: {type: map, pref: 茨城県, name: 神栖市, sub: 茨城県}
+  - text: 波崎は、2005年の合併で神栖市になる前の、町の名前です。ここに建てられたのが、シャフト炉と呼ばれる縦長の試験炉です。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/carbon-neutral/img/zerocarbon_im17.webp', owner: 日本製鉄, basis: 公式プレスリリース画像（公式サイト）, credit: 写真：日本製鉄}
+      frame: blur
+      label: 建設中の試験シャフト炉（波崎）
+      prompt: A tall steel-framed pilot shaft furnace tower under construction with red tower cranes beside a grey industrial building, coastal Japan, daylight.
+  - text: 炉の高さはおよそ60メートル。1時間に1トンの還元鉄を作れる大きさで、2026年3月に動き始めました。
+    visual: {type: number, value: '60', unit: メートル, label: 波崎の試験炉の高さ（およそ）, sub: 1時間に1トン・2026年3月から運転, note: 出典：日本製鉄 2026年11月4日発表}
+  - text: 鉄鉱石の粒は、炉の上から下へ降りていく間に、水素に酸素を奪われて鉄に変わります。
+    visual:
+      type: photo
+      frame: grid
+      label: シャフト炉のしくみ（イメージ）
+      callouts:
+      - {x: 56, y: 24, text: 鉄鉱石の粒が上から}
+      - {x: 56, y: 72, text: 水素を吹き込む}
+      prompt: 'Technical cutaway illustration of a tall vertical shaft furnace for direct reduction of iron: round iron ore pellets descending from the top, hot hydrogen gas flowing upward through the pellet bed, clean white background, precise industrial drawing style with soft shading.'
+  - text: すぐ隣には、2024年12月から試験をしている、1回に10トンを溶かす電気の炉があります。
+    visual: {type: video, stock: molten steel, provider: pexels, pick: 4, label: 試験電炉（イメージ）, prompt: Molten steel pouring from a furnace with bright sparks in a dark steel plant.}
+  - text: 水素で作る鉄と、それを電気で溶かして[[鋼|はがね]]にする技術。その両方を、ひとつの場所で開発しようとしているのです。
+    visual: {type: video, stock: molten iron, provider: pexels, pick: 8, prompt: A stream of molten metal pouring with large showers of sparks in a dark foundry.}
+  - text: 質の低い鉱石を、水素だけで鉄にする。私から見れば、普通に考えれば無謀な組み合わせです。
+    visual: {type: video, stock: iron ore, provider: pexels, pick: 2, prompt: 'Crushed iron ore falling into a steel hopper seen from above, dusty industrial light.'}
+  - text: 試作で、新しい材料の最初の1本が削れた日は、本当にうれしいものです。けれど私は、300時間止まらずに動いたという数字のほうに重みを感じます。
+    visual: {type: video, stock: lathe, provider: pixabay, pick: 7, prompt: 'A metal lathe turning a steel shaft, cutting fluid and chips, close view in a small workshop.'}
+  - text: 機械は、長く動かすほど、思ってもいなかった不具合が顔を出すからです。では、なぜ日本の鉄は、石炭から離れようとしているのでしょうか？
+    visual: {type: video, stock: lathe, provider: pexels, pick: 3, prompt: Close-up of a lathe tool post and spinning chuck in a quiet machine shop.}
+- title: 石炭が背負う三つの役目
+  scenes:
+  - text: 石炭が背負う三つの役目。鉄鉱石は、鉄が酸素と結びついた石です。鉄を取り出すには、その酸素を何かに奪わせなければなりません。これを還元と言います。
+    transition: flash
+    visual: {type: title, stock: burning coal, provider: pexels, pick: 3, prompt: 'Glowing lumps of coke burning with yellow flames, dark background.'}
+  - text: 高炉では、石炭から作るコークスがその役をします。高炉の高さは地上およそ100メートル。
+    visual: {type: video, stock: blast furnace, provider: pexels, pick: 4, prompt: Aerial view of a tall rust-red blast furnace with pipes and stoves at a steelworks.}
+  - text: 炉の中は、いちばん熱いところで2,000度を超えます。そして一度火が入ると、20年以上動き続けます。
+    visual: {type: video, stock: molten iron, provider: pexels, pick: 9, prompt: Molten iron splashing from a ladle with sparks in a dark steel plant.}
+  - text: コークスには3つの役目があります。1つは、鉄鉱石から酸素を奪う役。もう1つは、燃えて炉を熱くする役。
+    visual:
+      type: video
+      stock: burning coal
+      provider: pexels
+      pick: 5
+      panel:
+        title: コークスの3つの役目
+        items: [鉄鉱石から酸素を奪う, 燃えて炉を熱くする, ガスの通り道を残す]
+        side: left
+      prompt: Close-up of glowing coke lumps in a brazier, orange heat, dark surroundings.
+  - text: 最後は、熱くても固いまま積み重なり、炉の中にガスの通り道を残す役です。1つで3役。世界の鉄のおよそ7割は、今も高炉で作られています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/b/b6/Duisburg-Kokerei-Schwelgern-2024.jpg', owner: Constantin Knapp, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Constantin Knapp / CC BY-SA 4.0（Wikimedia Commons）}
+      label: コークス工場（ドイツ・デュースブルク）
+      prompt: A coke oven plant with a dark quenching tower releasing white steam beside tall chimneys, overcast daylight.
+  - text: ところが、酸素を奪った炭素は、二酸化炭素になって出ていきます。これだけは避けられません。
+    visual: {type: video, stock: factory chimney, provider: pexels, pick: 0, prompt: Two industrial smokestacks releasing grey smoke into a hazy grey sky.}
+  - text: 実は、石炭を使わない鉄の作り方は、すでにあります。天然ガスで鉄鉱石から酸素を抜く、直接還元という方法です。
+    transition: flash
+    visual:
+      type: video
+      stock: gas flame
+      provider: pexels
+      pick: 3
+      headline: {text: 直接還元, style: box}
+      prompt: Close-up of a blue natural gas flame burning steadily in darkness.
+  - text: 会社によれば、天然ガスを使う還元炉だけで、世界で年におよそ1億トンの還元鉄が作られています。
+    visual:
+      type: photo
+      source: {url: 'https://www.midrex.com/wp-content/uploads/2026/08/case-study-shipping-of-dri.jpg', owner: Midrex Technologies, basis: 公式プレスリリース画像, credit: 写真：Midrex Technologies}
+      frame: blur
+      label: 天然ガスで還元鉄を作る工場（ミドレックス方式）
+      prompt: Aerial view of a direct reduced iron plant with tall shaft furnace tower and silos beside a port with a ship, hazy daylight.
+  - text: この分野で名前が知られているのが、[[神戸製鋼所|こうべせいこうしょ]]のアメリカの子会社、ミドレックスです。
+    visual:
+      type: photo
+      source: {url: 'https://www.midrex.com/wp-content/uploads/2026/08/hadeed.jpg', owner: Midrex Technologies, basis: 公式プレスリリース画像, credit: 写真：Midrex Technologies}
+      frame: blur
+      name: {name: ミドレックス, role: 神戸製鋼所の米国子会社}
+      prompt: A tall direct reduction shaft furnace tower with blue buildings at an industrial plant under a clear sky.
+  - text: シャフト炉で作る還元鉄の8割近くが、自社の技術によるものだと説明しています。
+    visual: {type: video, stock: industrial aerial, provider: pexels, pick: 6, prompt: 'Aerial view of a large industrial plant with white storage tanks and pipelines, morning light.'}
+  - text: ただし天然ガスでも、二酸化炭素は出ます。しかも今の還元炉は、鉄分が多く不純物の少ない、上等な鉱石を使うことが前提だと会社は説明しています。
+    visual: {type: video, stock: iron ore, provider: pexels, pick: 3, prompt: Aerial view of a red iron ore mine with conveyors and a turquoise pit lake.}
+  - text: 1台で何役もこなす機械ほど、1つの役目だけを外すのは難しいものです。コークスはまさにそれです。
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 2, prompt: A multi-spindle drilling machine working on a metal block in a modern factory.}
+  - text: 酸素を奪う役だけを水素に替えると、熱を出す役と、通り道を作る役が、いっぺんに抜けてしまうのです。では、なぜ水素だと、これほど難しいのでしょうか？
+    visual:
+      type: video
+      stock: burning coal
+      provider: pexels
+      pick: 0
+      link: {left: コークス 1つで3役, right: 水素 1役だけ}
+      prompt: Embers of coal glowing in the dark, close-up.
+- title: なぜ水素は炉を冷やすのか
+  scenes:
+  - text: なぜ水素は炉を冷やすのか。石炭から生まれた一酸化炭素が、鉄鉱石の酸素を奪うと、少し熱が出ます。
+    transition: flash
+    visual: {type: title, stock: embers, provider: pexels, pick: 2, prompt: 'Dying embers glowing in darkness, cooling down.'}
+  - text: 理論上は、鉄1トンあたり222メガジュールです。ところが水素で奪うと、反対に熱を吸い込みます。
+    visual: {type: video, stock: industrial furnace, provider: pexels, pick: 9, prompt: Fire roaring inside a round industrial furnace opening.}
+  - text: 鉄1トンあたり886メガジュール。そして、できるのは二酸化炭素ではなく、水です。
+    visual:
+      type: compare
+      title: 鉄鉱石から酸素を奪うと（鉄1トン・理論値）
+      left:
+        title: 一酸化炭素
+        items: [熱が出る 222MJ, 二酸化炭素ができる]
+      right:
+        title: 水素
+        items: [熱を吸う 886MJ, 水ができる]
+      note: 出典：NEDO 成果報告会資料（水素製鉄コンソーシアム）
+  - text: たとえるなら、焚き火で鍋を温めながら、その鍋に氷を入れ続けるようなものです。火を足さなければ、鍋はどんどん冷えていきます。
+    visual: {type: video, stock: campfire pot, provider: pexels, pick: 3, prompt: 'A metal pot hanging over a campfire, flames licking the bottom, outdoors at dusk.'}
+  - text: 水素だけで還元すると、炉の中の温度が下がりやすい。だから外から熱を補う「[[熱補償|ねつほしょう]]」の技術が要る、と会社は説明しています。
+    visual:
+      type: video
+      stock: gas flame
+      provider: pexels
+      pick: 0
+      headline: {text: 熱補償, style: box}
+      prompt: A ring-shaped gas burner glowing blue and orange in the dark.
+  - text: ここで最初にお話しした、なぜわざわざ質の低い鉱石なのか、の答えです。直接還元に向いた上等な鉄鉱石は、世界の鉄鉱石の10パーセント以下で、北欧や北米などに偏っている、と会社は説明しています。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://www.hybritdevelopment.se/wp-content/uploads/2023/11/lkab-vitafors.jpeg', owner: HYBRIT（LKAB）, basis: 公式プレスリリース画像, credit: 写真：HYBRIT / LKAB}
+      frame: blur
+      bignum: {value: 10%以下, label: 直接還元に向いた上等な鉱石（世界の鉄鉱石のうち）}
+      prompt: Aerial view of a large iron ore mine in northern Sweden with terraced pits, forests and lakes.
+  - text: なぜ上等な鉱石が要るのか。直接還元では、鉄を溶かさないまま酸素だけを抜きます。だから高炉のように不純物を取り除けず、そのまま残ってしまうのです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/8/8e/Ferrexpo_pellets.jpg', owner: RobSimmons223311, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：RobSimmons223311 / CC BY-SA 4.0（Wikimedia Commons）}
+      frame: grid
+      prompt: Iron ore pellets glowing orange-hot in a heap, intense heat, dark surroundings.
+  - text: 会社は、上等な鉱石は量に限りがあり、将来の原料を確保するには、たくさんとれる質の低い鉱石を使える技術が大切だ、と説明しています。
+    visual: {type: video, stock: mining truck, provider: pexels, pick: 1, prompt: Aerial view of a haul truck driving on a red dirt road in an open-pit mine.}
+  - text: 日本の高炉は、もともとオーストラリア産などの質の低い鉄鉱石を使いこなしてきました。その経験を、水素の炉でも生かそうというのです。
+    visual: {type: video, stock: cargo ship, provider: pexels, pick: 7, prompt: Aerial view of a large bulk cargo ship sailing on a calm blue sea.}
+  - text: ただ、質の低い鉱石は扱いにくいのです。会社の資料では、直接還元用の鉱石に比べて、不純物はおよそ5倍。
+    visual:
+      type: bars
+      title: 不純物（スラグ）の量
+      items:
+      - {label: 直接還元用の鉱石, value: 1, display: '1'}
+      - {label: 質の低い鉱石, value: 5, display: 約5倍}
+      note: 出典：日本製鉄 GX説明会資料（2026年3月）
+  - text: 水素で還元すると粉になりやすく、粉が詰まるとガスが通らなくなります。砂利の間なら風は抜けますが、砂になると抜けません。
+    visual: {type: video, stock: gravel, provider: pixabay, pick: 8, prompt: 'Close-up of rounded pebbles and coarse sand, shallow depth of field.'}
+  - text: 波崎の試験は、熱が足りなくなることと、鉱石が粉になること。この2つに手を打った、という発表でした。ただ、その中身は公表されていません。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Hasaki_Fishing_Port_05.jpg', owner: Σ64, basis: CC BY 4.0（Wikimedia Commons）, credit: 写真：Σ64 / CC BY 4.0（Wikimedia Commons）}
+      label: 茨城県神栖市 波崎
+      prompt: A quiet fishing port on the Ibaraki coast with wind turbines on the horizon, clear daylight.
+      panel:
+        title: 波崎が手を打った2つの壁
+        items: [熱が足りなくなる, 鉱石が粉になる]
+        side: right
+  - text: 削りの世界でも、素直な材料なら誰が削ってもきれいに仕上がります。腕の差が出るのは、ばらつきの多い、癖のある材料のときです。
+    visual: {type: video, stock: lathe, provider: pixabay, pick: 0, prompt: 'A craftsman''s hands finishing a turned part on a lathe, close-up, warm light.'}
+  - text: 日本の鉄は、癖のある鉱石を使いこなすことで、ここまで来たのだと私は思います。では、日本の研究はどこまで来ているのでしょうか？
+    visual: {type: video, stock: blast furnace, provider: pexels, pick: 8, prompt: Silhouette of a steelworker seen from behind beside a furnace with streaks of sparks.}
+- title: 12立方メートルからの階段
+  scenes:
+  - text: 12立方メートルからの階段。水素で鉄を作る方法は、大きく2通りあります。
+    transition: flash
+    visual: {type: title, stock: steel mill, provider: pexels, pick: 5, prompt: Top-down aerial view of an industrial chimney and old factory roofs.}
+  - text: 今の高炉に水素を吹き込む方法と、波崎のように、水素だけで還元する方法です。
+    visual:
+      type: video
+      stock: blast furnace
+      provider: pexels
+      pick: 7
+      link: {left: 高炉に水素を吹き込む, right: 水素だけで還元する}
+      prompt: The glowing mouth of a furnace with burning coals in a dark plant.
+  - text: まず高炉のほうです。2008年、国の研究計画が始まりました。2016年には千葉県[[君津|きみつ]]に、本物の高炉のおよそ400分の1、容積12立方メートルの試験高炉ができています。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/carbon-neutral/img/zerocarbon_im18.webp', owner: 日本製鉄, basis: 公式プレスリリース画像（公式サイト）, credit: 写真：日本製鉄}
+      frame: blur
+      label: 千葉県君津市 試験高炉（12立方メートル）
+      prompt: A compact experimental blast furnace with rust-brown vessels and yellow stairways beside a tall grey building, blue sky.
+  - text: 外から買った水素を温めて吹き込むと、二酸化炭素の削減率は、2022年の22パーセントから、2026年の試験では45パーセントまで伸びました。
+    visual:
+      type: bars
+      title: 試験高炉の二酸化炭素の削減率
+      unit: ％
+      items:
+      - {label: 2022年, value: 22, display: 22%}
+      - {label: 2023年, value: 33, display: 33%}
+      - {label: 2024年, value: 43, display: 43%}
+      - {label: 2026年, value: 45, display: 45%}
+      note: 出典：日本製鉄 GX説明会資料（2026年3月）・NEDO（試験高炉の数字）
+  - text: 会社は世界最高の記録だと説明しています。ただし、これは試験高炉の数字です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Kimitsu_20200114_072629.jpg', owner: Ka23 13, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Ka23 13 / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 千葉県君津市
+      prompt: A steelworks skyline with a smoking chimney across a calm bay at dawn, a ship in the foreground.
+  - text: 次の段は本物の高炉です。君津の第2高炉は、容積4,500立方メートル。試験高炉のおよそ400倍です。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/newsroom/img/stories_technology_20260529_100_im01.webp', owner: 日本製鉄, basis: 公式プレスリリース画像（公式サイト）, credit: 写真：日本製鉄}
+      frame: blur
+      label: 日本製鉄 君津地区（千葉県）
+      prompt: Aerial view of a huge coastal steelworks on Tokyo Bay with Mount Fuji in the distance.
+  - text: ただし、ここで試すのは、製鉄所の中で出る水素を温めずに吹き込む、ひとつ手前のやり方です。
+    visual: {type: video, stock: pipeline, provider: pexels, pick: 4, prompt: Aerial view of an industrial plant with large pipelines and tanks.}
+  - text: 次に、水素だけで還元するほうです。この研究は、日本製鉄と[[JFEスチール|ジェイエフイースチール]]、それに研究機関の3者で進めています。
+    visual:
+      type: video
+      stock: laboratory furnace
+      provider: pexels
+      pick: 8
+      panel:
+        title: 水素だけで還元する研究
+        items: [日本製鉄, JFEスチール, 研究機関]
+        side: left
+      prompt: A small crucible glowing in a research furnace, dim laboratory.
+  - text: '[[JFEスチール|ジェイエフイースチール]]の千葉の小さな炉では、今年の夏、再生可能エネルギーから作った水素で、還元鉄を試しに作っています。'
+    visual:
+      type: photo
+      source: {url: 'https://www.nedo.go.jp/content/800059265.jpg', owner: NEDO, basis: 公式プレスリリース画像, credit: 写真：NEDO}
+      frame: blur
+      label: 山梨から千葉へ水素を運んだトレーラー
+      prompt: A white hydrogen tube trailer truck parked at an industrial site in Japan, daylight.
+  - text: 千葉の炉は1時間に15キログラム。次が波崎の1時間に1トン、およそ67倍です。
+    visual:
+      type: bars
+      title: 1時間に作れる還元鉄
+      items:
+      - {label: JFE千葉の炉, value: 0.015, display: 15kg}
+      - {label: 波崎の炉, value: 1, display: 1トン}
+      note: 出典：NEDO・日本製鉄
+  - text: 国の目標は、2030年までに本物の5分の1以上の炉で、高炉より二酸化炭素を半分以上減らせると確かめること。
+    visual:
+      type: timeline
+      title: 水素だけで還元する炉の階段
+      items:
+      - {when: 2024年, text: 千葉 1時間15kg}
+      - {when: 2026年, text: 波崎 1時間1トン}
+      - {when: 2030年, text: 本物の5分の1以上で実証（目標）}
+      - {when: 2040年頃, text: 本物の炉の技術を確立（目標）}
+      now: 1
+  - text: 本物の還元炉は年250万トン級で、1時間にすると300トン近くを作ります。波崎の炉は、まだその数百分の1なのです。
+    visual:
+      type: video
+      stock: hydrogen
+      provider: pexels
+      pick: 9
+      bignum: {value: 数百分の1, label: 波崎の炉の大きさ（本物の還元炉と比べて）}
+      prompt: Aerial view of a large industrial plant with a tall tower and white storage tanks.
+  - text: 階段を1段上がるたびに、別の問題が出てきます。私も、小さな部品で出せた精度が、大きな部品では出せなかったことがありました。
+    visual: {type: video, stock: lathe, provider: pexels, pick: 7, prompt: 'A machinist''s hand adjusting a small lathe, close-up, shallow focus.'}
+  - text: 熱で寸法が狂うのです。大きくするとは、新しいものを作り直すことに近いのです。では、水素で作った鉄は、どこで[[鋼|はがね]]になるのでしょうか？
+    visual: {type: video, stock: grinding sparks, provider: pexels, pick: 9, prompt: Sparks flying from an angle grinder on a steel part held in a vise.}
+- title: 八幡の125年
+  scenes:
+  - text: '[[八幡|やはた]]の125年。福岡県北九州市。1901年2月5日、ここで[[東田|ひがしだ]]第一高炉に火が入りました。'
+    transition: flash
+    visual:
+      type: title
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/3/30/Higashida_1st_Blast_Furnace_20170303-2.jpg', owner: そらみみ, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：そらみみ / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 北九州市 東田第一高炉跡（史跡）
+      prompt: A preserved historic blast furnace with a tall chimney and white stoves in a quiet park in Kitakyushu, Japan.
+  - text: 鉄鉱石から[[鋼|はがね]]まで一貫して作る、日本で初めての本格的な製鉄所。官営[[八幡|やはた]]製鉄所の操業の始まりです。
+    visual: {type: map, pref: 福岡県, name: 北九州市, sub: 福岡県}
+  - text: 2023年、当時の社長は記者会見でこう話しました。「[[八幡|やはた]]は日本の産業の基礎をつくった製鉄所だが、脱炭素への対応ができなければ歴史を閉じることになるかもしれない」。
+    visual: {type: quote, text: 八幡は日本の産業の基礎をつくった製鉄所だが、脱炭素への対応ができなければ歴史を閉じることになるかもしれない, who: 日本製鉄 社長（当時）, role: 2023年5月の記者会見, note: 出典：時事通信（2023年5月10日）}
+  - text: 2025年5月30日、会社は答えを出しました。高炉で作っていた鉄の一部を、電気の炉、[[電炉|でんろ]]で作るように切り替える。
+    transition: flash
+    visual:
+      type: video
+      stock: molten steel
+      provider: pexels
+      pick: 0
+      headline: {text: 高炉から電炉へ, style: band}
+      prompt: A channel of molten steel glowing orange with sparks in a dark mill.
+  - text: 電炉を置くのは[[八幡|やはた]]、[[広畑|ひろはた]]、[[周南|しゅうなん]]の3つの製鉄所で、高炉を止めるのは[[八幡|やはた]]です。
+    visual:
+      type: map
+      pref: [福岡県, 兵庫県, 山口県]
+      name: 八幡・広畑・周南
+      sub: 電炉を置く3つの製鉄所
+  - text: 投資は合わせて8,687億円、そのうち[[八幡|やはた]]が6,302億円です。国は最大で2,514億円を支援します。
+    visual:
+      type: bars
+      title: 電炉への転換の投資
+      items:
+      - {label: 3拠点の合計, value: 8687, display: '8,687億円'}
+      - {label: うち八幡, value: 6302, display: '6,302億円'}
+      - {label: 国の支援（上限）, value: 2514, display: '2,514億円'}
+      highlight: 1
+      note: 出典：日本製鉄（2025年5月30日）
+  - text: 2026年4月15日、[[八幡|やはた]]で工事が始まりました。新しい電炉は、年におよそ200万トンを作る計画です。
+    visual: {type: video, stock: steel warehouse, provider: pexels, pick: 6, label: 大きな工場の建設（イメージ）, prompt: Aerial view of a large steel-framed factory building under construction.}
+  - text: 建つのは、[[八幡|やはた]]地区のうち[[戸畑|とばた]]のエリアにある、旧第1高炉の跡地。そのすぐ隣では、第4高炉が今も動いています。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/newsroom/news/2026/__icsFiles/artimage/2026/04/15/cj4_n2026/0415_02.jpg', owner: 日本製鉄, basis: 公式プレスリリース画像, credit: 写真：日本製鉄}
+      frame: blur
+      prompt: Aerial view of a cleared construction site inside a steelworks with a blast furnace beyond, overcast.
+  - text: その第4高炉は、2014年の改修のとき、それまでの炉の火を採っておき、新しい炉に移しました。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/news/20140421_100_02.jpg', owner: 日本製鉄（当時 新日鐵住金）, basis: 公式プレスリリース画像（2014年）, credit: 写真：日本製鉄（新日鐵住金 2014年）}
+      frame: blur
+      label: 2014年 戸畑第4高炉の火入れ
+      prompt: Rows of workers in helmets seen from behind at a ceremony inside a blast furnace cast house.
+  - text: 会社は「これまでの高炉の火が改修後の高炉に受け継がれています」と説明していました。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/news/20140421_100_01.jpg', owner: 日本製鉄（当時 新日鐵住金）, basis: 公式プレスリリース画像（2014年）, credit: 写真：日本製鉄（新日鐵住金 2014年）}
+      frame: dark
+      label: 火を移す（2014年4月）
+      prompt: A gloved hand holding a long torch toward a furnace opening, dim industrial interior.
+  - text: その火は、2030年9月末をめどに消える見込みだと報じられています。高炉の休止で、社員およそ350人と、協力会社のおよそ800人の仕事に影響が出ると報じられています。
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/news/20140421_100_03.jpg', owner: 日本製鉄（当時 新日鐵住金）, basis: 公式プレスリリース画像（2014年）, credit: 写真：日本製鉄（新日鐵住金 2014年）}
+      frame: blur
+      label: 戸畑第4高炉
+      prompt: A tall blast furnace structure with pipes and a red crane under an overcast sky.
+  - text: 戸畑区は、面積のおよそ45パーセントを製鉄所が占める町です。鉄からコメへと商売の比重を移す会社もある、と地元のテレビ局は伝えています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/6/6d/140721_Yawata_Steel_Works_from_RRH_Kitakyushu_Japan01s3.jpg', owner: 663highland, basis: CC BY 2.5（Wikimedia Commons）, credit: 写真：663highland / CC BY 2.5（Wikimedia Commons）}
+      label: 北九州市の製鉄所と町
+      prompt: View over a Japanese industrial city with a steelworks, chimneys, harbor and houses, hazy daylight.
+  - text: ここで、波崎の炉とつながります。[[八幡|やはた]]の電炉は、鉄くずだけでなく、還元鉄も原料にする設計です。
+    transition: flash
+    visual:
+      type: video
+      stock: industrial furnace
+      provider: pexels
+      pick: 3
+      link: {left: 波崎の還元鉄, right: 八幡の電炉}
+      prompt: Flames seen through an open industrial furnace door.
+  - text: 鉄くずには銅や[[錫|すず]]が混じり、高級な[[鋼|はがね]]を作りにくい。そこに還元鉄を足すのです。
+    visual: {type: video, stock: scrap metal, provider: pexels, pick: 0, prompt: A large pile of mixed steel scrap at a recycling yard.}
+  - text: ただし当面は、天然ガスで作った還元鉄を買ってくる考えだ、と会社は説明しています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/3/32/Hot-briquetted_iron_Coin.JPG', owner: Borvan53, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Borvan53 / CC BY-SA 3.0（Wikimedia Commons）}
+      frame: cork
+      prompt: Three grey briquettes of hot-briquetted iron next to a coin on a white surface.
+  - text: 工場を移るとき、古い機械を止める日は、いつも少し寂しいものでした。けれど、止めずに使い続けた機械が、いつの間にか仕事を失っていたこともあります。
+    visual: {type: video, stock: lathe, provider: pixabay, pick: 4, prompt: 'An old belt-driven lathe in a dim workshop, warm yellow light.'}
+  - text: 止める判断も、技術のうちです。では、この計画の弱いところは、どこにあるのでしょうか？
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/2/26/Tobata_20220101_080518.jpg', owner: Ka23 13, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Ka23 13 / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 北九州市戸畑区
+      prompt: Chimneys of a steelworks releasing steam at sunrise over an industrial waterfront in Japan.
+- title: 弱点と疑問
+  scenes:
+  - text: 弱点と疑問。ここからは厳しい話です。ネットで「水素で鉄ができた」と聞くと、明日から石炭がいらなくなるように聞こえます。
+    transition: flash
+    visual: {type: title, stock: factory chimney, provider: pixabay, pick: 0, prompt: 'Dark smoke rising from an industrial chimney at dusk, moody sky.'}
+  - text: そんなにうまくいくのか、と思った方もいるでしょう。波崎の成果は、世界で初めて水素だけで鉄を作った、という話ではありません。
+    visual: {type: video, stock: smartphone news, provider: pexels, pick: 9, prompt: 'A hand scrolling news on a smartphone, close-up, evening light.'}
+  - text: 水素100パーセントの試験炉が世界で初めて動いたのは、2021年のスウェーデンだと、欧州特許庁と国際エネルギー機関の報告は書いています。
+    visual:
+      type: photo
+      source: {url: 'https://www.hybritdevelopment.se/wp-content/uploads/2024/08/pilotplant-winter-day-january-11-2024-photo-helena-sundberg-1920x1446.jpg', owner: HYBRIT, basis: 公式プレスリリース画像, credit: 写真：Helena Sundberg / HYBRIT}
+      label: スウェーデン HYBRITの試験設備
+      prompt: A tall industrial pilot plant building lit by low winter sun in northern Sweden.
+  - text: そこでは5,000トンを超える還元鉄が作られています。スウェーデンは上等な鉱石を使っています。日本の試験の違いは、質の低い鉱石でそれをやったことです。
+    visual:
+      type: compare
+      title: 水素100％の還元
+      left:
+        title: スウェーデン（2021年〜）
+        items: [上等な鉱石, '5,000トン超']
+      right:
+        title: 日本・波崎（2026年）
+        items: [質の低い鉱石, '1,000トン超']
+      note: 出典：HYBRIT（2024年8月）・日本製鉄（2026年11月）・EPO/IEA
+  - text: 1,000トンも、溶かして成分を整える前の、途中の材料です。そして、その水素をどうやって作ったのかは、発表には書かれていません。
+    visual: {type: video, stock: hydrogen tank, provider: pexels, pick: 0, prompt: Aerial view of a gas tank farm with white spherical and cylindrical tanks.}
+  - text: そのうえで、弱点は4つあります。1つ目は、水素の値段です。会社の資料では、今想定される水素の値段は1立方メートルあたり200円ほど。
+    transition: flash
+    visual:
+      type: video
+      stock: coins
+      provider: pexels
+      pick: 0
+      headline: {text: 弱点① 水素の値段, style: band}
+      prompt: Coins scattered on a wooden table, close-up, soft light.
+  - text: 石炭と同じ費用になるのは13.8円で、10倍以上の開きがあります。国の目標でさえ、2050年に20円です。
+    visual:
+      type: bars
+      title: 水素1立方メートルの値段
+      items:
+      - {label: 今の想定, value: 200, display: 約200円}
+      - {label: 国の目標（2050年）, value: 20, display: 20円}
+      - {label: 石炭と同じ費用, value: 13.8, display: 13.8円}
+      highlight: 0
+      note: 出典：日本製鉄 GX説明会資料（2026年3月）・水素基本戦略（2023年）
+  - text: 2つ目は、量です。日本製鉄は、2050年に自社だけで年に400万から500万トンの水素を使うと想定しています。
+    visual:
+      type: video
+      stock: hydrogen
+      provider: pixabay
+      pick: 6
+      panel:
+        title: 弱点② 水素の量
+        items: [日本製鉄だけで 年400万〜500万トン, 国の目標の 5分の1〜4分の1]
+        side: left
+      prompt: Gas bubbles rising in a glass flask in a laboratory, close-up.
+  - text: 国が2050年に、あらゆる分野で使うと掲げる水素の、5分の1から4分の1にあたる量を、1社で使う計算です。
+    visual: {type: video, stock: wind turbines, provider: pexels, pick: 9, prompt: 'A wind farm at sunset, turbines turning slowly.'}
+  - text: 3つ目は、誰がお金を払うのかです。会社自身が、電炉への転換で生産の費用は大きく上がると書き、減らした二酸化炭素の価値に対価が払われる市場を作ることが、最大の課題だとしています。
+    visual:
+      type: video
+      stock: yen
+      provider: pexels
+      pick: 1
+      headline: {text: 弱点③ 誰が払うのか, style: band}
+      prompt: A calculator and papers on a desk, close-up.
+  - text: 4つ目は、予定は動くということです。君津の本物の高炉での実証は「2026年1月から」が「2026年度」になり、始まったという発表はまだありません。
+    visual:
+      type: video
+      stock: hourglass
+      provider: pexels
+      pick: 2
+      panel:
+        title: 弱点④ 予定は動く
+        items: [君津の実証 2026年1月→2026年度, 始まったという発表はまだない]
+        side: right
+      prompt: An hourglass with white sand flowing, blurred background.
+  - text: 会社は、上等な鉱石が見込めるカナダの鉱山を調べる会社にも、出資を決めています。会社自身も、両にらみなのです。
+    visual: {type: video, stock: mining truck, provider: pixabay, pick: 0, prompt: Aerial view of a deep terraced open-pit mine surrounded by forest.}
+  - text: 試作で300時間動いたことと、高炉のように20年動かし続けることは、まったく別の仕事です。
+    visual:
+      type: video
+      stock: blast furnace
+      provider: pixabay
+      pick: 0
+      link: {left: 試作 300時間, right: 高炉 20年}
+      prompt: A hazy panorama of an industrial city with steelworks and chimneys.
+  - text: 私の工場でも、試作の100個は完璧なのに、量産で刃物が欠け続けたことがありました。では、肝心の値段と時期はどうなのでしょうか？
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 9, prompt: 'A drill cutting aluminum with chips flying, machine shop close-up.'}
+- title: いつ買えて、いくらなのか
+  scenes:
+  - text: いつ買えて、いくらなのか。いつ買えて、いくらなのか。正直にお話しします。まず、これは皆さんがお店で買うものではありません。
+    transition: flash
+    visual: {type: title, stock: steel plate, provider: pexels, pick: 6, prompt: A plasma cutter slicing a thick steel plate with sparks.}
+  - text: 最初に動くのは電炉です。周南が2028年度の後半、[[八幡|やはた]]と広畑が2029年度の後半に、生産を始める予定です。
+    visual:
+      type: timeline
+      title: 電炉が動き出す予定
+      items:
+      - {when: 2026年4月, text: 八幡で着工}
+      - {when: 2028年度後半, text: 周南}
+      - {when: 2029年度後半, text: 八幡・広畑}
+      now: 0
+  - text: 3つ合わせて年およそ290万トン。会社によれば、二酸化炭素は年370万トン減ります。
+    visual: {type: video, stock: steel warehouse, provider: pexels, pick: 4, prompt: An overhead crane moving inside a large steel mill hall.}
+  - text: 水素だけの炉は、ずっと先です。2027年度から大きくする開発を始め、2040年頃までに本物の炉の技術を確立することを目指しています。これは全て目標の年です。
+    visual: {type: photo, label: 将来の水素の還元炉（イメージ）, prompt: 'A tall modern hydrogen direct-reduction shaft furnace plant at dawn on a Japanese coastal industrial site, clean white steel structures, wind turbines in the distance, soft golden light.'}
+  - text: では、二酸化炭素を減らした鉄は、もう買えるのか。実は売られています。日本製鉄の「[[NSCarbolex Neutral|エヌエスカーボレックス ニュートラル]]」という鋼材です。
+    visual:
+      type: video
+      stock: steel coils
+      provider: pexels
+      pick: 4
+      headline: {text: NSCarbolex Neutral, style: box}
+      prompt: A large roll of steel sheet in a factory, close-up.
+  - text: ただし、水素で作った鉄ではありません。会社全体で減らした二酸化炭素の量を、第三者の確認を受けて鋼材に割り当て、証書をつけて売る仕組みです。
+    visual: {type: video, stock: steel plate, provider: pexels, pick: 0, prompt: A CNC punch press working on a steel plate.}
+  - text: '[[日産自動車|にっさんじどうしゃ]]の量産車や、[[鹿嶋市|かしまし]]役所と姫路市役所の書庫や棚に、使われ始めています。'
+    visual:
+      type: photo
+      source: {url: 'https://www.nipponsteel.com/newsroom/news/2026/__icsFiles/artimage/2026/11/11/cj4_n2026/1111_03.jpg', owner: 日本製鉄, basis: 公式プレスリリース画像, credit: 写真：日本製鉄}
+      frame: blur
+      label: 自治体に採用された鋼製の棚
+      prompt: Simple white steel shelves with brochures in a Japanese city office.
+  - text: 北九州市は自分で費用を出して、川の護岸工事に使いました。自治体がお金を出して使ったのは全国で初めてだ、と会社は説明しています。
+    visual: {type: video, stock: japan river, provider: pexels, pick: 0, label: 川の護岸（イメージ）, prompt: Aerial view of a wide Japanese river with concrete embankments and a town.}
+  - text: 2023年9月から2026年3月までの販売は「数万トン」。今年度は年30万トン以上を売れるのに、です。値段の上乗せがいくらなのかは、まだ発表されていません。
+    visual:
+      type: compare
+      title: GXスチール NSCarbolex Neutral
+      left:
+        title: 売れた量
+        items: [数万トン, 2023年9月〜2026年3月]
+      right:
+        title: 売れる量
+        items: [年30万トン以上, 2026年度]
+      note: 出典：日本製鉄 GX説明会資料（2026年3月）
+  - text: 町工場では、材料が値上がりするたびに、客先へ値段の相談に行きました。上がった分を、誰がどこまで持つのか。いつの時代も、現場でいちばん難しい話です。
+    visual: {type: video, stock: workshop, provider: pexels, pick: 1, prompt: 'Old hand tools on a workbench, close-up, warm light.'}
+  - text: 私の考えでは、最初にお金を払うのは国と自治体、そして大きな会社です。それでも私は、高いからだめだとは思いません。
+    visual:
+      type: video
+      stock: tokyo government
+      provider: pexels
+      pick: 0
+      panel:
+        title: 最初に払うのは
+        items: [国, 自治体, 大きな会社]
+        side: right
+      prompt: A wide view of Tokyo Bay and the city skyline under clouds.
+  - text: ヨーロッパでは2026年から、輸入する鉄に含まれる二酸化炭素に、値段がつき始めました。安い鉄が、いつまでも安いとは限らないのです。
+    visual: {type: video, stock: container port, provider: pexels, pick: 3, prompt: A container crane loading a ship at a port.}
+  - text: 車の買い替えを、水素の鉄が出るまで待つべきかと聞かれたら、私は待たなくていいと答えます。
+    visual: {type: video, stock: car factory, provider: pexels, pick: 8, prompt: Robots welding car bodies on an assembly line.}
+  - text: 水素だけで作った日本の鉄が皆さんの車に入るのは、早くても2040年代だと私は見ています。では、世界の競争はどうなっているのでしょうか？
+    visual: {type: video, stock: highway japan, provider: pexels, pick: 7, prompt: 'Cars driving on a highway at night, light trails.'}
+- title: では世界は
+  scenes:
+  - text: では世界は、この水素で作る鉄の競争の中で、日本はどこにいるのでしょうか？
+    transition: flash
+    visual: {type: title, stock: container port, provider: pexels, pick: 6, prompt: A container port at dusk with tall cranes and calm water.}
+  - text: 2025年の世界の粗鋼のシェアは、中国が52パーセント。日本はこの年、アメリカに抜かれて4位になりました。
+    visual:
+      type: bars
+      title: 粗鋼の生産（2025年）
+      unit: 百万トン
+      items:
+      - {label: 中国, value: 960.8, display: '960.8'}
+      - {label: インド, value: 164.9, display: '164.9'}
+      - {label: アメリカ, value: 81.9, display: '81.9'}
+      - {label: 日本, value: 80.7, display: '80.7'}
+      highlight: 3
+      note: 出典：worldsteel「World Steel in Figures 2026」
+  - text: ドイツの[[thyssenkrupp|ティッセンクルップ]]の還元鉄の工場には、国と州から最大でおよそ20億ユーロ、日本円でおよそ3,500億円の支援が決まっています。
+    visual:
+      type: photo
+      source: {url: 'https://www.thyssenkrupp-steel.com/media/content_1/presse/bilder/2026/oktober_15/tk-steel_pressefoto_rendering_dr-anlage.jpg', owner: thyssenkrupp Steel, basis: 公式プレスリリース画像, credit: 画像：thyssenkrupp Steel}
+      label: ドイツ・デュースブルクの還元鉄工場（完成予想図）
+      prompt: Aerial rendering of a new direct reduction plant with a tall white tower beside a river and forest in Germany.
+  - text: ただし建設への補助は1,000億円ほどで、残りは動き出してから10年間、水素を使った分の費用を補うものです。
+    visual:
+      type: video
+      stock: construction crane
+      provider: pexels
+      pick: 4
+      panel:
+        title: ドイツの支援の中身
+        items: ['建設への補助 約1,000億円', 残りは運転開始後10年間の水素の費用]
+        side: left
+      prompt: Tower cranes over a large construction site.
+  - text: 工場は当初の計画から、最初は天然ガスで動かす予定で、運転開始は2029年にずれ込んだと報じられています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/e/e7/Duisburg_Alsumer_Berg_2.jpg', owner: Arnoldius, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Arnoldius / CC BY-SA 3.0（Wikimedia Commons）}
+      label: ドイツ・デュースブルクの製鉄所
+      prompt: A steelworks with tall chimneys across a wide river under a blue sky.
+  - text: 同じドイツで、アルセロール・ミッタルは、十数億ユーロ規模の支援がついた計画を、採算が合わないとして取りやめました。
+    visual: {type: video, stock: factory chimney, provider: pixabay, pick: 5, prompt: Red-and-white industrial chimneys in thick fog.}
+  - text: アメリカでは2025年6月、日本製鉄が[[USスチール|ユーエススチール]]を142億ドルで買い、完全子会社にしました。この会社の創業は1901年。[[八幡|やはた]]に火が入ったのと同じ年です。
+    visual:
+      type: video
+      stock: blast furnace
+      provider: pexels
+      pick: 3
+      link: {left: USスチール 1901年創業, right: 八幡 1901年火入れ}
+      prompt: Aerial view of an old American steelworks with rail lines at sunset.
+  - text: その会社が2026年10月30日、アーカンソー州で19億ドルの還元鉄の工場を起工しました。使うのは天然ガスと自前の鉱山の上等な鉱石、炉はミドレックスです。
+    visual:
+      type: photo
+      source: {url: 'https://www.midrex.com/wp-content/uploads/2026/06/BRS-Model-1024x572-1.jpg', owner: Midrex Technologies, basis: 公式プレスリリース画像, credit: 画像：Midrex Technologies}
+      frame: dark
+      label: アーカンソー州の還元鉄工場（模型）
+      prompt: Glowing architectural model of a direct reduction plant tower on a dark background.
+  - text: 日本では質の低い鉱石と水素に挑み、アメリカでは天然ガスと上等な鉱石で先に作る。日本製鉄は、2つの道を同時に歩いているのです。
+    visual:
+      type: compare
+      title: 日本製鉄の2つの道
+      left:
+        title: 日本（波崎）
+        items: [質の低い鉱石, 水素, 試験の段階]
+      right:
+        title: アメリカ（アーカンソー）
+        items: [上等な鉱石, 天然ガス, 2029年に稼働予定]
+      note: 出典：日本製鉄・USスチール・ミドレックス
+  - text: 中国では、[[宝武|ほうぶ]]が2023年12月に、100万トン級の水素系のシャフト炉を動かしました。水素の割合は公表されていません。
+    visual:
+      type: photo
+      source: {url: 'https://www.xinhuanet.com/science/20240830/ba7898ca64e4474bba24b96180b86ae6/20240830ba7898ca64e4474bba24b96180b86ae6_20240830c1c2e351c8b14ffa9b4842c6862a3920.jpg', owner: 新華網, basis: 報道写真（提携の確認が必要）, credit: 写真：新華網}
+      frame: blur
+      label: 中国・湛江 宝武の水素系シャフト炉
+      prompt: A tall blue shaft furnace tower in a modern steel plant with green lawns, aerial view.
+  - text: 韓国の[[POSCO|ポスコ]]は、世界の鉄鉱石の銘柄の半分以上を使える、とする方式を開発しています。狙いは日本と同じ、鉱石を選ばないことです。
+    visual: {type: video, stock: iron ore, provider: pexels, pick: 4, prompt: Aerial view of a red open-pit mine with a green lake.}
+  - text: 日本の国の支援は、電炉3基に最大2,514億円で、投資のおよそ3割。水素だけで還元する研究には、別に最大1,141億円です。
+    visual: {type: video, stock: coins, provider: pexels, pick: 7, prompt: 'Coins spread on a world map, close-up.'}
+  - text: ドイツは還元鉄の工場1つに、最大でおよそ3,500億円。中身が違うので単純には比べられませんが、この金額、皆さんは多いと思いますか、少ないと思いますか。
+    visual:
+      type: bars
+      title: 公的な支援（上限）
+      items:
+      - {label: 日本 電炉3基, value: 2514, display: '2,514億円'}
+      - {label: 日本 水素還元の研究, value: 1141, display: '1,141億円'}
+      - {label: ドイツ 還元鉄の工場1つ, value: 3500, display: '約3,500億円'}
+      highlight: 2
+      note: 中身が違うため単純には比べられない（ドイツは運転後の水素の費用の補填を含む）
+  - text: 炉は、お金を出せば買えます。けれど、毎日同じものが出てくるかどうかは、段取りと失敗の積み重ねで決まります。
+    visual: {type: video, stock: grinding sparks, provider: pixabay, pick: 2, prompt: Sparks flying in darkness from grinding metal.}
+- title: null
+  scenes:
+  - text: まとめます。工場では、こう教わりました。「試作は腕、量産は技術。」波崎の炉が300時間止まらずに動いたのは、腕です。
+    transition: flash
+    visual: {type: video, stock: lathe, provider: pexels, pick: 1, prompt: A machinist seen from behind working at a lathe in a workshop.}
+  - text: 1時間に数百トンを出す本物の炉が、毎日同じ還元鉄を出せるようになって、はじめて技術です。
+    visual:
+      type: photo
+      reuse: s110
+      label: 本物の規模の還元鉄工場（完成予想図・ドイツ）
+      link: {left: 300時間 ＝ 腕, right: 毎日同じ ＝ 技術}
+  - text: では、水素は石炭で作る鉄を過去のものにするのか。私の答えはこうです。2030年代のあいだは、まだ石炭の高炉と、天然ガスで作る還元鉄の時代が続きます。
+    visual: {type: video, stock: sunrise factory, provider: pexels, pick: 4, prompt: An industrial chimney silhouetted against a sunset sky.}
+  - text: けれど、水素が安く手に入る場所からは、石炭で作る鉄は少しずつ過去のものになっていくはずです。
+    visual: {type: video, stock: wind turbines, provider: pixabay, pick: 7, prompt: Aerial view of wind turbines and solar panels in green fields.}
+  - text: 2040年頃に、質の低い鉱石を水素だけで還元する本物の炉が、毎日同じ品質で動けるようになれば、日本は上等な鉱石に頼らない道を手にします。
+    visual: {type: photo, reuse: s097}
+  - text: ただし、水素の値段の壁は残ります。つまずけば、水素の鉄は、上等な鉱石と安い水素を持つ国のものになるでしょう。
+    visual: {type: video, stock: mining truck, provider: pexels, pick: 5, prompt: Aerial view of a dusty open-pit mine with haze.}
+  - text: 2023年、社長は「歴史を閉じることになるかもしれない」と言いました。[[八幡|やはた]]は、閉じるのではなく、炉を替えて続ける道を選びました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Higashida_1st_Blast_Furnace_20170303-1.jpg', owner: そらみみ, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：そらみみ / CC BY-SA 4.0（Wikimedia Commons）}
+      headline: {text: 炉を替えて、続ける, style: box}
+      prompt: A historic blast furnace monument with white stoves under a blue sky.
+  - text: 答えが出るのは、電炉が動く3年後。そして水素の炉の技術を確立する目標は、あと14年ほど先です。
+    visual:
+      type: video
+      stock: sunrise factory
+      provider: pexels
+      pick: 0
+      bignum: {value: '14', unit: 年, label: 水素の炉の技術を確立する目標まで（およそ）}
+      prompt: Industrial haze over factories at sunrise, wide view.
+- title: null
+  scenes:
+  - text: さて、皆さんにお聞きします。鉄鉱石から酸素を抜くところは、水素の安い海外でやり、日本は溶かすだけにする。それでいいと思いますか。
+    transition: flash
+    visual: {type: video, stock: cargo ship, provider: pexels, pick: 1, prompt: A cargo ship sailing at sunset.}
+  - text: それとも、高くても最初から最後まで日本でやるべきだと思いますか。海外か、日本か。一言でコメントに書いてください。
+    visual:
+      type: video
+      stock: factory night
+      provider: pixabay
+      pick: 6
+      headline: {text: 海外か、日本か, style: glitch}
+      prompt: An industrial waterfront at night with lights reflecting on water.
+  - text: 次回は、[[JR東海|ジェイアールとうかい]]の超電導リニアです。工事費の見通しは11兆円にふくらみ、11月18日には、開業時期の年内の公表も見送られました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/1/13/JR_Central_SCMaglev_L0_Series_Shinkansen_201408081006.jpg', owner: Hisagi, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Hisagi / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 超電導リニア L0系
+      prompt: A white streamlined maglev train on an elevated concrete guideway in the Japanese countryside, daylight.
+  - text: 11兆円の計画は、どこまで来ているのでしょうか。次に取り上げてほしい日本の技術があれば、それもコメントで教えてください。
+    visual: {type: video, stock: tunnel construction, provider: pexels, pick: 9, prompt: Aerial view of a tunnel portal construction site in green mountains.}
+  - text: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+    visual: {type: video, stock: sunrise factory, provider: pexels, pick: 8, prompt: A smokestack silhouetted at golden sunset over an industrial area.}
