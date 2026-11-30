@@ -4,6 +4,7 @@
   ELEVENLABS_API_KEY  … ナレーション（text-to-speech with timestamps）
   OPENAI_API_KEY      … 写真・サムネ背景（Images API, gpt-image 系）
   PEXELS_API_KEY      … 実写の映像素材（任意。無料キー https://www.pexels.com/api/ ）
+  PIXABAY_API_KEY     … 実写の映像素材（任意。無料キー https://pixabay.com/api/docs/ ）
 生成物は productions/<slug>/media/ に内容ハッシュ名で保存され、tools/ep.py が Hypit の素材として読む。
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ from pathlib import Path
 ELEVEN = "https://api.elevenlabs.io/v1"
 OPENAI = "https://api.openai.com/v1"
 PEXELS = "https://api.pexels.com"
+PIXABAY = "https://pixabay.com/api/videos/"
 
 
 class GenError(Exception):
@@ -167,6 +169,64 @@ def pexels_video(query: str, min_width=1920, per_page=15, exclude: set | None = 
     if best:
         return best
     raise GenError(f"Pexels で「{query}」に合う横長の動画が見つかりませんでした")
+
+
+# ---------------------------------------------------------------- Pixabay (stock video)
+
+def pixabay_search(query: str, per_page=15) -> list:
+    key = _key("PIXABAY_API_KEY")
+    q = urllib.parse.urlencode({"key": key, "q": query[:100], "per_page": max(3, min(per_page, 200)), "safesearch": "true"})
+    try:
+        d = _request("GET", f"{PIXABAY}?{q}", {}, timeout=60)
+    except GenError as e:  # キーは URL に入るので、エラー文から消す
+        raise GenError(str(e).replace(key, "***")) from None
+    return d.get("hits", [])
+
+
+def pixabay_video(query: str, min_width=1920, per_page=15, exclude: set | None = None, pick: int = 0) -> dict:
+    """Pixabay で横長の実写動画を選ぶ（pexels_video と同じ形で返す。id は "pb<番号>"）。"""
+    exclude = exclude or set()
+    best = None
+    hits = pixabay_search(query, per_page)
+    if pick:
+        hits = hits[pick:] + hits[:pick]
+    for h in hits:
+        vid = f"pb{h.get('id')}"
+        if vid in exclude:
+            continue
+        files = [f for f in (h.get("videos") or {}).values() if f.get("url") and (f.get("width") or 0) >= min_width
+                 and (f.get("width") or 0) > (f.get("height") or 0)]
+        files.sort(key=lambda f: f.get("width") or 0)
+        if not files:
+            continue
+        f = files[0]
+        cand = {"url": f["url"], "id": vid, "page_url": h.get("pageURL"), "user": h.get("user"),
+                "duration": h.get("duration"), "width": f.get("width"), "height": f.get("height")}
+        if (h.get("duration") or 0) >= 6:
+            return cand
+        best = best or cand
+    if best:
+        return best
+    raise GenError(f"Pixabay で「{query}」に合う横長の動画が見つかりませんでした")
+
+
+STOCK_KEYS = {"pexels": "PEXELS_API_KEY", "pixabay": "PIXABAY_API_KEY"}
+STOCK_LICENSE = {"pexels": "Pexels License（無料・表記不要）", "pixabay": "Pixabay Content License（無料・表記不要）"}
+
+
+def stock_video(query: str, provider="pexels", exclude: set | None = None, pick: int = 0) -> dict:
+    """無料の実写素材を取る。指定のサイトで見つからなければ、キーのある別のサイトで探す。"""
+    order = [provider] + [p for p in STOCK_KEYS if p != provider]
+    last = None
+    for prov in order:
+        if not has_key(STOCK_KEYS[prov]):
+            continue
+        try:
+            fn = pexels_video if prov == "pexels" else pixabay_video
+            return dict(fn(query, exclude=exclude, pick=pick if prov == provider else 0), provider=prov)
+        except GenError as e:
+            last = e
+    raise last or GenError("無料素材のキー（PEXELS_API_KEY / PIXABAY_API_KEY）がありません")
 
 
 def download(url: str, dst: Path):

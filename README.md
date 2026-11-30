@@ -71,7 +71,12 @@ python3 tools/ep.py animatic 00-trailer --fast
 |---|---|
 | `ELEVENLABS_API_KEY` | ナレーション（設定済み・Creator プラン） |
 | `OPENAI_API_KEY` | 写真とサムネ背景（設定済み・gpt-image-2） |
-| `PEXELS_API_KEY` | 実写の映像素材の補い（**未設定**。無料。取り方は下） |
+| `PEXELS_API_KEY` | 無料の実写素材（取り方は下） |
+| `PIXABAY_API_KEY` | 無料の実写素材（2つ目のサイト。https://pixabay.com/api/docs/ でログインするとキーが表示される） |
+
+環境変数が無いときは `~/.config/yt-kagaku/<変数名を小文字>.key`（リポジトリの外）も読みます。クラウドのセッションでは
+コンテナが作り直されると消えるので、長く使うキーは環境の設定（環境変数）に入れてください。
+Pixabay はキーを URL に入れて送る方式のため、「ネットワークのシークレット」ではなく環境変数で設定します。
 
 **Pexels の API キーの取り方（無料・5分）**
 
@@ -85,7 +90,8 @@ HypiHub 経由（Fish Audio・Nano Banana・WhisperX）に切り替えること�
 
 ### 3. ナレーターの声（初回だけ）
 
-`channel/voice/previews/` に ElevenLabs の日本語の声の試聴ファイルがあります（Yoshiyuki Fujisawa・Sho・Daisuke・Ren・Nico）。
+`channel/voice/previews/` に ElevenLabs の日本語の声の試聴ファイルがあります（`python3 tools/ep.py voices` で取得。
+ボイスライブラリの年配の男性の候補は `channel/voice/previews/library/`）。
 選んだ声の ID（ファイル名の末尾）を `channel/config.yaml` の `voice.elevenlabs.voice_id` に書きます。既定は Yoshiyuki Fujisawa（【仮】）。
 
 ### 4. 確定させる【仮】の項目

@@ -11,7 +11,7 @@
                                                      ElevenLabs（音声）・OpenAI（写真）・提携/公式の映像と写真・Pexels で素材を用意
     python3 tools/ep.py footage <url>                映像を取得してカット一覧（時刻つきコンタクトシート）を作る
     python3 tools/ep.py ytsearch "<検索語>"          YouTube で素材候補（公式・報道）を探す（ダウンロードしない）
-    python3 tools/ep.py stocksearch "<英語の検索語>"  Pexels の候補を番号つきで一覧（stock と pick を決める）
+    python3 tools/ep.py stocksearch "<英語の検索語>"  Pexels と Pixabay の候補を番号つきで一覧（stock・provider・pick を決める）
     python3 tools/ep.py pressphotos <slug>           facts.md の出典ページ（公式・報道）から写真を集めて一覧と台帳を作る
     python3 tools/ep.py commons "<検索語>"           Wikimedia Commons の自由ライセンスの写真・映像を一覧（作者・ライセンスつき）
     python3 tools/ep.py build <slug> voice|images|final|preview|thumb [--yes] [--range A:B]
@@ -282,13 +282,13 @@ class Episode:
                 vis = dict(sc.get("visual") or {})
                 vtype = vis.get("type", PHOTO)
                 chapter_over = None
-                no_stock = not gen.has_key("PEXELS_API_KEY")
+                no_stock = not any(gen.has_key(k) for k in gen.STOCK_KEYS.values())
                 if vtype == "title" and any(vis.get(k) for k in ("prompt", "stock", "src")):
                     # 章タイトルを実写/写真の上に重ねる（参考チャンネルの型）
                     chapter_over = vis.get("title") or title or ""
                     vtype = PHOTO if (vis.get("prompt") and (no_stock or not vis.get("stock"))) else VIDEO
                 if vtype == VIDEO and vis.get("stock") and not vis.get("src") and not vis.get("source") and no_stock and vis.get("prompt"):
-                    vtype = PHOTO          # Pexels のキーが無いときは prompt の写真で代用（キーを入れれば実写になる）
+                    vtype = PHOTO          # 無料素材のキーが無いときは prompt の写真で代用（キーを入れれば実写になる）
                 scene = {"id": sid, "chapter": seg, "text": text, "visual": vis, "type": vtype,
                          "spoken": spoken(text), "index": n - 1,
                          "flash": (sc.get("transition") or vis.get("transition")) == "flash"}
@@ -318,10 +318,13 @@ class Episode:
                         vid = "vid-" + h8("src", vis["src"])
                         self.videos.setdefault(vid, {"src": vis["src"]})
                     elif vis.get("stock"):
-                        vid = "vid-" + h8("pexels", vis["stock"].strip().lower(), vis.get("pick", 0))
-                        self.videos.setdefault(vid, {"stock": vis["stock"].strip(), "pick": int(vis.get("pick", 0))})
+                        prov = vis.get("provider", "pexels")
+                        if prov not in gen.STOCK_KEYS:
+                            raise EpError(f"{sid}: provider は {' / '.join(gen.STOCK_KEYS)} のどれか")
+                        vid = "vid-" + h8(prov, vis["stock"].strip().lower(), vis.get("pick", 0))
+                        self.videos.setdefault(vid, {"stock": vis["stock"].strip(), "pick": int(vis.get("pick", 0)), "provider": prov})
                     else:
-                        raise EpError(f"{sid}: video には source（提携・公式の映像）か stock（Pexelsの検索語）か src（ファイル）が必要です")
+                        raise EpError(f"{sid}: video には source（提携・公式の映像）か stock（無料素材の検索語）か src（ファイル）が必要です")
                     scene["video"] = vid
                     scene["video_start"] = float(vis.get("start", 0))
                     self._frame(scene, vis)
@@ -1482,6 +1485,20 @@ def cmd_youtube(args):
             desc = desc.rstrip() + "\n\n▼映像・写真提供\n" + "\n".join(f"・{c}" for c in credits)
             (d / "youtube/description.txt").write_text(desc.strip() + "\n", encoding="utf-8")
         print(f"素材の権利台帳: youtube/sources.md（{len(ep.sources)}件）")
+    # 無料素材（Pexels / Pixabay）も台帳に残す（表記は不要だが、どの素材を使ったかを確認できるように）
+    vc = load_state(args.slug).get("video_credits", {})
+    stock_rows = []
+    for vid, c in vc.items():
+        if c.get("stock_id") or c.get("pexels_id"):
+            prov = c.get("provider", "pexels")
+            scenes = ",".join(s["id"] for s in ep.scenes if s.get("video") == vid)
+            if scenes:
+                stock_rows.append(f"| {scenes} | 映像 | {c.get('user', '')}（{prov}） | {gen.STOCK_LICENSE.get(prov, '')} | — | {c.get('page_url', '')} |")
+    if stock_rows:
+        p = d / "youtube/sources.md"
+        head = p.read_text(encoding="utf-8") if p.exists() else "# 素材の権利台帳（公開前にオーナーが確認）\n\n| シーン | 種類 | 権利者 | 根拠 | 区間 | URL |\n|---|---|---|---|---|---|\n"
+        p.write_text(head.rstrip() + "\n" + "\n".join(stock_rows) + "\n", encoding="utf-8")
+        print(f"無料素材: {len(stock_rows)}件を台帳に追記")
     # YouTube の「文字起こしの自動同期」に使えるナレーション全文
     transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
     (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")
@@ -1620,7 +1637,7 @@ def cmd_gen(args):
         if need_vid or need_srcimg:
             n_stock = sum(1 for v in need_vid if ep.videos[v].get("stock"))
             n_src = sum(1 for v in need_vid if ep.videos[v].get("source"))
-            lines.append(f"素材: 映像 {len(need_vid)}本（提携・公式 {n_src} / Pexels {n_stock} / ローカル {len(need_vid) - n_stock - n_src}）"
+            lines.append(f"素材: 映像 {len(need_vid)}本（提携・公式 {n_src} / 無料素材 {n_stock} / ローカル {len(need_vid) - n_stock - n_src}）"
                          f"・写真 {len(need_srcimg)}枚（提携・公式）— 無料")
     if "thumb" in want and ep.image_provider == "openai" and not media_file(slug, "thumb-bg.image"):
         thumb_needed = paid = True
@@ -1692,7 +1709,7 @@ def cmd_gen(args):
         except Exception as e:  # noqa: BLE001
             failures.append(f"写真 {src['url'][:80]}: {e}")
     if need_vid:
-        used = {c.get("pexels_id") for c in state.get("video_credits", {}).values()}
+        used = {c.get("stock_id") or c.get("pexels_id") for c in state.get("video_credits", {}).values()}
         for vid in need_vid:
             info = ep.videos[vid]
             dst = ep.dir / "media" / "videos" / f"{vid}.mp4"
@@ -1709,10 +1726,10 @@ def cmd_gen(args):
                     shutil.copy(src, dst)
                     state.setdefault("video_credits", {})[vid] = {"src": info["src"]}
                 else:
-                    v = gen.pexels_video(info["stock"], exclude=used, pick=int(info.get("pick", 0)))
+                    v = gen.stock_video(info["stock"], info.get("provider", "pexels"), exclude=used, pick=int(info.get("pick", 0)))
                     gen.download(v["url"], dst)
                     used.add(v["id"])
-                    state.setdefault("video_credits", {})[vid] = {"query": info["stock"], "pexels_id": v["id"],
+                    state.setdefault("video_credits", {})[vid] = {"query": info["stock"], "provider": v["provider"], "stock_id": v["id"],
                                                                  "page_url": v["page_url"], "user": v["user"]}
                 state.setdefault("outputs", {})[f"{vid}.video"] = "stock"
                 print(f"  映像 {vid}: {info.get('stock') or info.get('src') or info['source'].get('owner', '') + ' ' + info['source']['url'][:60]} → {probe_duration(dst):.1f}秒")
@@ -1892,36 +1909,39 @@ def cmd_ytsearch(args):
 
 
 def cmd_stocksearch(args):
-    """Pexels で検索して、候補の動画を番号つきのコンタクトシートで見る（stock: と pick: を決めるため）。"""
-    import urllib.request
-    from PIL import Image, ImageDraw, ImageFont
-    vids = gen.pexels_search(args.query, per_page=args.n)
+    """Pexels と Pixabay で検索して、候補の動画を番号つきのコンタクトシートで見る（stock・provider・pick を決めるため）。"""
     out = ROOT / "footage" / "search"
     out.mkdir(parents=True, exist_ok=True)
-    try:
-        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 22)
-    except OSError:
-        font = ImageFont.load_default()
-    W, H, cols = 384, 216, 5
-    rows = math.ceil(max(len(vids), 1) / cols)
-    sheet = Image.new("RGB", (cols * (W + 4) + 4, rows * (H + 4) + 4), (30, 30, 30))
-    for i, v in enumerate(vids):
-        tmp = out / "_thumb.jpg"
+    provs = [p for p in (gen.STOCK_KEYS if args.provider == "both" else [args.provider]) if gen.has_key(gen.STOCK_KEYS[p])]
+    if not provs:
+        raise EpError("無料素材のキー（PEXELS_API_KEY / PIXABAY_API_KEY）がありません")
+    items = []
+    for prov in provs:
         try:
-            tmp.write_bytes(gen._request("GET", v.get("image"), {}, raw=True, timeout=60))
-            im = Image.open(tmp).convert("RGB").resize((W, H))
-        except Exception:  # noqa: BLE001
-            im = Image.new("RGB", (W, H), (60, 60, 60))
-        d = ImageDraw.Draw(im)
-        d.rectangle([0, 0, 150, 28], fill=(0, 0, 0))
-        d.text((4, 2), f"pick {i}  {v.get('duration')}s", font=font, fill=(255, 220, 80))
-        r, c = divmod(i, cols)
-        sheet.paste(im, (4 + c * (W + 4), 4 + r * (H + 4)))
-        print(f"pick {i}: {v.get('duration')}s {v.get('width')}x{v.get('height')} {v.get('url')}")
-    (out / "_thumb.jpg").unlink(missing_ok=True)
-    path = out / f"pexels-{gen.source_key(args.query)}.jpg"
-    sheet.save(path, quality=85)
-    print(f"候補の一覧: {rel(path, ROOT)}（episode.yaml の stock: と pick: に使う）")
+            hits = gen.pexels_search(args.query, per_page=args.n) if prov == "pexels" else gen.pixabay_search(args.query, per_page=args.n)
+        except gen.GenError as e:
+            print(f"  {prov}: {str(e)[:120]}")
+            continue
+        for i, v in enumerate(hits[: args.n]):
+            if prov == "pexels":
+                thumb, dur, page = v.get("image"), v.get("duration"), v.get("url")
+                w = max((f.get("width") or 0) for f in v.get("video_files", [])) if v.get("video_files") else 0
+            else:
+                thumb = ((v.get("videos") or {}).get("medium") or {}).get("thumbnail") or f"https://i.vimeocdn.com/video/{v.get('picture_id')}_640x360.jpg"
+                dur, page = v.get("duration"), v.get("pageURL")
+                w = max((f.get("width") or 0) for f in (v.get("videos") or {}).values()) if v.get("videos") else 0
+            tmp = out / f"_s{len(items)}.jpg"
+            try:
+                tmp.write_bytes(gen._request("GET", thumb, {}, raw=True, timeout=60))
+            except Exception:  # noqa: BLE001
+                tmp = None
+            items.append((tmp, f"{prov} {i}  {dur}s {w}px"))
+            print(f"provider: {prov:<7} pick: {i:<2} {dur}s {w}px {page}")
+    path = _contact_sheet(items, out / f"stock-{gen.source_key(args.query)}.jpg")
+    for tmp, _ in items:
+        if tmp:
+            tmp.unlink(missing_ok=True)
+    print(f"候補の一覧: {rel(path, ROOT)}（episode.yaml に stock: <検索語>、provider: pexels/pixabay、pick: <番号>）")
 
 
 NEWS_DOMAINS = ("nishinippon", "mynavi", "nhk", "jiji", "nikkei", "asahi", "yomiuri", "mainichi", "kyodo", "reuters", "kitco",
@@ -2194,7 +2214,8 @@ def main():
     p = sub.add_parser("footage"); p.add_argument("url"); p.set_defaults(f=cmd_footage)
     p = sub.add_parser("ytsearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=15)
     p.add_argument("--official", help="公式とみなすチャンネル名の一部（カンマ区切り）"); p.set_defaults(f=cmd_ytsearch)
-    p = sub.add_parser("stocksearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=10); p.set_defaults(f=cmd_stocksearch)
+    p = sub.add_parser("stocksearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=10)
+    p.add_argument("--provider", choices=["both", "pexels", "pixabay"], default="both"); p.set_defaults(f=cmd_stocksearch)
     p = sub.add_parser("pressphotos"); p.add_argument("slug"); p.add_argument("--only", help="URLに含まれる文字で絞る（カンマ区切り）")
     p.add_argument("--max-pages", type=int, default=60); p.add_argument("--min-width", type=int, default=500); p.set_defaults(f=cmd_pressphotos)
     p = sub.add_parser("commons"); p.add_argument("query"); p.add_argument("--kind", choices=["photo", "video", "all"], default="all")

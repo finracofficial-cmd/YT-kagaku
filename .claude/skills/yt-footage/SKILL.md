@@ -16,7 +16,7 @@ argument-hint: "<slug>"
 | 1 | 提携先・公式の**映像**（報道・企業PR） | `ep.py ytsearch` → `ep.py footage <URL>`（YouTube は**PCで**）／提携先から Drive で受け取る | 現場・式典・工場の稼働・人の作業 | 提携・公式。owner と basis を書き、公開前にオーナーが確認 |
 | 2 | 出典ページの**写真**（公式リリース・官公庁） | `ep.py pressphotos $0` → `research/press-photos.md` と `review/press-photos.jpg` | その回の本物の炉・製品・施設・式典の写真（ゆっくりズーム／枠つき） | 公式プレスリリース画像。写真の中のクレジット（他社提供など）を確認 |
 | 3 | Wikimedia Commons（自由ライセンス） | `ep.py commons "<検索語>" [--kind photo/video]` | 地名・史跡・建物・街並み・古い記録映像 | CC0／パブリックドメイン／CC BY／CC BY-SA のみ（NC・ND は自動で除外）。**作者とライセンスを credit に必ず書く** |
-| 4 | Pexels（無料の実写素材） | `ep.py stocksearch "<英語>"` → `stock:` と `pick:` | 汎用の動き（溶けた金属・火花・工場・港・街・空撮） | Pexels ライセンス（表記不要だが台帳に残る） |
+| 4 | Pexels・Pixabay（無料の実写素材） | `ep.py stocksearch "<英語>"`（両方を一度に一覧）→ `stock:`・`provider: pexels/pixabay`・`pick:` | 汎用の動き（溶けた金属・火花・工場・港・街・空撮） | 各サイトのライセンス（表記不要。台帳には自動で残る）。**Pixabay は1〜2語の検索語**（3語以上だと無関係な動画が混ざる）。見つからなければもう一方のサイトで自動的に探す |
 | 5 | AI 写真（OpenAI） | `prompt:`（有料・承認制） | 撮れないもの（炉の中、将来の工場、仕組みのイメージ） | 「イメージ」と表示。実在の人物の顔・ロゴは描かせない |
 | 6 | 図・アニメーション（cards） | `card:` | 仕組み・数字・比較・地図 | 自前 |
 
@@ -65,8 +65,8 @@ YouTube の映像（1）はクラウドから取得できないため、PC（Cla
 - 区間はシーンより長め（10〜15秒）。同じカットを何度も使わない（1本の素材から複数シーンに別の区間を使うのはよい）。
 - 本物の写真が合うシーンは `pressphotos` の候補（その回の現場）か `commons` の候補（地名・史跡）を `type: photo` の `source:` に。
   Commons は `footage/search/commons-*.json` の `credit` をそのまま書く（例 `credit: "写真：そらみみ / CC BY-SA 4.0（Wikimedia Commons）"`）。
-- 公式・報道で埋まらないシーンは Pexels：`python3 tools/ep.py stocksearch "<英語の検索語>"` → 一覧画像を見て
-  `stock: <検索語>` と `pick: <番号>` を書く。
+- 公式・報道で埋まらないシーンは無料素材：`python3 tools/ep.py stocksearch "<英語の検索語>"` → 一覧画像（Pexels と Pixabay）を見て
+  `stock: <検索語>`・`provider: <pexels|pixabay>`・`pick: <番号>` を書く。同じ回で2つのサイトを混ぜると絵の幅が広がる。
 - 実写が合わないシーンは `photo` のまま（AI写真）。
 
 ## 4. 切り出しと確認

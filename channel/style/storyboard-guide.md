@@ -50,7 +50,7 @@ chapters:
 
 | フィールド | 内容 |
 | --- | --- |
-| `type: video` | 実写の映像素材。優先順：①**提携・公式の映像** `source: {url, start, end, owner, basis, credit}`（`research/footage.md` から。区間は `ep.py footage <url>` のカット一覧で決め、シーンより長め＝10〜15秒）②Pexels `stock:`（英語の検索語）③`src:`（ローカルファイル）。`prompt:` を併記しておくと素材が無い環境では AI 写真で代用 |
+| `type: video` | 実写の映像素材。優先順：①**提携・公式の映像** `source: {url, start, end, owner, basis, credit}`（`research/footage.md` から。区間は `ep.py footage <url>` のカット一覧で決め、シーンより長め＝10〜15秒）②無料素材 `stock:`（英語の検索語）＋ `provider: pexels / pixabay`（省略時 pexels）＋ `pick:`③`src:`（ローカルファイル）。`prompt:` を併記しておくと素材が無い環境では AI 写真で代用 |
 | `type: photo` | 優先順：①**その回の本物の写真** `source: {url, owner, basis, credit}`（公式リリースの写真＝`ep.py pressphotos`、地名・史跡＝`ep.py commons`。16:9 に切り抜かれる。縦長の写真は `frame: blur` で枠つきに）②AI 生成のイメージ写真（`prompt`：英語で「被写体 → 状況 → 場所 → 光と色」、`label: イメージ`） |
 | `motion` | `push-in` / `pull-out` / `pan-left` / `pan-right` / `still`（写真は省略時に自動で変化。実写は既定 still） |
 | `frame` | 枠つき：`blur`（同じ素材をぼかした背景）/ `grid`（紺の方眼）/ `cork`（コルクボード）/ `dark`（暗い星空）。`true` は blur |
@@ -98,7 +98,7 @@ visual:
 
 ## prompt / stock の書き方
 
-- `stock`：Pexels の検索語。英語で具体的に（被写体＋動き＋場所＋撮り方）。日本固有のものは「japan」を入れる。
+- `stock`：無料素材（Pexels / Pixabay）の検索語。Pixabay は1〜2語で。英語で具体的に（被写体＋動き＋場所＋撮り方）。日本固有のものは「japan」を入れる。
   実在企業の工場は出てこないので、**同じ種類の現場**（factory workers assembling engine、cargo ship port cranes）で探す。
 - `prompt`：AI 写真。`config.yaml` の `style_prefix` と `suffix` は自動で付く。実在の人物の顔・ロゴ・看板の文字は描かせない。
   人物は後ろ姿・遠景・手元・防護服。実在の施設を写実的に描くときは `label: 〇〇（イメージ）`。
