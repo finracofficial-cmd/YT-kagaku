@@ -1539,6 +1539,11 @@ def cmd_youtube(args):
         head = p.read_text(encoding="utf-8") if p.exists() else "# 素材の権利台帳（公開前にオーナーが確認）\n\n| シーン | 種類 | 権利者 | 根拠 | 区間 | URL |\n|---|---|---|---|---|---|\n"
         p.write_text(head.rstrip() + "\n" + "\n".join(stock_rows) + "\n", encoding="utf-8")
         print(f"無料素材: {len(stock_rows)}件を台帳に追記")
+    # BGM の表記（CC BY などは作曲者とライセンスの表記が必須）
+    au = cfg.get("audio") or {}
+    if au.get("bgm") and (ROOT / au["bgm"]).exists() and au.get("bgm_credit") and "▼音楽" not in desc:
+        desc = desc.rstrip() + "\n\n▼音楽\n・" + au["bgm_credit"].strip()
+        (d / "youtube/description.txt").write_text(desc.strip() + "\n", encoding="utf-8")
     # YouTube の「文字起こしの自動同期」に使えるナレーション全文
     transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
     (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")

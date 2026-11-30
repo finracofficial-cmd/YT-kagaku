@@ -75,6 +75,7 @@ stock:
 audio:
   bgm: channel/audio/bgm.mp3          # オーナーが用意（YouTube で使えるライセンスのもの）。無ければBGMなし
   bgm_gain: 0.04                      # 参考動画は BGM がほぼ聞こえない程度
+  bgm_credit: ""                      # BGM の表記（CC BY の曲は必須）。例: \"Deep Relaxation\" Kevin MacLeod (incompetech.com) / CC BY 4.0。ep.py youtube が概要欄の「▼音楽」に入れる
   voice_gain: 1.0
   sfx_gain: 0.35                      # 白フラッシュの「シュッ」。うるさいとコメントで叩かれるので控えめに
 
