@@ -21,8 +21,8 @@
 - [x] 事実シート（/yt-research）— research/facts.md（A・B・C の3パートを統合、約225件）
 - [x] 台本（/yt-script）— 7,847字・scriptcheck 30/30・読者レビュー 12/14・11/14 → 改稿（research/script-review.md）
 - [x] ファクトチェック（/yt-factcheck）— 173件検証・27件修正・要確認0（research/factcheck.md）→ **オーナーが台本を確認中**
-- [ ] 絵コンテ episode.yaml（/yt-storyboard）
-- [ ] 素材映像（/yt-footage）
+- [x] 絵コンテ episode.yaml（/yt-storyboard）— 12章・134シーン・推定22分19秒・lint 注意なし。実写81・写真35・図表18、白フラッシュ17、枠つき17・重ね文字10・パネル8・2つの箱6・大きな数字4
+- [x] 素材映像（/yt-footage）— YouTube なし（オーナー判断）。公式プレス写真16（うち報道1＝宝武・新華網、提携の確認が必要）・Wikimedia Commons 15（429 で未取得、再実行で取る）・Pexels 66／Pixabay 15 の実写81。AI写真（有料）は2枚だけ（s016 しくみ図・s097 将来の炉、s126 は再利用）。一覧は research/footage.md、権利は公開前にオーナーが確認
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
 - [ ] ビデオコンテ（ep.py animatic）
 - [ ] 音声（ep.py gen voice）→ 試聴OK

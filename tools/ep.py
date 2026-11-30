@@ -1958,7 +1958,9 @@ def cmd_stocksearch(args):
     items = []
     for prov in provs:
         try:
-            hits = gen.pexels_search(args.query, per_page=args.n) if prov == "pexels" else gen.pixabay_search(args.query, per_page=args.n)
+            # gen.pexels_video / pixabay_video と同じ件数で取る（Pixabay は per_page で並び順が変わり、pick がずれるため）
+            pp = max(args.n, 15)
+            hits = gen.pexels_search(args.query, per_page=pp) if prov == "pexels" else gen.pixabay_search(args.query, per_page=pp)
         except gen.GenError as e:
             print(f"  {prov}: {str(e)[:120]}")
             continue

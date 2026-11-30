@@ -1,0 +1,728 @@
+{
+  "outputs": {
+    "img-2146f549.image": "source",
+    "img-7434a1bd.image": "source",
+    "img-71e248c0.image": "source",
+    "img-af6f9b6c.image": "source",
+    "img-54cb2792.image": "source",
+    "img-39b47164.image": "source",
+    "img-77e30703.image": "source",
+    "img-4899012e.image": "source",
+    "img-d6a68076.image": "source",
+    "img-e5f47b07.image": "source",
+    "img-c01a112f.image": "source",
+    "img-68f4992d.image": "source",
+    "img-32306048.image": "source",
+    "img-66ab5f3d.image": "source",
+    "img-55436841.image": "source",
+    "img-c9764a02.image": "source",
+    "vid-d9b6b439.video": "stock",
+    "vid-360829b9.video": "stock",
+    "vid-dcf1ebee.video": "stock",
+    "vid-4e9d85ce.video": "stock",
+    "vid-3595b6e3.video": "stock",
+    "vid-1c1a672c.video": "stock",
+    "vid-df1268db.video": "stock",
+    "vid-3775186e.video": "stock",
+    "vid-94589b2d.video": "stock",
+    "vid-c1d533a1.video": "stock",
+    "vid-135d5aa0.video": "stock",
+    "vid-4303a15a.video": "stock",
+    "vid-52d68acd.video": "stock",
+    "vid-36c1b2ad.video": "stock",
+    "vid-387fdc93.video": "stock",
+    "vid-f38bca5d.video": "stock",
+    "vid-86a2dd61.video": "stock",
+    "vid-5b3732c7.video": "stock",
+    "vid-54f34546.video": "stock",
+    "vid-0d7e48d3.video": "stock",
+    "vid-346a3f12.video": "stock",
+    "vid-edfb8924.video": "stock",
+    "vid-b32bffab.video": "stock",
+    "vid-c95df6eb.video": "stock",
+    "vid-3740195c.video": "stock",
+    "vid-ddf1636e.video": "stock",
+    "vid-728fadc4.video": "stock",
+    "vid-13ed7f4d.video": "stock",
+    "vid-301b0c30.video": "stock",
+    "vid-0f206937.video": "stock",
+    "vid-288f656e.video": "stock",
+    "vid-ab808e64.video": "stock",
+    "vid-9fb1249f.video": "stock",
+    "vid-064b3faa.video": "stock",
+    "vid-4fa7417e.video": "stock",
+    "vid-5f8cfb73.video": "stock",
+    "vid-a94c1dfb.video": "stock",
+    "vid-a2e6639e.video": "stock",
+    "vid-b6c7071c.video": "stock",
+    "vid-f0f6088b.video": "stock",
+    "vid-c7aa23d6.video": "stock",
+    "vid-3cb01683.video": "stock",
+    "vid-320dd79b.video": "stock",
+    "vid-a78a04c8.video": "stock",
+    "vid-0496a359.video": "stock",
+    "vid-07f46c86.video": "stock",
+    "vid-83caf9bc.video": "stock",
+    "vid-9068d111.video": "stock",
+    "vid-3f3a11f1.video": "stock",
+    "vid-36a1bbbb.video": "stock",
+    "vid-ec767fda.video": "stock",
+    "vid-bdfa28eb.video": "stock",
+    "vid-c01615d9.video": "stock",
+    "vid-684d667c.video": "stock",
+    "vid-dbe553c6.video": "stock",
+    "vid-6fcbbd28.video": "stock",
+    "vid-5908af35.video": "stock",
+    "vid-c6483943.video": "stock",
+    "vid-d7379b03.video": "stock",
+    "vid-40a25c9a.video": "stock",
+    "vid-fb2cf1f3.video": "stock",
+    "vid-ce2be466.video": "stock",
+    "vid-b8d3a380.video": "stock",
+    "vid-42371e51.video": "stock",
+    "vid-94e8d23e.video": "stock",
+    "vid-f389b227.video": "stock",
+    "vid-8c678b7d.video": "stock",
+    "vid-277700e8.video": "stock",
+    "vid-29bbf62e.video": "stock",
+    "vid-75648587.video": "stock",
+    "vid-203597fd.video": "stock",
+    "vid-72a85730.video": "stock",
+    "vid-fcbf0811.video": "stock",
+    "vid-08f0214b.video": "stock",
+    "vid-1da791e3.video": "stock",
+    "vid-f7195294.video": "stock",
+    "vid-f6587f91.video": "stock",
+    "vid-66926233.video": "stock",
+    "vid-414bbf90.video": "stock",
+    "vid-559f97d5.video": "stock",
+    "vid-1bb7c918.video": "stock",
+    "vid-45501ddc.video": "stock",
+    "vid-f903b1e0.video": "stock",
+    "vid-944b9964.video": "stock",
+    "vid-d8c1bcf1.video": "stock",
+    "vid-d795bcdc.video": "stock",
+    "vid-40d204f8.video": "stock",
+    "vid-7c31fdc2.video": "stock"
+  },
+  "builds": [],
+  "durations": {},
+  "video_credits": {
+    "vid-d9b6b439": {
+      "query": "hydrogen tank",
+      "provider": "pexels",
+      "stock_id": 4324080,
+      "page_url": "https://www.pexels.com/video/a-drone-video-over-a-silo-field-4324080/",
+      "user": "K"
+    },
+    "vid-360829b9": {
+      "query": "factory chimney",
+      "provider": "pexels",
+      "stock_id": 37525175,
+      "page_url": "https://www.pexels.com/video/industrial-landscape-with-smokestacks-in-bright-daylight-37525175/",
+      "user": "Nuno Magalhães"
+    },
+    "vid-dcf1ebee": {
+      "query": "factory chimney",
+      "provider": "pixabay",
+      "stock_id": "pb324023",
+      "page_url": "https://pixabay.com/videos/id-324023/",
+      "user": "Kaffeesüchtig"
+    },
+    "vid-4e9d85ce": {
+      "query": "steel mill",
+      "provider": "pixabay",
+      "stock_id": "pb10447",
+      "page_url": "https://pixabay.com/videos/id-10447/",
+      "user": "2427999"
+    },
+    "vid-3595b6e3": {
+      "query": "lathe",
+      "provider": "pexels",
+      "stock_id": 6263179,
+      "page_url": "https://www.pexels.com/video/close-up-of-a-machine-used-to-cut-metal-6263179/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-1c1a672c": {
+      "query": "steel mill",
+      "provider": "pexels",
+      "stock_id": 20343056,
+      "page_url": "https://www.pexels.com/video/ostrava-tendon-hlubina-20343056/",
+      "user": "Pawel Graniczny"
+    },
+    "vid-df1268db": {
+      "query": "steel worker",
+      "provider": "pexels",
+      "stock_id": 5055608,
+      "page_url": "https://www.pexels.com/video/workers-welding-at-a-factory-5055608/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-3775186e": {
+      "query": "molten steel",
+      "provider": "pexels",
+      "stock_id": 5121754,
+      "page_url": "https://www.pexels.com/video/flowing-molten-steel-5121754/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-94589b2d": {
+      "query": "molten iron",
+      "provider": "pexels",
+      "stock_id": 5121741,
+      "page_url": "https://www.pexels.com/video/worker-controlling-the-melted-metal-coming-out-of-furnace-5121741/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-c1d533a1": {
+      "query": "iron ore",
+      "provider": "pexels",
+      "stock_id": 30911632,
+      "page_url": "https://www.pexels.com/video/industrial-conveyor-belt-with-gravel-and-sand-30911632/",
+      "user": "K"
+    },
+    "vid-135d5aa0": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb138650",
+      "page_url": "https://pixabay.com/videos/id-138650/",
+      "user": "1ucci"
+    },
+    "vid-4303a15a": {
+      "query": "lathe",
+      "provider": "pexels",
+      "stock_id": 9737962,
+      "page_url": "https://www.pexels.com/video/close-up-of-spinning-machinery-9737962/",
+      "user": "K"
+    },
+    "vid-52d68acd": {
+      "query": "burning coal",
+      "provider": "pexels",
+      "stock_id": 28553484,
+      "page_url": "https://www.pexels.com/video/burning-coals-in-barbecue-28553484/",
+      "user": "Engin Akyurt"
+    },
+    "vid-36c1b2ad": {
+      "query": "blast furnace",
+      "provider": "pexels",
+      "stock_id": 34823557,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-sloss-furnaces-in-birmingham-34823557/",
+      "user": "K"
+    },
+    "vid-387fdc93": {
+      "query": "molten iron",
+      "provider": "pexels",
+      "stock_id": 5121743,
+      "page_url": "https://www.pexels.com/video/melted-metal-coming-out-of-furnace-5121743/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-f38bca5d": {
+      "query": "burning coal",
+      "provider": "pexels",
+      "stock_id": 4586153,
+      "page_url": "https://www.pexels.com/video/grilling-meat-over-burning-coals-4586153/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-86a2dd61": {
+      "query": "factory chimney",
+      "provider": "pexels",
+      "stock_id": 36068162,
+      "page_url": "https://www.pexels.com/video/industrial-smokestacks-emitting-thick-smoke-36068162/",
+      "user": "Joerg Hartmann"
+    },
+    "vid-5b3732c7": {
+      "query": "gas flame",
+      "provider": "pexels",
+      "stock_id": 39167180,
+      "page_url": "https://www.pexels.com/video/close-up-of-blue-gas-stove-flame-in-kitchen-39167180/",
+      "user": "Salim Da"
+    },
+    "vid-54f34546": {
+      "query": "industrial aerial",
+      "provider": "pexels",
+      "stock_id": 12891229,
+      "page_url": "https://www.pexels.com/video/clear-sky-over-refinery-12891229/",
+      "user": "Luke Nomad"
+    },
+    "vid-0d7e48d3": {
+      "query": "iron ore",
+      "provider": "pexels",
+      "stock_id": 17275455,
+      "page_url": "https://www.pexels.com/video/an-aerial-view-of-a-large-sand-dune-and-a-large-open-pit-17275455/",
+      "user": "Siarhei Dalivelia"
+    },
+    "vid-346a3f12": {
+      "query": "cnc machining",
+      "provider": "pexels",
+      "stock_id": 31751327,
+      "page_url": "https://www.pexels.com/video/automated-industrial-drilling-machine-in-action-31751327/",
+      "user": "Dominik Zítka"
+    },
+    "vid-edfb8924": {
+      "query": "burning coal",
+      "provider": "pexels",
+      "stock_id": 12605103,
+      "page_url": "https://www.pexels.com/video/close-up-of-glowing-embers-12605103/",
+      "user": "Florian Delée"
+    },
+    "vid-b32bffab": {
+      "query": "embers",
+      "provider": "pexels",
+      "stock_id": 5370873,
+      "page_url": "https://www.pexels.com/video/burning-log-of-wood-close-up-5370873/",
+      "user": "Media Loopers"
+    },
+    "vid-c95df6eb": {
+      "query": "industrial furnace",
+      "provider": "pexels",
+      "stock_id": 10672536,
+      "page_url": "https://www.pexels.com/video/putting-planks-in-furnace-10672536/",
+      "user": "Ahila devi Manoharan"
+    },
+    "vid-3740195c": {
+      "query": "campfire pot",
+      "provider": "pexels",
+      "stock_id": 4163544,
+      "page_url": "https://www.pexels.com/video/cooking-in-a-pot-outdoors-4163544/",
+      "user": "Grisha Grishkoff"
+    },
+    "vid-ddf1636e": {
+      "query": "gas flame",
+      "provider": "pexels",
+      "stock_id": 14441758,
+      "page_url": "https://www.pexels.com/video/a-gas-stove-burner-in-the-dark-14441758/",
+      "user": "Engin Akyurt"
+    },
+    "vid-728fadc4": {
+      "query": "mining truck",
+      "provider": "pexels",
+      "stock_id": 30911540,
+      "page_url": "https://www.pexels.com/video/drone-aerial-view-of-mining-dump-truck-30911540/",
+      "user": "K"
+    },
+    "vid-13ed7f4d": {
+      "query": "cargo ship",
+      "provider": "pexels",
+      "stock_id": 40302764,
+      "page_url": "https://www.pexels.com/video/majestic-cargo-ship-in-frozen-waters-at-sunset-40302764/",
+      "user": "Sergei Starostin"
+    },
+    "vid-301b0c30": {
+      "query": "gravel",
+      "provider": "pixabay",
+      "stock_id": "pb39270",
+      "page_url": "https://pixabay.com/videos/id-39270/",
+      "user": "caelan"
+    },
+    "vid-0f206937": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb94444",
+      "page_url": "https://pixabay.com/videos/id-94444/",
+      "user": "RoyBuri"
+    },
+    "vid-288f656e": {
+      "query": "blast furnace",
+      "provider": "pexels",
+      "stock_id": 5121742,
+      "page_url": "https://www.pexels.com/video/factory-workers-working-at-foundry-5121742/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-ab808e64": {
+      "query": "steel mill",
+      "provider": "pexels",
+      "stock_id": 15046668,
+      "page_url": "https://www.pexels.com/video/drone-video-of-an-abandoned-sugar-mill-15046668/",
+      "user": "K Enagonio"
+    },
+    "vid-9fb1249f": {
+      "query": "blast furnace",
+      "provider": "pexels",
+      "stock_id": 9718397,
+      "page_url": "https://www.pexels.com/video/firewood-burning-in-dark-room-9718397/",
+      "user": "emirkhan bal"
+    },
+    "vid-064b3faa": {
+      "query": "pipeline",
+      "provider": "pexels",
+      "stock_id": 31025169,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-industrial-chemical-plant-31025169/",
+      "user": "K"
+    },
+    "vid-4fa7417e": {
+      "query": "laboratory furnace",
+      "provider": "pexels",
+      "stock_id": 6263746,
+      "page_url": "https://www.pexels.com/video/torching-a-bowl-6263746/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-5f8cfb73": {
+      "query": "hydrogen",
+      "provider": "pexels",
+      "stock_id": 30915971,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-modern-power-plant-facility-30915971/",
+      "user": "Toàn BDS"
+    },
+    "vid-a94c1dfb": {
+      "query": "lathe",
+      "provider": "pexels",
+      "stock_id": 8322146,
+      "page_url": "https://www.pexels.com/video/a-person-sanding-a-metal-8322146/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-a2e6639e": {
+      "query": "grinding sparks",
+      "provider": "pexels",
+      "stock_id": 8470295,
+      "page_url": "https://www.pexels.com/video/a-mechanic-cutting-metal-parts-with-a-grinder-8470295/",
+      "user": "Anastasia  Shuraeva"
+    },
+    "vid-b6c7071c": {
+      "query": "molten steel",
+      "provider": "pexels",
+      "stock_id": 5121751,
+      "page_url": "https://www.pexels.com/video/flowing-molten-steel-5121751/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-f0f6088b": {
+      "query": "steel warehouse",
+      "provider": "pexels",
+      "stock_id": 33893602,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-large-warehouse-construction-site-33893602/",
+      "user": "David Pickup |  Advertising & Marketing  🇬🇧"
+    },
+    "vid-c7aa23d6": {
+      "query": "industrial furnace",
+      "provider": "pexels",
+      "stock_id": 35069292,
+      "page_url": "https://www.pexels.com/video/furnace-fire-in-industrial-setting-35069292/",
+      "user": "Diego Castro Calderon"
+    },
+    "vid-3cb01683": {
+      "query": "scrap metal",
+      "provider": "pexels",
+      "stock_id": 31025289,
+      "page_url": "https://www.pexels.com/video/close-up-of-industrial-metal-scraps-31025289/",
+      "user": "K"
+    },
+    "vid-320dd79b": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb109642",
+      "page_url": "https://pixabay.com/videos/id-109642/",
+      "user": "mickhenson"
+    },
+    "vid-a78a04c8": {
+      "query": "factory chimney",
+      "provider": "pixabay",
+      "stock_id": "pb199788",
+      "page_url": "https://pixabay.com/videos/id-199788/",
+      "user": "Kaffeesüchtig"
+    },
+    "vid-0496a359": {
+      "query": "smartphone news",
+      "provider": "pexels",
+      "stock_id": 6186015,
+      "page_url": "https://www.pexels.com/video/close-up-of-hands-holding-a-smartphone-6186015/",
+      "user": "K"
+    },
+    "vid-07f46c86": {
+      "query": "hydrogen tank",
+      "provider": "pexels",
+      "stock_id": 33682118,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-industrial-oil-storage-facility-33682118/",
+      "user": "Toàn BDS"
+    },
+    "vid-83caf9bc": {
+      "query": "coins",
+      "provider": "pexels",
+      "stock_id": 7118320,
+      "page_url": "https://www.pexels.com/video/kid-putting-the-coins-to-the-glass-jar-7118320/",
+      "user": "cottonbro studio"
+    },
+    "vid-9068d111": {
+      "query": "hydrogen",
+      "provider": "pixabay",
+      "stock_id": "pb18573",
+      "page_url": "https://pixabay.com/videos/id-18573/",
+      "user": "SciFirst"
+    },
+    "vid-3f3a11f1": {
+      "query": "wind turbines",
+      "provider": "pexels",
+      "stock_id": 33615209,
+      "page_url": "https://www.pexels.com/video/scenic-wind-farm-at-sunset-in-open-field-33615209/",
+      "user": "Adis Resic"
+    },
+    "vid-36a1bbbb": {
+      "query": "yen",
+      "provider": "pexels",
+      "stock_id": 8479054,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-person-computing-8479054/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-ec767fda": {
+      "query": "hourglass",
+      "provider": "pexels",
+      "stock_id": 37127709,
+      "page_url": "https://www.pexels.com/video/elegant-hourglass-with-flowing-sand-outdoors-37127709/",
+      "user": "Dominiquemel16 Ramos"
+    },
+    "vid-bdfa28eb": {
+      "query": "mining truck",
+      "provider": "pixabay",
+      "stock_id": "pb384405",
+      "page_url": "https://pixabay.com/videos/id-384405/",
+      "user": "adzr"
+    },
+    "vid-c01615d9": {
+      "query": "blast furnace",
+      "provider": "pixabay",
+      "stock_id": "pb337950",
+      "page_url": "https://pixabay.com/videos/id-337950/",
+      "user": "TPMotion"
+    },
+    "vid-684d667c": {
+      "query": "cnc machining",
+      "provider": "pexels",
+      "stock_id": 8926577,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-machine-drilling-holes-on-metal-8926577/",
+      "user": "Daniel Smyth"
+    },
+    "vid-dbe553c6": {
+      "query": "steel plate",
+      "provider": "pexels",
+      "stock_id": 30455960,
+      "page_url": "https://www.pexels.com/video/precision-laser-cutting-in-industrial-workshop-30455960/",
+      "user": "Cemrecan Yurtman"
+    },
+    "vid-6fcbbd28": {
+      "query": "steel warehouse",
+      "provider": "pexels",
+      "stock_id": 15556126,
+      "page_url": "https://www.pexels.com/video/heavy-duty-crane-15556126/",
+      "user": "African  Creator"
+    },
+    "vid-5908af35": {
+      "query": "steel coils",
+      "provider": "pexels",
+      "stock_id": 35514943,
+      "page_url": "https://www.pexels.com/video/industrial-workshop-with-workers-and-equipment-35514943/",
+      "user": "The Vanity Photography  Co."
+    },
+    "vid-c6483943": {
+      "query": "steel plate",
+      "provider": "pexels",
+      "stock_id": 7622783,
+      "page_url": "https://www.pexels.com/video/a-cnc-router-cutting-a-metal-sheet-7622783/",
+      "user": "gusat silviu"
+    },
+    "vid-d7379b03": {
+      "query": "japan river",
+      "provider": "pexels",
+      "stock_id": 6822420,
+      "page_url": "https://www.pexels.com/video/aerial-footage-of-a-city-6822420/",
+      "user": "Hide"
+    },
+    "vid-40a25c9a": {
+      "query": "workshop",
+      "provider": "pexels",
+      "stock_id": 7520877,
+      "page_url": "https://www.pexels.com/video/tools-used-in-glass-making-7520877/",
+      "user": "cottonbro studio"
+    },
+    "vid-fb2cf1f3": {
+      "query": "tokyo government",
+      "provider": "pexels",
+      "stock_id": 17956563,
+      "page_url": "https://www.pexels.com/video/a-city-skyline-with-a-river-and-buildings-in-the-background-17956563/",
+      "user": "Rin Gakusho"
+    },
+    "vid-ce2be466": {
+      "query": "container port",
+      "provider": "pexels",
+      "stock_id": 30281175,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-busy-shipping-port-terminal-30281175/",
+      "user": "Toàn BDS"
+    },
+    "vid-b8d3a380": {
+      "query": "car factory",
+      "provider": "pexels",
+      "stock_id": 4468754,
+      "page_url": "https://www.pexels.com/video/pedestal-shot-of-a-car-manufacturing-facility-4468754/",
+      "user": "Engin Altundağ"
+    },
+    "vid-42371e51": {
+      "query": "highway japan",
+      "provider": "pexels",
+      "stock_id": 29215133,
+      "page_url": "https://www.pexels.com/video/night-traffic-in-urban-japanese-street-29215133/",
+      "user": "Huu Huynh"
+    },
+    "vid-94e8d23e": {
+      "query": "container port",
+      "provider": "pexels",
+      "stock_id": 35907902,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-busy-shipping-port-at-dusk-35907902/",
+      "user": "willy one"
+    },
+    "vid-f389b227": {
+      "query": "construction crane",
+      "provider": "pexels",
+      "stock_id": 27197747,
+      "page_url": "https://www.pexels.com/video/timelapse-27197747/",
+      "user": "Rushikesh Shinde"
+    },
+    "vid-8c678b7d": {
+      "query": "factory chimney",
+      "provider": "pixabay",
+      "stock_id": "pb262186",
+      "page_url": "https://pixabay.com/videos/id-262186/",
+      "user": "Kost9n4"
+    },
+    "vid-277700e8": {
+      "query": "blast furnace",
+      "provider": "pexels",
+      "stock_id": 34823534,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-sloss-furnaces-birmingham-at-sunset-34823534/",
+      "user": "K"
+    },
+    "vid-29bbf62e": {
+      "query": "iron ore",
+      "provider": "pexels",
+      "stock_id": 31046312,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-open-pit-mine-with-turquoise-water-31046312/",
+      "user": "Vikash Singh"
+    },
+    "vid-75648587": {
+      "query": "coins",
+      "provider": "pexels",
+      "stock_id": 7429357,
+      "page_url": "https://www.pexels.com/video/world-map-made-with-coins-7429357/",
+      "user": "Monstera Production"
+    },
+    "vid-203597fd": {
+      "query": "grinding sparks",
+      "provider": "pixabay",
+      "stock_id": "pb95462",
+      "page_url": "https://pixabay.com/videos/id-95462/",
+      "user": "Fronbondi_Skegs"
+    },
+    "vid-72a85730": {
+      "query": "lathe",
+      "provider": "pexels",
+      "stock_id": 9737949,
+      "page_url": "https://www.pexels.com/video/man-using-machinery-in-factory-9737949/",
+      "user": "K"
+    },
+    "vid-fcbf0811": {
+      "query": "sunrise factory",
+      "provider": "pexels",
+      "stock_id": 5470456,
+      "page_url": "https://www.pexels.com/video/industrial-plant-emitting-smoke-5470456/",
+      "user": "Tom Fisk"
+    },
+    "vid-08f0214b": {
+      "query": "wind turbines",
+      "provider": "pixabay",
+      "stock_id": "pb215988",
+      "page_url": "https://pixabay.com/videos/id-215988/",
+      "user": "Kaffeesüchtig"
+    },
+    "vid-1da791e3": {
+      "query": "mining truck",
+      "provider": "pexels",
+      "stock_id": 31046310,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-coal-mining-operations-31046310/",
+      "user": "Vikash Singh"
+    },
+    "vid-f7195294": {
+      "query": "sunrise factory",
+      "provider": "pexels",
+      "stock_id": 16011629,
+      "page_url": "https://www.pexels.com/video/4k-factories-16011629/",
+      "user": "Matheus De Moraes Gugelmim"
+    },
+    "vid-f6587f91": {
+      "query": "cargo ship",
+      "provider": "pexels",
+      "stock_id": 40302723,
+      "page_url": "https://www.pexels.com/video/cargo-ship-navigating-ice-in-arctic-sunset-40302723/",
+      "user": "Sergei Starostin"
+    },
+    "vid-66926233": {
+      "query": "factory night",
+      "provider": "pixabay",
+      "stock_id": "pb330501",
+      "page_url": "https://pixabay.com/videos/id-330501/",
+      "user": "Solarselle77"
+    },
+    "vid-414bbf90": {
+      "query": "tunnel construction",
+      "provider": "pexels",
+      "stock_id": 14351734,
+      "page_url": "https://www.pexels.com/video/tunnels-under-construction-14351734/",
+      "user": "Sururi Ballıdağ Director"
+    },
+    "vid-559f97d5": {
+      "query": "sunrise factory",
+      "provider": "pexels",
+      "stock_id": 30528148,
+      "page_url": "https://www.pexels.com/video/industrial-power-plant-at-sunrise-30528148/",
+      "user": "Selim Karadayı"
+    },
+    "vid-1bb7c918": {
+      "query": "steel mill",
+      "provider": "pexels",
+      "stock_id": 35122647,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-industrial-ruins-in-ontario-35122647/",
+      "user": "Joerg Schlagheck"
+    },
+    "vid-45501ddc": {
+      "query": "cnc machining",
+      "provider": "pexels",
+      "stock_id": 9033891,
+      "page_url": "https://www.pexels.com/video/a-machine-is-cutting-metal-with-a-metal-cutting-tool-9033891/",
+      "user": "Daniel Smyth"
+    },
+    "vid-f903b1e0": {
+      "query": "gravel",
+      "provider": "pixabay",
+      "stock_id": "pb210271",
+      "page_url": "https://pixabay.com/videos/id-210271/",
+      "user": "Engin_Akyurt"
+    },
+    "vid-944b9964": {
+      "query": "industrial aerial",
+      "provider": "pexels",
+      "stock_id": 10015970,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-factory-and-town-10015970/",
+      "user": "Михайло Пожега"
+    },
+    "vid-d8c1bcf1": {
+      "query": "embers",
+      "provider": "pixabay",
+      "stock_id": "pb8625",
+      "page_url": "https://pixabay.com/videos/id-8625/",
+      "user": "KlausHausmann"
+    },
+    "vid-d795bcdc": {
+      "query": "wind turbines",
+      "provider": "pixabay",
+      "stock_id": "pb388840",
+      "page_url": "https://pixabay.com/videos/id-388840/",
+      "user": "Matthias_Groeneveld"
+    },
+    "vid-40d204f8": {
+      "query": "wind turbines",
+      "provider": "pexels",
+      "stock_id": 9790229,
+      "page_url": "https://www.pexels.com/video/wind-turbines-in-a-semi-desert-landscape-9790229/",
+      "user": "Kindel Media"
+    },
+    "vid-7c31fdc2": {
+      "query": "cnc machining",
+      "provider": "pexels",
+      "stock_id": 31575749,
+      "page_url": "https://www.pexels.com/video/precision-engineering-with-cnc-machine-in-workshop-31575749/",
+      "user": "Allan González"
+    }
+  }
+}

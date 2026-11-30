@@ -22,7 +22,7 @@ chapters:
       bignum: {value: '1,000', unit: トン超, label: 水素だけで作った還元鉄（累計）}
       prompt: Close-up of dark grey briquettes of direct reduced iron piled on a steel tray, metallic sheen, soft industrial light.
   - text: ただし、この鉄は石炭で作ったものではありません。鉄鉱石から酸素を奪うのに使ったのは、100パーセントの水素です。
-    visual: {type: video, stock: hydrogen tank, provider: pexels, pick: 2, prompt: 'Row of white cylindrical high-pressure gas storage tanks at an industrial site, clean bright daylight.'}
+    visual: {type: video, stock: hydrogen, provider: pexels, pick: 9, prompt: 'Aerial view of a gas plant with white cylindrical high-pressure tanks and a tall tower, clean bright daylight.'}
   - text: 日本の鉄のおよそ4分の3は、今も石炭で鉄鉱石から酸素を奪う[[高炉|こうろ]]で作られています。
     transition: flash
     visual: {type: video, stock: factory chimney, provider: pexels, pick: 6, prompt: A large blast furnace with tall red-and-white chimneys at a steelworks under a clear blue sky.}
@@ -97,13 +97,13 @@ chapters:
   - text: すぐ隣には、2024年12月から試験をしている、1回に10トンを溶かす電気の炉があります。
     visual: {type: video, stock: molten steel, provider: pexels, pick: 4, label: 試験電炉（イメージ）, prompt: Molten steel pouring from a furnace with bright sparks in a dark steel plant.}
   - text: 水素で作る鉄と、それを電気で溶かして[[鋼|はがね]]にする技術。その両方を、ひとつの場所で開発しようとしているのです。
-    visual: {type: video, stock: molten iron, provider: pexels, pick: 8, prompt: A stream of molten metal pouring with large showers of sparks in a dark foundry.}
+    visual: {type: video, stock: steel mill, provider: pexels, pick: 2, prompt: Aerial view of long factory halls and a water tower at an industrial site.}
   - text: 質の低い鉱石を、水素だけで鉄にする。私から見れば、普通に考えれば無謀な組み合わせです。
     visual: {type: video, stock: iron ore, provider: pexels, pick: 2, prompt: 'Crushed iron ore falling into a steel hopper seen from above, dusty industrial light.'}
   - text: 試作で、新しい材料の最初の1本が削れた日は、本当にうれしいものです。けれど私は、300時間止まらずに動いたという数字のほうに重みを感じます。
     visual: {type: video, stock: lathe, provider: pixabay, pick: 7, prompt: 'A metal lathe turning a steel shaft, cutting fluid and chips, close view in a small workshop.'}
   - text: 機械は、長く動かすほど、思ってもいなかった不具合が顔を出すからです。では、なぜ日本の鉄は、石炭から離れようとしているのでしょうか？
-    visual: {type: video, stock: lathe, provider: pexels, pick: 3, prompt: Close-up of a lathe tool post and spinning chuck in a quiet machine shop.}
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 1, prompt: 'A milling machine cutting pockets in a metal block, coolant and chips, close-up.'}
 - title: 石炭が背負う三つの役目
   scenes:
   - text: 石炭が背負う三つの役目。鉄鉱石は、鉄が酸素と結びついた石です。鉄を取り出すには、その酸素を何かに奪わせなければなりません。これを還元と言います。
@@ -224,7 +224,7 @@ chapters:
       - {label: 質の低い鉱石, value: 5, display: 約5倍}
       note: 出典：日本製鉄 GX説明会資料（2026年3月）
   - text: 水素で還元すると粉になりやすく、粉が詰まるとガスが通らなくなります。砂利の間なら風は抜けますが、砂になると抜けません。
-    visual: {type: video, stock: gravel, provider: pixabay, pick: 8, prompt: 'Close-up of rounded pebbles and coarse sand, shallow depth of field.'}
+    visual: {type: video, stock: gravel, provider: pixabay, pick: 7, prompt: 'Close-up of rounded pebbles and coarse sand, shallow depth of field.'}
   - text: 波崎の試験は、熱が足りなくなることと、鉱石が粉になること。この2つに手を打った、という発表でした。ただ、その中身は公表されていません。
     visual:
       type: photo
@@ -324,11 +324,11 @@ chapters:
   - text: 本物の還元炉は年250万トン級で、1時間にすると300トン近くを作ります。波崎の炉は、まだその数百分の1なのです。
     visual:
       type: video
-      stock: hydrogen
+      stock: industrial aerial
       provider: pexels
-      pick: 9
+      pick: 1
       bignum: {value: 数百分の1, label: 波崎の炉の大きさ（本物の還元炉と比べて）}
-      prompt: Aerial view of a large industrial plant with a tall tower and white storage tanks.
+      prompt: Aerial view of a large industrial complex spreading across a valley, hazy morning.
   - text: 階段を1段上がるたびに、別の問題が出てきます。私も、小さな部品で出せた精度が、大きな部品では出せなかったことがありました。
     visual: {type: video, stock: lathe, provider: pexels, pick: 7, prompt: 'A machinist''s hand adjusting a small lathe, close-up, shallow focus.'}
   - text: 熱で寸法が狂うのです。大きくするとは、新しいものを作り直すことに近いのです。では、水素で作った鉄は、どこで[[鋼|はがね]]になるのでしょうか？
@@ -388,12 +388,7 @@ chapters:
       label: 2014年 戸畑第4高炉の火入れ
       prompt: Rows of workers in helmets seen from behind at a ceremony inside a blast furnace cast house.
   - text: 会社は「これまでの高炉の火が改修後の高炉に受け継がれています」と説明していました。
-    visual:
-      type: photo
-      source: {url: 'https://www.nipponsteel.com/news/20140421_100_01.jpg', owner: 日本製鉄（当時 新日鐵住金）, basis: 公式プレスリリース画像（2014年）, credit: 写真：日本製鉄（新日鐵住金 2014年）}
-      frame: dark
-      label: 火を移す（2014年4月）
-      prompt: A gloved hand holding a long torch toward a furnace opening, dim industrial interior.
+    visual: {type: video, stock: embers, provider: pixabay, pick: 4, prompt: 'Glowing coals and a small flame kept alive in the dark, close-up.'}
   - text: その火は、2030年9月末をめどに消える見込みだと報じられています。高炉の休止で、社員およそ350人と、協力会社のおよそ800人の仕事に影響が出ると報じられています。
     visual:
       type: photo
@@ -693,7 +688,7 @@ chapters:
   - text: では、水素は石炭で作る鉄を過去のものにするのか。私の答えはこうです。2030年代のあいだは、まだ石炭の高炉と、天然ガスで作る還元鉄の時代が続きます。
     visual: {type: video, stock: sunrise factory, provider: pexels, pick: 4, prompt: An industrial chimney silhouetted against a sunset sky.}
   - text: けれど、水素が安く手に入る場所からは、石炭で作る鉄は少しずつ過去のものになっていくはずです。
-    visual: {type: video, stock: wind turbines, provider: pixabay, pick: 7, prompt: Aerial view of wind turbines and solar panels in green fields.}
+    visual: {type: video, stock: wind turbines, provider: pixabay, pick: 8, prompt: Aerial view of wind turbines and solar panels in green fields.}
   - text: 2040年頃に、質の低い鉱石を水素だけで還元する本物の炉が、毎日同じ品質で動けるようになれば、日本は上等な鉱石に頼らない道を手にします。
     visual: {type: photo, reuse: s097}
   - text: ただし、水素の値段の壁は残ります。つまずけば、水素の鉄は、上等な鉱石と安い水素を持つ国のものになるでしょう。
@@ -716,7 +711,7 @@ chapters:
   scenes:
   - text: さて、皆さんにお聞きします。鉄鉱石から酸素を抜くところは、水素の安い海外でやり、日本は溶かすだけにする。それでいいと思いますか。
     transition: flash
-    visual: {type: video, stock: cargo ship, provider: pexels, pick: 1, prompt: A cargo ship sailing at sunset.}
+    visual: {type: video, stock: wind turbines, provider: pexels, pick: 0, prompt: Wind turbines turning in a sunny desert landscape.}
   - text: それとも、高くても最初から最後まで日本でやるべきだと思いますか。海外か、日本か。一言でコメントに書いてください。
     visual:
       type: video
@@ -734,4 +729,4 @@ chapters:
   - text: 11兆円の計画は、どこまで来ているのでしょうか。次に取り上げてほしい日本の技術があれば、それもコメントで教えてください。
     visual: {type: video, stock: tunnel construction, provider: pexels, pick: 9, prompt: Aerial view of a tunnel portal construction site in green mountains.}
   - text: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
-    visual: {type: video, stock: sunrise factory, provider: pexels, pick: 8, prompt: A smokestack silhouetted at golden sunset over an industrial area.}
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 6, prompt: A machine vise and milling cutter working steel with coolant in a small Japanese machine shop.}
