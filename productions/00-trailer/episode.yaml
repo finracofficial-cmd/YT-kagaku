@@ -2,7 +2,7 @@
 # 本編はこの約10倍（21〜22分・約150〜160ショット）。構造は references/channel/STRUCTURE.md、
 # 画面の型は references/ship-engine/ANALYSIS.md（実写6割・写真2割・図1割、白フラッシュ12〜18回）。
 slug: 00-trailer
-title: 日本の技術を、町工場の目で…ニッポン技術の最前線へようこそ
+title: 日本の技術を、町工場の目で…町工場の目で見る 日本の新技術へようこそ
 next: 第1回（テーマは近日公開）
 
 chapters:
@@ -119,7 +119,7 @@ chapters:
           stock: engineer hands assembling battery cells factory
           prompt: Gloved hands of a worker assembling rows of battery cells on a clean factory line, cool white light.
           headline: {text: 電池か、半導体か, style: glitch}
-      - text: ニッポン技術の最前線でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+      - text: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
         transition: flash
         visual:
           type: photo

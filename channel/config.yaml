@@ -2,12 +2,12 @@
 # 人間向けの方針は CHANNEL.md、構造の正本は references/channel/STRUCTURE.md。【仮】はオーナーが確定させる。
 
 channel:
-  name: ニッポン技術の最前線          # 【仮】
+  name: 町工場の目で見る 日本の新技術   # 2026-11-30 決定
   narrator: 松本 健三                 # 【仮】架空のキャラクター
   narrator_reading: まつもと けんぞう
   narrator_profile: 東京・大田区の町工場で四十五年、旋盤で金属を削ってきた
   maxim: 一個うまく削るのは腕。千個そろえて削れて、はじめて技術だ。
-  outro_line: ニッポン技術の最前線でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+  outro_line: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
   handle: ""                          # 例: @nippon-gijutsu  （確定後に記入）
 
 video:
@@ -96,6 +96,6 @@ publish:
   category: 科学と技術
   language: ja
   chapters: false                     # 参考チャンネルは概要欄にチャプターを入れない。true で入れる
-  default_hashtags: ["#ニッポン技術の最前線"]   # 【仮】最後のハッシュタグはチャンネル名
+  default_hashtags: ["#町工場の目で見る日本の新技術"]   # 最後のハッシュタグはチャンネル名
   made_for_kids: false
   altered_content: true               # AIで実在の場所等を写実的に描く回は「はい」にする
