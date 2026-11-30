@@ -152,6 +152,41 @@ def clean(text: str) -> str:
     return text.strip()
 
 
+_DIGIT = ["", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"]
+_HUNDRED = {1: "ひゃく", 3: "さんびゃく", 6: "ろっぴゃく", 8: "はっぴゃく"}
+_THOUSAND = {1: "せん", 3: "さんぜん", 8: "はっせん"}
+_MONTH = {1: "いちがつ", 2: "にがつ", 3: "さんがつ", 4: "しがつ", 5: "ごがつ", 6: "ろくがつ", 7: "しちがつ", 8: "はちがつ",
+          9: "くがつ", 10: "じゅうがつ", 11: "じゅういちがつ", 12: "じゅうにがつ"}
+_DAY = {1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか", 7: "なのか", 8: "ようか", 9: "ここのか",
+        10: "とおか", 14: "じゅうよっか", 20: "はつか", 24: "にじゅうよっか"}
+
+
+def kana_number(n: int) -> str:
+    """0〜9999 の数を読みのひらがなにする（さんびゃく・ろっぴゃく・はっせん などの音の変化つき）。"""
+    if n == 0:
+        return "ぜろ"
+    th, hu, te, on = n // 1000, n // 100 % 10, n // 10 % 10, n % 10
+    out = _THOUSAND.get(th, _DIGIT[th] + "せん") if th else ""
+    out += _HUNDRED.get(hu, _DIGIT[hu] + "ひゃく") if hu else ""
+    out += ("" if te == 1 else _DIGIT[te]) + "じゅう" if te else ""
+    return out + _DIGIT[on]
+
+
+def _day_kana(d: int) -> str:
+    if d in _DAY:
+        return _DAY[d]
+    unit = {4: "よっか", 7: "しち", 9: "く"}.get(d % 10, _DIGIT[d % 10])
+    return ("" if d // 10 == 1 else _DIGIT[d // 10]) + "じゅう" + unit + ("" if d % 10 == 4 else "にち")
+
+
+def kana_dates(text: str) -> str:
+    """年・月・日を読みのひらがなにする（合成音声が「4日」を「よんにち」、「1901年」を数字の羅列で読むのを防ぐ）。"""
+    text = re.sub(r"(?<![\d,])(\d{4})年(度)?", lambda m: kana_number(int(m.group(1))) + ("ねんど" if m.group(2) else "ねん"), text)
+    text = re.sub(r"(?<![\d,])(1[0-2]|[1-9])月(?:([1-9]|[12]\d|3[01])日)?",
+                  lambda m: _MONTH[int(m.group(1))] + (_day_kana(int(m.group(2))) if m.group(2) else ""), text)
+    return text
+
+
 _LEXICON: dict | None = None
 
 
@@ -164,13 +199,16 @@ def lexicon() -> dict:
     return _LEXICON
 
 
-def spoken(text: str) -> str:
+def spoken(text: str, dates: bool = True) -> str:
+    """読み上げる文。[[表記|よみ]] と読み辞書を当て、dates=True なら年月日もひらがなにする。
+    字数の検査（scriptcheck / scriptstats）は参考チャンネルの字幕と同じ数え方にするため dates=False で数える。"""
     lex = lexicon()
+    conv = kana_dates if dates else (lambda t: t)
     if not lex:
-        return READING_RE.sub(lambda m: m.group(2), clean(text))
+        return conv(READING_RE.sub(lambda m: m.group(2), clean(text)))
     words = "|".join(re.escape(w) for w in sorted(lex, key=len, reverse=True))
     pat = re.compile(READING_RE.pattern + "|" + words)
-    return pat.sub(lambda m: m.group(2) if m.group(1) is not None else lex[m.group(0)], clean(text))
+    return conv(pat.sub(lambda m: m.group(2) if m.group(1) is not None else lex[m.group(0)], clean(text)))
 
 
 def displayed(text: str) -> str:
@@ -1821,7 +1859,7 @@ def cmd_scriptcheck(args):
         raise EpError(f"{p} がありません")
     secs = _sections(p)
     names = [n for n, _ in secs]
-    plain = {n: spoken(t) for n, t in secs}
+    plain = {n: spoken(t, dates=False) for n, t in secs}
     raw = {n: t for n, t in secs}
     full = "".join(plain.values())
     total = len(re.sub(r"\s", "", full))
@@ -2099,7 +2137,7 @@ def cmd_scriptstats(args):
     total, rows, cur, buf = 0, [], "（前置き）", []
     def flush():
         nonlocal total
-        n = len(re.sub(r"\s", "", spoken("".join(buf))))
+        n = len(re.sub(r"\s", "", spoken("".join(buf), dates=False)))
         if n:
             rows.append((cur, n)); total += n
     for line in p.read_text(encoding="utf-8").splitlines():

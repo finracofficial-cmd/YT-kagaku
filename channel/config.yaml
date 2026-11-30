@@ -19,7 +19,7 @@ video:
   outro_seconds: 8                    # 最後のエンドカード（YouTube の終了画面を重ねる時間）
   target_chars: [7200, 7900]          # 台本全体の字数（参考チャンネルは約7,400〜7,700字で21〜22分）
   scene_chars: [35, 110]              # 1シーン（=1枚の絵）あたりの字数
-  chars_per_second: 5.8               # 読み上げ速度の見積もり。最初の音声ビルド後に実測値で更新する
+  chars_per_second: 6.1               # 読み上げ速度の見積もり。最初の音声ビルド後に実測値で更新する
 
 voice:
   # elevenlabs = ElevenLabs API（ELEVENLABS_API_KEY）で章ごとに読み上げ。文字単位のタイミングも返るので
@@ -30,7 +30,7 @@ voice:
     voice_id: ok4ERsdqy0XfV8XdOi3U    # Takashi - Calm Narrator（ボイスライブラリ・日本語で検証済み。2026-11-30 オーナーが決定）
     model_id: eleven_multilingual_v2  # 長いナレーションで安定。表情を強めたいなら eleven_v3
     output_format: mp3_44100_192
-    settings: {stability: 0.6, similarity_boost: 0.8, style: 0.05, use_speaker_boost: true, speed: 1.0}
+    settings: {stability: 0.6, similarity_boost: 0.8, style: 0.05, use_speaker_boost: true, speed: 0.9}   # 1.0 だと約6.8字/秒で速い（2026-11-30 試聴）
   # ---- 以下は provider: hypihub のときに使う
   # 声の基準（Voice Reference）。/yt-setup voice で作り、オーナーが試聴して採用したものを置く。
   reference: channel/voice/narrator.wav
