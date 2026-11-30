@@ -70,8 +70,13 @@ def _request(method: str, url: str, headers: dict, payload=None, timeout=300, re
             body = e.read().decode("utf-8", "replace")[:800]
             last = f"HTTP {e.code} {url.split('?')[0]}: {body}"
             if e.code in (429, 500, 502, 503, 504) and attempt < retries:
-                wait = float(e.headers.get("Retry-After") or 0) or min(60, 4 * 2 ** attempt)
-                time.sleep(wait)
+                try:
+                    wait = float(e.headers.get("Retry-After") or 0)
+                except ValueError:
+                    wait = 0
+                if wait > 60:   # 長い待ち（例: Wikimedia の 600 秒）は待たずに止める。後でもう一度実行すればよい
+                    raise GenError(f"{last[:200]}（混雑のため {int(wait // 60)} 分ほど待ってから、同じコマンドをもう一度実行してください）")
+                time.sleep(wait or min(60, 4 * 2 ** attempt))
                 continue
             raise GenError(last)
         except (urllib.error.URLError, TimeoutError) as e:
