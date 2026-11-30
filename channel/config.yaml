@@ -27,7 +27,7 @@ voice:
   # hypihub    = HypiHub 経由の Fish Audio 声クローン＋WhisperX（下の reference 等を使う）
   provider: elevenlabs
   elevenlabs:
-    voice_id: QBFMSBh1y6H4T4Eg1iJP    # 【仮】Yoshiyuki Fujisawa（落ち着いた低めの日本人男性）。試聴: channel/voice/previews/
+    voice_id: ok4ERsdqy0XfV8XdOi3U    # Takashi - Calm Narrator（ボイスライブラリ・日本語で検証済み。2026-11-30 オーナーが決定）
     model_id: eleven_multilingual_v2  # 長いナレーションで安定。表情を強めたいなら eleven_v3
     output_format: mp3_44100_192
     settings: {stability: 0.6, similarity_boost: 0.8, style: 0.05, use_speaker_boost: true, speed: 1.0}

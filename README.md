@@ -92,7 +92,7 @@ HypiHub 経由（Fish Audio・Nano Banana・WhisperX）に切り替えること�
 
 `channel/voice/previews/` に ElevenLabs の日本語の声の試聴ファイルがあります（`python3 tools/ep.py voices` で取得。
 ボイスライブラリの年配の男性の候補は `channel/voice/previews/library/`）。
-選んだ声の ID（ファイル名の末尾）を `channel/config.yaml` の `voice.elevenlabs.voice_id` に書きます。既定は Yoshiyuki Fujisawa（【仮】）。
+選んだ声の ID（ファイル名の末尾）を `channel/config.yaml` の `voice.elevenlabs.voice_id` に書きます。決定済み：**Takashi - Calm Narrator**（`ok4ERsdqy0XfV8XdOi3U`。ボイスライブラリの声なので、別のアカウントで使うときは ElevenLabs の Voice Library で Takashi を「Add to my voices」してから）。
 
 ### 4. 確定させる【仮】の項目
 
