@@ -1972,7 +1972,7 @@ def cmd_pressphotos(args):
             continue
         if args.only and not any(k in low for k in args.only.split(",")):
             continue
-        owner = re.split(r"[\s「（(]", title, 1)[0]
+        owner = re.split(r"[\s「（(]", title, maxsplit=1)[0]
         kind = "報道" if any(k in low for k in NEWS_DOMAINS) else "公式・官公庁"
         srcs.append({"sid": sid, "url": url, "owner": owner, "kind": kind, "title": title[:80]})
     out = ROOT / "footage" / "press"
@@ -1998,21 +1998,25 @@ def cmd_pressphotos(args):
                     f.write_bytes(gen._request("GET", u, {}, raw=True, timeout=60))
                 with Image.open(f) as im:
                     w, h = im.size
+                    g = im.convert("L").resize((64, 64))
+                    white = sum(1 for v in g.getdata() if v > 235) / 4096
             except Exception:  # noqa: BLE001
                 f.unlink(missing_ok=True)
                 continue
-            if w < args.min_width or h < 300 or not (0.5 <= w / h <= 2.6):
-                continue
+            if w < args.min_width or h < 250 or not (0.5 <= w / h <= 2.6) or white > 0.45:
+                continue  # 小さすぎる・極端な形・白地のロゴや図（図は自前のカードで作る）
             found.append(dict(src, img=u, file=rel(f, ROOT), w=w, h=h))
             n += 1
             if n >= 8:
                 break
         print(f"  {src['sid']:6s} {src['kind']:6s} {n}枚  {src['url'][:80]}")
-    sheet = _contact_sheet([(ROOT / x["file"], f"#{i} {x['sid']} {x['w']}x{x['h']}") for i, x in enumerate(found)],
+    sheet = _contact_sheet([(ROOT / x["file"], f"#{i} {x['sid']} {x['w']}x{x['h']}{' 小' if x['w'] < 1200 else ''}") for i, x in enumerate(found)],
                            d / "review" / "press-photos.jpg")
     lines = ["# 出典ページの写真（自動収集・候補）", "",
              "絵コンテで photo の `source:` に使う候補。**使う前に**：画像の権利者がページの持ち主と同じか（他社提供・共同通信などの",
-             "クレジットがないか）を確かめ、owner と basis を書く。報道の写真は提携の範囲か確認する。一覧画像: `review/press-photos.jpg`", "",
+             "クレジットがないか）を確かめ、owner と basis を書く。報道の写真は提携の範囲か確認する。テレビ局のロゴや字幕が入った画像は使わない。",
+             "幅1200px未満（一覧で「小」）は全画面だとぼやけるので `frame: blur`（枠つき）で使う。高解像度版は広報窓口・提携先に依頼できる。",
+             "一覧画像: `review/press-photos.jpg`", "",
              "| # | 出典 | 種類 | 権利者（推定） | 大きさ | 画像URL | ページ |", "|---|---|---|---|---|---|---|"]
     lines += [f"| {i} | {x['sid']} | {x['kind']} | {x['owner']} | {x['w']}x{x['h']} | {x['img']} | {x['url']} |" for i, x in enumerate(found)]
     lines += ["", "episode.yaml の書き方（例）:", "```yaml",
@@ -2192,7 +2196,7 @@ def main():
     p.add_argument("--official", help="公式とみなすチャンネル名の一部（カンマ区切り）"); p.set_defaults(f=cmd_ytsearch)
     p = sub.add_parser("stocksearch"); p.add_argument("query"); p.add_argument("--n", type=int, default=10); p.set_defaults(f=cmd_stocksearch)
     p = sub.add_parser("pressphotos"); p.add_argument("slug"); p.add_argument("--only", help="URLに含まれる文字で絞る（カンマ区切り）")
-    p.add_argument("--max-pages", type=int, default=60); p.add_argument("--min-width", type=int, default=800); p.set_defaults(f=cmd_pressphotos)
+    p.add_argument("--max-pages", type=int, default=60); p.add_argument("--min-width", type=int, default=500); p.set_defaults(f=cmd_pressphotos)
     p = sub.add_parser("commons"); p.add_argument("query"); p.add_argument("--kind", choices=["photo", "video", "all"], default="all")
     p.add_argument("--n", type=int, default=20); p.set_defaults(f=cmd_commons)
     p = sub.add_parser("wait"); p.add_argument("slug"); p.add_argument("build", nargs="?"); p.set_defaults(f=cmd_wait)
