@@ -558,7 +558,9 @@ def write_placeholders(ep: Episode, skip: set = frozenset()) -> dict:
 
 # ------------------------------------------------------------------ SVML generation
 
-def motion_xml(xf: int) -> str:
+def motion_xml(xf: int, fps: int = 30) -> str:
+    """動きの型。フレーム数は 30fps で書いてあり、fps に合わせて縮める（--fast の 15fps で窓からはみ出さないように）。"""
+    k = fps / 30
     def m(mid, poses):
         inner = "\n".join(f'    <visual:Pose {p}/>' for p in poses)
         return f'  <visual:Motion id="{mid}">\n{inner}\n  </visual:Motion>'
@@ -570,14 +572,14 @@ def motion_xml(xf: int) -> str:
         m("pan-right", [f'at="start" scale="1.12" x="-60" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.12" x="-54" opacity="1"', 'at="end" scale="1.12" x="60" opacity="1"']),
         m("still", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1" opacity="1"', 'at="end" scale="1" opacity="1"']),
         m("card-in", [f'at="start" scale="1" opacity="0" easing="ease-out"', f'at="{fade}" scale="1.003" opacity="1"', 'at="end" scale="1.035" opacity="1"']),
-        m("inset-in", [f'at="start" scale="0.96" opacity="0" easing="ease-out"', f'at="{xf + 6}f" scale="1" opacity="1"', 'at="end" scale="1.06" opacity="1"']),
-        m("glitch-in", ['at="start" x="0" opacity="0"', 'at="2f" x="14" opacity="1"', 'at="4f" x="-12" opacity="0.4"',
-                        'at="6f" x="8" opacity="1"', 'at="8f" x="-4" opacity="0.7"', 'at="10f" x="0" opacity="1"', 'at="end" x="0" opacity="1"']),
-        m("pop-in", ['at="start" scale="0.88" opacity="0"', f'at="{xf + 4}f" scale="0.88" opacity="0" easing="ease-out"', f'at="{xf + 16}f" scale="1" opacity="1"', 'at="end" scale="1.02" opacity="1"']),
-        m("flash", ['at="start" opacity="0" easing="ease-out"', 'at="4f" opacity="1"', 'at="10f" opacity="1" easing="ease-in"', 'at="end" opacity="0"']),
-        m("inset-in2", ['at="start" scale="0.96" opacity="0"', f'at="{xf + 6}f" scale="0.96" opacity="0" easing="ease-out"', f'at="{xf + 14}f" scale="1" opacity="1"', 'at="end" scale="1.03" opacity="1"']),
-        m("slide-in", ['at="start" x="-90" opacity="0"', f'at="{xf + 6}f" x="-90" opacity="0" easing="ease-out"', f'at="{xf + 22}f" x="0" opacity="1"', 'at="end" x="0" opacity="1"']),
-        m("overlay-in", ['at="start" opacity="0"', f'at="{xf + 8}f" opacity="0" easing="ease-out"', f'at="{xf + 20}f" opacity="1"', 'at="end" opacity="1"']),
+        m("inset-in", [f'at="start" scale="0.96" opacity="0" easing="ease-out"', f'at="{xf + max(1, round(6 * k))}f" scale="1" opacity="1"', 'at="end" scale="1.06" opacity="1"']),
+        m("glitch-in", ['at="start" x="0" opacity="0"', f'at="{max(1, round(2 * k))}f" x="14" opacity="1"', f'at="{max(1, round(4 * k))}f" x="-12" opacity="0.4"',
+                        f'at="{max(1, round(6 * k))}f" x="8" opacity="1"', f'at="{max(1, round(8 * k))}f" x="-4" opacity="0.7"', f'at="{max(1, round(10 * k))}f" x="0" opacity="1"', 'at="end" x="0" opacity="1"']),
+        m("pop-in", ['at="start" scale="0.88" opacity="0"', f'at="{xf + max(1, round(4 * k))}f" scale="0.88" opacity="0" easing="ease-out"', f'at="{xf + max(1, round(16 * k))}f" scale="1" opacity="1"', 'at="end" scale="1.02" opacity="1"']),
+        m("flash", ['at="start" opacity="0" easing="ease-out"', f'at="{max(1, round(4 * k))}f" opacity="1"', f'at="{max(1, round(10 * k))}f" opacity="1" easing="ease-in"', 'at="end" opacity="0"']),
+        m("inset-in2", ['at="start" scale="0.96" opacity="0"', f'at="{xf + max(1, round(6 * k))}f" scale="0.96" opacity="0" easing="ease-out"', f'at="{xf + max(1, round(14 * k))}f" scale="1" opacity="1"', 'at="end" scale="1.03" opacity="1"']),
+        m("slide-in", ['at="start" x="-90" opacity="0"', f'at="{xf + max(1, round(6 * k))}f" x="-90" opacity="0" easing="ease-out"', f'at="{xf + max(1, round(22 * k))}f" x="0" opacity="1"', 'at="end" x="0" opacity="1"']),
+        m("overlay-in", ['at="start" opacity="0"', f'at="{xf + max(1, round(8 * k))}f" opacity="0" easing="ease-out"', f'at="{xf + max(1, round(20 * k))}f" opacity="1"', 'at="end" opacity="1"']),
     ])
 
 
@@ -782,7 +784,7 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     for cid in ep.cards:
         a(f'  <media:Image id="{cid}" src="../cards/{cid}.png"/>')
     a("")
-    a(motion_xml(xf))
+    a(motion_xml(xf, fps))
     a("")
     # Picture
     # 同じ Window を1つの Track に2回置けないので、重ねるものは役割ごとに別 Track にする
