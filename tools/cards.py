@@ -15,7 +15,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-CARD_VERSION = "3"  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
+CARD_VERSION = "4"  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
 
 THEME = {
     "navy": "#0c1f3d",
@@ -245,10 +245,12 @@ def card_bars(v, ctx):
     mx = max([_num(i.get("value")) for i in items] + [1e-9])
     n = max(len(items), 1)
     barw = min(250, int(1300 / n) - 70)
+    # 枠（1080-上下110）から見出し・数値・項目名・下余白を引いた高さ。単位の行があるとその分低くする（出典と重ならないように）
+    maxh = 430 if v.get("unit") else 490
     bars = []
     for idx, it in enumerate(items):
         val = _num(it.get("value"))
-        hpx = max(8, int(560 * val / mx))
+        hpx = max(8, int(maxh * val / mx))
         is_hi = (hi is None and idx == n - 1) or (hi is not None and idx == hi)
         color = THEME["gold"] if is_hi else THEME["grey_bar"]
         disp = it.get("display", it.get("value", ""))
@@ -269,15 +271,24 @@ def card_bars(v, ctx):
     return _doc("light", inner, ctx, css, foot=v.get("note", ""))
 
 
+def _fit_px(text, width_px: int, max_px: int, min_px: int) -> int:
+    """全角1・半角0.6として、text が width_px に1行で収まる文字の大きさ（max_px〜min_px）。"""
+    em = sum(0.6 if ord(c) < 0x2000 else 1.0 for c in str(text or "")) or 1
+    return max(min_px, min(max_px, int(width_px / em)))
+
+
 def card_compare(v, ctx):
     def col(side, head_bg, head_fg):
         d = v.get(side) or {}
         lis = "".join(f"<li>{esc(i)}</li>" for i in d.get("items") or [])
-        return f'<div class="col"><div class="ch" style="background:{head_bg};color:{head_fg}">{esc(d.get("title",""))}</div><ul>{lis}</ul></div>'
+        t = d.get("title", "")
+        fs = _fit_px(t, 700, 68, 46)   # 見出しは1行に収める（「（2021 / 年〜）」のような折り返しを防ぐ）
+        return (f'<div class="col"><div class="ch" style="background:{head_bg};color:{head_fg};font-size:{fs}px">'
+                f'{esc(t)}</div><ul>{lis}</ul></div>')
     css = f"""
 .cols{{display:flex;gap:70px;margin-top:50px;flex:1;margin-bottom:40px}}
 .col{{flex:1;background:#fff;border:3px solid {THEME['ink']};border-radius:14px;overflow:hidden}}
-.ch{{font-weight:900;font-size:68px;text-align:center;padding:24px}}
+.ch{{font-weight:900;font-size:68px;text-align:center;padding:24px;line-break:strict;text-wrap:balance}}
 ul{{list-style:none;padding:40px 54px}}
 li{{font-weight:700;font-size:58px;line-height:1.4;margin-bottom:28px;padding-left:46px;position:relative}}
 li::before{{content:"";position:absolute;left:0;top:.45em;width:22px;height:22px;border-radius:50%;background:{THEME['ink']}}}
