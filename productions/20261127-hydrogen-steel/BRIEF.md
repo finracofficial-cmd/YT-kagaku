@@ -34,4 +34,5 @@
 - [x] 本編レンダリング（ep.py render）— 1080p30・22分53秒（41,216コマ）。6区間に分けて書き出し、音はサンプル単位でつないだ。字幕407枚（1行・Noto Sans JP 太字）を焼き込み、-14 LUFS。黒画面0・無音0
 - [ ] サムネイル（ep.py thumbnail）
 - [x] 概要欄確定（ep.py youtube）— description.txt 4,211字・tags.txt・captions.srt（YouTube 用字幕）・sources.md（権利台帳）。サムネはまだ
-- [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
+- [x] QA（/yt-qa）— -14.0 LUFS・黒画面0・無音0・全134シーン確認。review/CHECKLIST.md をオーナーへ。v1 を送付（2026-12-01）。図表の箱の語の途中の折り返しを cards v6 で直し、v2 を書き出し中
+- [ ] オーナー最終確認（視聴・権利・サムネの承認）→ 公開
