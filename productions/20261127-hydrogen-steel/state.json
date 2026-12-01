@@ -273,9 +273,30 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-01T08:54:15",
-      "status": "submitted",
+      "status": "complete",
       "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
-      "placeholder_voice": false
+      "placeholder_voice": false,
+      "finished": "2026-12-01T09:35:05.847Z"
+    },
+    {
+      "id": "bld_20261201T093519243Z_D006864266",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-01T09:35:26",
+      "status": "complete",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-01T10:09:03.905Z"
+    },
+    {
+      "id": "bld_20261201T100917280Z_81F24ECCB5",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-01T10:09:20",
+      "status": "complete",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-01T10:18:52.632Z"
     }
   ],
   "durations": {
@@ -1042,7 +1063,9 @@
     "ecd5a687": "bld_20261201T071012651Z_14DA94C133",
     "ae034c0d": "bld_20261201T074218944Z_0BC1E8EFEC",
     "88536e64": "bld_20261201T082102233Z_7F258AD277",
-    "de583a10": "bld_20261201T085410333Z_6F83FEC4C4"
+    "de583a10": "bld_20261201T085410333Z_6F83FEC4C4",
+    "0a67e9ad": "bld_20261201T093519243Z_D006864266",
+    "1dfde55c": "bld_20261201T100917280Z_81F24ECCB5"
   },
   "timeline": {
     "key": "b5eebdbc",
