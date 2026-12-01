@@ -30,8 +30,8 @@
 - [x] 画像（ep.py gen images）— AI写真2枚（s016 しくみ図・s097 将来の炉）。文字・ロゴなし
 - [x] Wikimedia Commons の15枚 → upload.wikimedia.org がこの環境から 429（待っても解除されない）ため差し替え：
   公式写真の使い回し3（s046 波崎・s077 ミドレックス・s079 戸畑）、Pexels 12（場所を特定するラベルは外した）
-- [x] 字幕（焼き込み・436枚）と BGM の音量（ナレーション −26dB）— オーナーの指示（下書きの「シャー」は仮音声のノイズが原因だった）
-- [ ] 本編レンダリング（ep.py build final）
+- [x] 字幕（焼き込み・407枚・1行）と BGM の音量（ナレーション −26dB）— オーナーの指示（下書きの「シャー」は仮音声のノイズが原因だった）
+- [x] 本編レンダリング（ep.py render）— 1080p30・22分53秒（41,216コマ）。6区間に分けて書き出し、音はサンプル単位でつないだ。字幕407枚（1行・Noto Sans JP 太字）を焼き込み、-14 LUFS。黒画面0・無音0
 - [ ] サムネイル（ep.py thumbnail）
-- [ ] 概要欄確定（ep.py youtube）
+- [x] 概要欄確定（ep.py youtube）— description.txt 4,211字・tags.txt・captions.srt（YouTube 用字幕）・sources.md（権利台帳）。サムネはまだ
 - [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
