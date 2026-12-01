@@ -45,7 +45,9 @@ argument-hint: "<slug> [animatic|voice|images|videos|final|thumb|all]"
 ## 4. 本編（ローカル・無料）
 
 1. 冒頭90秒のプレビュー：`python3 tools/ep.py build $0 preview --range 0:90` → `python3 tools/ep.py wait $0`。
-2. 全編：`python3 tools/ep.py build $0 final` → `python3 tools/ep.py wait $0`（1080p・30fps の22分で数時間。Bash の run_in_background で）。
+2. 全編：`python3 tools/ep.py render $0`（1080p・30fps の22分で3〜4時間。Bash の run_in_background で）。
+   章の切れ目で約4分ずつに区切って書き出し、最後につなぐ。終わった区間は build/parts/ に残るので、
+   コンテナの再起動や2時間の打ち切りで止まっても、同じコマンドをもう一度実行すれば続きから進む。
    完了すると、字幕を焼き込み（config の subtitles.enabled）、音量を -14 LUFS にそろえて `output/$0.mp4` に書き出す。
    字幕は ElevenLabs の文字タイミングから作る（`youtube/captions.srt` も出る）。字幕だけ直すときは本編を作り直さず
    `python3 tools/ep.py subs $0 --burn`（十数分）。BGM はナレーションの実測音量から `audio.bgm_below_voice_db` だけ下げる。

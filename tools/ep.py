@@ -23,6 +23,7 @@
     python3 tools/ep.py thumbnail <slug>             サムネイル（youtube/thumbnail.png）を合成
     python3 tools/ep.py youtube <slug>               概要欄（チャプター入り）・タグ・字幕用テキストを書き出す
     python3 tools/ep.py qa <slug>                    完成動画の検査（尺・音量・黒画面・コマ一覧）
+    python3 tools/ep.py render <slug> [--minutes 4]   本編を章の切れ目で区切って書き出し→つなぐ→字幕・音量（止まっても続きから）
     python3 tools/ep.py subs <slug> [--burn]         字幕（ASS・SRT）を作る。--burn で書き出し済みの本編に焼き込み直す（再レンダリング不要）
     python3 tools/ep.py status <slug>                この回の進捗
     python3 tools/ep.py voices [--all]               ElevenLabs の声の一覧と日本語の声の試聴ファイル（無料）
@@ -891,8 +892,9 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     a('  <html:Video id="final" composition={main.composition} timeline={program.timeline}/>')
     if preview:
         s0, s1 = preview
+        end = f' end-frame-exclusive="{int(round(s1 * fps))}"' if s1 is not None else ""
         a(f'  <html:Video id="preview" composition={{main.composition}} timeline={{program.timeline}} '
-          f'start-frame="{int(s0 * fps)}" end-frame-exclusive="{int(s1 * fps)}"/>')
+          f'start-frame="{int(round(s0 * fps))}"{end}/>')
     a("</svml>")
     return "\n".join(L) + "\n"
 
@@ -1278,6 +1280,75 @@ def cmd_build(args):
     comp = compile_episode(args.slug, args.stage, preview=preview)
     print(f"compile: {rel(comp['author'], ROOT)} / {rel(comp['run'], ROOT)}（timing={comp['timing']}・カード {comp['cards']}枚）")
     submit(args.slug, comp, args.stage, args.yes)
+
+
+def part_ranges(slug: str, max_secs: float) -> list:
+    """本編を章の切れ目（章と章の間の無音の真ん中）で区切った書き出し区間（フレーム）。最後の区間は終わりまで（None）。"""
+    cfg = load_config()
+    ep = Episode(slug, cfg)
+    fps = ep.fps
+    cuts, last = [0], 0.0
+    for t, ch in chapter_starts(slug)[1:]:
+        cut = t - ep.gap / 2
+        if cut - last >= max_secs * 0.6 and cut - last >= max_secs - 30:
+            cuts.append(int(round(cut * fps)))
+            last = cut
+    return [(a, b) for a, b in zip(cuts, cuts[1:] + [None])]
+
+
+def cmd_render(args):
+    """本編（1080p）を区間ごとに書き出してつなぎ、字幕の焼き込みと音量そろえをする。
+    終わった区間は build/parts/ に残るので、止まっても同じコマンドで続きから進む（コンテナの再起動に強い）。"""
+    slug = args.slug
+    d = ep_dir(slug)
+    fps = Episode(slug, load_config()).fps
+    parts = part_ranges(slug, args.minutes * 60)
+    pdir = d / "build" / "parts"
+    pdir.mkdir(parents=True, exist_ok=True)
+    files = []
+    for k, (f0, f1) in enumerate(parts, 1):
+        comp = compile_episode(slug, "preview", preview=(f0 / fps, None if f1 is None else f1 / fps))
+        body = re.sub(r'\n  <html:Video id="preview"[^\n]*', "", comp["author"].read_text(encoding="utf-8"))
+        key = h8(body, f0, f1)
+        out = pdir / f"part{k:02d}-{key}.mp4"
+        files.append(out)
+        span = f"{f0 / fps / 60:.1f}〜{'終わり' if f1 is None else f'{f1 / fps / 60:.1f}'}分"
+        if out.exists():
+            print(f"区間 {k}/{len(parts)}（{span}）: 書き出し済み")
+            continue
+        state = load_state(slug)
+        bid = (state.get("parts") or {}).get(key)
+        if bid:
+            info, _ = hypit_json(["inspect", bid], check=False)
+            if ((info or {}).get("build") or {}).get("outcome") in ("failed", "cancelled") or not info:
+                bid = None
+        if not bid:
+            bid = submit(slug, comp, "part", yes=False)
+            state = load_state(slug)
+            state.setdefault("parts", {})[key] = bid
+            save_state(slug, state)
+        print(f"区間 {k}/{len(parts)}（{span}）: Build {bid} を待っています…")
+        run(HYPIT + ["status", bid, "--watch"], check=False)
+        b = record_build(slug, bid)
+        if b.get("outcome") != "complete":
+            raise EpError(f"区間 {k} の Build が {b.get('outcome')} で終わりました（npm exec --no -- hypit logs {bid} --lines 80）")
+        tmp = out.with_suffix(".tmp.mp4")
+        run(HYPIT + ["get", bid, "--output", "preview.video", "--to", rel(tmp, ROOT)])
+        tmp.rename(out)
+        print(f"区間 {k}/{len(parts)}: {probe_duration(out):.1f}秒")
+    lst = pdir / "concat.txt"
+    lst.write_text("".join(f"file '{f.name}'\n" for f in files), encoding="utf-8")
+    raw = d / "build" / "final-parts.mp4"
+    run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(raw)])
+    final = d / "output" / f"{slug}.mp4"
+    state = load_state(slug)
+    state["final_raw"] = rel(raw, ROOT)
+    save_state(slug, state)
+    export_video(slug, raw, final)
+    state = load_state(slug)
+    state["final_video"] = rel(final, ROOT)
+    save_state(slug, state)
+    print(f"書き出し: {rel(final, ROOT)}（{probe_duration(final):.1f}秒）")
 
 
 def cmd_animatic(args):
@@ -2433,6 +2504,8 @@ def main():
     p = sub.add_parser("thumbnail"); p.add_argument("slug"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_thumbnail)
     p = sub.add_parser("youtube"); p.add_argument("slug"); p.set_defaults(f=cmd_youtube)
     p = sub.add_parser("qa"); p.add_argument("slug"); p.add_argument("--video"); p.set_defaults(f=cmd_qa)
+    p = sub.add_parser("render"); p.add_argument("slug"); p.add_argument("--minutes", type=float, default=4.0)
+    p.set_defaults(f=cmd_render)
     p = sub.add_parser("subs"); p.add_argument("slug"); p.add_argument("--burn", action="store_true")
     p.add_argument("--stage", default="final"); p.set_defaults(f=cmd_subs)
     p = sub.add_parser("status"); p.add_argument("slug"); p.set_defaults(f=cmd_status)
