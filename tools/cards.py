@@ -15,7 +15,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-CARD_VERSION = "4"
+CARD_VERSION = "6"
 SAFE_BOTTOM = 0     # 焼き込み字幕のために画面下に空ける高さ（px）。ep.py が config の subtitles から設定する  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
 
 THEME = {
@@ -64,11 +64,18 @@ body{font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased}
 .h::before{content:"";width:14px;height:64px;background:%(gold)s;border-radius:3px;flex:none}
 .foot{position:absolute;left:150px;right:150px;bottom:%(fb)dpx;font-size:28px;display:flex;justify-content:space-between;opacity:.7}
 .t,.q,.h,li,.tx,.n,.v,.hl,.cm{text-wrap:balance;line-break:strict}
+body{word-break:auto-phrase}   /* 日本語は文節で折り返す（「技／術」「補／助」のような語の途中で切らない） */
+.ck{display:inline-block}
 """
 
 
 def esc(s) -> str:
-    return html.escape("" if s is None else str(s))
+    """HTML に入れる文字。日本語の文に半角スペースがあれば、スペースで区切ったひとかたまりを折り返さない
+    （「君津の実証 2026年1月→2026年度」が「2026年／1月」で切れないように。長すぎるかたまりは中で折り返す）。"""
+    t = "" if s is None else str(s)
+    if " " in t.strip() and not t.isascii():
+        return " ".join(f'<span class="ck">{html.escape(c)}</span>' for c in t.split(" ") if c != "")
+    return html.escape(t)
 
 
 def _doc(body_class: str, inner: str, ctx: dict, extra_css: str = "", foot: str = "", transparent=False) -> str:
