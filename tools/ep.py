@@ -1488,7 +1488,7 @@ def export_video(slug: str, raw: Path, final: Path, placeholder: bool = False):
     final.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-loglevel", "error", "-stats", "-y", "-i", str(raw), "-vf", vf,
          "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+         "-af", loud_filter(raw), "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", str(final)])
 
 
@@ -1510,11 +1510,20 @@ def cmd_subs(args):
         print(f"書き出し: {rel(final, ROOT)}")
 
 
+def loud_filter(src: Path, target: float = -14.0) -> str:
+    """YouTube 向けに -14 LUFS へそろえる音声フィルタ。全体に一定の音量をかけ、ピークだけをリミッターで抑える。
+    （loudnorm の動的モードは、ナレーションの合間に BGM を持ち上げて「ふわっ」と大きくするので使わない）"""
+    i = lufs(src)
+    if i is None:
+        return "loudnorm=I=-14:TP=-1.5:LRA=11"
+    return f"volume={target - i:.2f}dB,alimiter=limit=0.84:level=false"
+
+
 def loudnorm(src: Path, dst: Path):
-    """YouTube 向けに音量をそろえる（-14 LUFS / -1.5 dBTP）。映像は再エンコードしない。"""
+    """YouTube 向けに音量をそろえる（-14 LUFS・ピーク -1.5 dB）。映像は再エンコードしない。"""
     dst.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(src), "-c:v", "copy", "-af",
-         "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+         loud_filter(src), "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", str(dst)])
 
 

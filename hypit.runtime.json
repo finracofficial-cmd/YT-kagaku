@@ -24,7 +24,7 @@
       "use": "@hypit/provider-html-local",
       "config": {
         "workers": "auto",
-        "processTimeoutMs": 21600000
+        "processTimeoutMs": 43200000
       }
     },
     "image.opencv.local": {
