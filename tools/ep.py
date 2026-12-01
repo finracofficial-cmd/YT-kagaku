@@ -44,6 +44,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import sys
 import textwrap
 from pathlib import Path
@@ -1307,7 +1308,7 @@ def part_ranges(slug: str, max_secs: float) -> list:
     ep = Episode(slug, cfg)
     fps = ep.fps
     cuts, last = [0], 0.0
-    for t, ch in chapter_starts(slug)[1:]:
+    for t, ch in chapter_starts(slug, exact=False)[1:]:
         cut = t - ep.gap / 2
         if cut - last >= max_secs * 0.6 and cut - last >= max_secs - 30:
             cuts.append(int(round(cut * fps)))
@@ -1342,6 +1343,16 @@ def cmd_render(args):
             info, _ = hypit_json(["inspect", bid], check=False)
             if ((info or {}).get("build") or {}).get("outcome") in ("failed", "cancelled") or not info:
                 bid = None
+        if not bid and f1 is None:
+            # 最後の区間は終わりのフレームが要る（Hypit は start-frame だけを受け付けない）。前の区間の Build から本編の長さを読む
+            tl = None
+            for pb in (load_state(slug).get("parts") or {}).values():
+                tl = record_timeline(slug, pb)
+                if tl:
+                    break
+            if not tl:
+                raise EpError("本編の長さ（フレーム）がわかりません。区間が1つだけの短い動画は ep.py build final を使ってください")
+            rng = (f0 / fps, tl["frames"] / fps)
         if not bid:
             comp = compile_episode(slug, "preview", preview=rng, keep=rng)   # 投入するのは区間の素材だけ読む版
             bid = submit(slug, comp, "part", yes=False)
@@ -1353,10 +1364,14 @@ def cmd_render(args):
         b = record_build(slug, bid)
         if b.get("outcome") != "complete":
             raise EpError(f"区間 {k} の Build が {b.get('outcome')} で終わりました（npm exec --no -- hypit logs {bid} --lines 80）")
+        record_timeline(slug, bid)
         tmp = out.with_suffix(".tmp.mp4")
         run(HYPIT + ["get", bid, "--output", "preview.video", "--to", rel(tmp, ROOT)])
         tmp.rename(out)
         print(f"区間 {k}/{len(parts)}: {probe_duration(out):.1f}秒")
+    for pb in (load_state(slug).get("parts") or {}).values():
+        if record_timeline(slug, pb):
+            break
     lst = pdir / "concat.txt"
     lst.write_text("".join(f"file '{f.name}'\n" for f in files), encoding="utf-8")
     # 映像はそのままつなぐ。音は区間ごとにほどいて映像と同じ長さ（サンプル単位）に切ってからつなぐ
@@ -1731,10 +1746,52 @@ def cmd_thumbnail(args):
     compose_thumbnail(args.slug)
 
 
-def chapter_starts(slug: str) -> list:
+def durations_key(slug: str, ep=None) -> str:
+    ep = ep or Episode(slug, load_config())
+    d = load_state(slug).get("durations", {})
+    return h8(json.dumps([d.get(c["vo"]) for c in ep.chapters]), ep.gap, ep.fps)
+
+
+def record_timeline(slug: str, bid: str) -> dict | None:
+    """完了した Build から、本編の長さ（フレーム）と各章の開始フレームを読んで state に残す。
+    音声の長さからの推定は1章あたり1フレームほどずれるので、字幕・チャプター・最後の区間の終わりはこちらを使う。"""
+    ep = Episode(slug, load_config())
+    key = durations_key(slug, ep)
+    state = load_state(slug)
+    if (state.get("timeline") or {}).get("key") == key:
+        return state["timeline"]
+    tmp = Path(tempfile.mkdtemp(prefix="tl-"))
+    try:
+        def value(name):
+            run(HYPIT + ["get", bid, "--output", name, "--to", str(tmp / name)], check=False, capture=True)
+            f = tmp / name / "value.json"
+            return json.loads(f.read_text(encoding="utf-8"))["value"] if f.exists() else None
+        tl = value("program.timeline")
+        starts = {}
+        for ch in ep.chapters:
+            w = value(f"program.{ch['seg']}")
+            if not w:
+                return None
+            starts[ch["seg"]] = w["span"]["startFrame"]
+        if not tl:
+            return None
+        info = {"key": key, "build": bid, "frames": tl["frameCount"], "fps": ep.fps, "starts": starts}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    state = load_state(slug)
+    state["timeline"] = info
+    save_state(slug, state)
+    return info
+
+
+def chapter_starts(slug: str, exact: bool = True) -> list:
+    """各章の開始秒。exact なら Hypit の実際の位置（record_timeline で記録済みのとき）、無ければ音声の長さからの推定。"""
     cfg = load_config()
     ep = Episode(slug, cfg)
     state = load_state(slug)
+    tl = state.get("timeline") or {}
+    if exact and tl.get("key") == durations_key(slug, ep) and all(c["seg"] in tl["starts"] for c in ep.chapters):
+        return [(tl["starts"][c["seg"]] / tl["fps"], c) for c in ep.chapters]
     t, out = 0.0, []
     for ch in ep.chapters:
         secs = state.get("durations", {}).get(ch["vo"])
