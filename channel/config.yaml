@@ -89,7 +89,8 @@ subtitles:
   font: Noto Sans JP                  # node_modules/@fontsource/noto-sans-jp の太字
   size: 54                            # 1080p での文字の大きさ（px）
   outline: 4                          # 黒いふち
-  max_line: 24                        # 1行の最大字数（2行まで）
+  max_line: 28                        # 1行の最大字数。字幕は1行だけ（2行にすると枠つき写真の白い枠に重なる）
+  max_cue: 22                         # 長い句はこの字数を目安に分ける（分けた後も max_line 以内＝1行）
   margin_bottom: 40                   # 画面の下端からの余白
   safe_bottom: 100                    # 字幕の帯の分、地名札・図表の出典などを上に上げる高さ
 

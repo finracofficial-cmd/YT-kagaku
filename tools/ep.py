@@ -1576,14 +1576,64 @@ def make_subtitles(slug: str) -> tuple[Path, Path, int] | None:
     return ass, srt, len(cues)
 
 
+def _rename_font(name: bytes, family: str, style: str) -> bytes:
+    """name 表の書体名（1・4・6・16・17）を family / style に書き換える。"""
+    import struct
+    fmt, cnt, so = struct.unpack(">HHH", name[:6])
+    if fmt != 0:
+        return name
+    new = {1: family, 2: style, 4: f"{family} {style}", 6: f"{family.replace(' ', '')}-{style}", 16: family, 17: style}
+    recs, store = [], b""
+    for i in range(cnt):
+        pid, eid, lid, nid, ln, off = struct.unpack(">HHHHHH", name[6 + 12 * i: 18 + 12 * i])
+        raw = name[so + off: so + off + ln]
+        if nid in new:
+            raw = new[nid].encode("utf-16-be" if pid in (0, 3) else "latin-1")
+        recs.append(struct.pack(">HHHHHH", pid, eid, lid, nid, len(raw), len(store)))
+        store += raw
+    return struct.pack(">HHH", 0, cnt, 6 + 12 * cnt) + b"".join(recs) + store
+
+
+def woff_to_sfnt(src: Path, dst: Path, rename: tuple[str, str] | None = None):
+    """WOFF（1.0）を OTF/TTF に戻す（標準ライブラリだけ）。libass は WOFF のままだと名前で選べず、
+    ほかの書体（中国語の WenQuanYi など）に置き換えてしまうため。"""
+    import struct
+    import zlib
+    b = src.read_bytes()
+    sig, flavor, _length, num = struct.unpack(">4sIIH", b[:14])
+    if sig != b"wOFF":
+        raise EpError(f"{src.name} は WOFF ではありません")
+    tables = []
+    for i in range(num):
+        tag, off, comp, orig, csum = struct.unpack(">4sIIII", b[44 + 20 * i: 64 + 20 * i])
+        data = b[off: off + comp]
+        if comp < orig:
+            data = zlib.decompress(data)
+        tables.append((tag, csum, data))
+    if rename:                           # 書体名を付け直す（@fontsource の太字は名前が「Noto Sans JP Thin」になっている）
+        tables = [(t, c, _rename_font(d, *rename) if t == b"name" else d) for t, c, d in tables]
+    tables.sort(key=lambda t: t[0])
+    es = max(k for k in range(16) if 2 ** k <= num)
+    sr = 16 * 2 ** es
+    head = struct.pack(">IHHHH", flavor, num, sr, es, num * 16 - sr)
+    off = 12 + 16 * num
+    recs, body = [], b""
+    for tag, csum, data in tables:
+        recs.append(struct.pack(">4sIII", tag, csum, off + len(body), len(data)))
+        body += data + b"\0" * (-len(data) % 4)
+    dst.write_bytes(head + b"".join(recs) + body)
+
+
 def subtitle_fonts() -> Path:
-    """libass に渡すフォントの置き場（Noto Sans JP 太字の WOFF。FreeType がそのまま読める）。"""
+    """libass に渡すフォントの置き場（Noto Sans JP 太字。@fontsource の WOFF を OTF に戻して置く）。"""
     fdir = ROOT / "build" / "fonts"
     fdir.mkdir(parents=True, exist_ok=True)
     src = ROOT / "node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff"
-    dst = fdir / src.name
+    dst = fdir / "NotoSansJP-Bold-japanese.otf"
+    for old in fdir.glob("*.woff"):
+        old.unlink()                     # WOFF が残っていると libass が先に読んで選び損ねる
     if src.exists() and not dst.exists():
-        shutil.copy2(src, dst)
+        woff_to_sfnt(src, dst, rename=("Noto Sans JP", "Bold"))
     return fdir
 
 

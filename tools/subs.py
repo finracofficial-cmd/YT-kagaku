@@ -3,7 +3,7 @@
 - 表示は台本の書き方（[[表記|よみ]] の表記、数字は算用数字）。時刻は読み上げた文字のタイミング。
 - 表示文と読み上げ文を「、。！？」で区切ると、区切りの数は同じになる（読み辞書や日付のかな化は句読点を変えない）。
   区切りごとに読み上げ側の文字位置へ対応させ、その文字の開始・終了時刻を使う。数が合わないときは字数の比で割り振る。
-- 1枚の字幕は1行（max_line 字）を基本に、長い句は2行まで。文末（。！？）では必ず区切る。
+- 1枚の字幕は1行（max_line 字）。長い句は max_cue 字を目安に分ける（それでも長いときだけ2行）。文末（。！？）では必ず区切る。
 """
 from __future__ import annotations
 
@@ -125,7 +125,7 @@ def chapter_cues(scenes: list[dict], displayed, align: dict, offset: float,
     cues, cur = [], None
     for d, a, b in units:
         for d2, a2, b2 in split_unit(d, a, b, max_cue):
-            if cur and not cur["d"].rstrip().endswith(tuple(END)) and len(_strip(cur["d"]) + _strip(d2)) <= max_line:
+            if cur and not cur["d"].rstrip().endswith(tuple(END)) and len(_strip(cur["d"] + d2)) <= max_line:
                 cur["d"] += d2
                 cur["b"] = b2
             else:
