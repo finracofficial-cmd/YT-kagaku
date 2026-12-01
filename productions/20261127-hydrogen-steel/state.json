@@ -203,6 +203,16 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-01T03:39:31",
+      "status": "complete",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-01T04:40:22.943Z"
+    },
+    {
+      "id": "bld_20261201T044035050Z_46DEC683A4",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-01T04:40:36",
       "status": "submitted",
       "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
       "placeholder_voice": false
@@ -965,6 +975,7 @@
   "parts": {
     "bb6e9d1b": "bld_20261201T014515982Z_1CBD39DDFD",
     "1d3a39ff": "bld_20261201T024019624Z_CB64863265",
-    "ea062e41": "bld_20261201T033927686Z_A0884BA3F1"
+    "ea062e41": "bld_20261201T033927686Z_A0884BA3F1",
+    "cb4f9c85": "bld_20261201T044035050Z_46DEC683A4"
   }
 }

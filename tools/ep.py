@@ -1359,8 +1359,19 @@ def cmd_render(args):
         print(f"区間 {k}/{len(parts)}: {probe_duration(out):.1f}秒")
     lst = pdir / "concat.txt"
     lst.write_text("".join(f"file '{f.name}'\n" for f in files), encoding="utf-8")
-    raw = d / "build" / "final-parts.mp4"
-    run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(raw)])
+    # 映像はそのままつなぐ。音は区間ごとにほどいて映像と同じ長さ（サンプル単位）に切ってからつなぐ
+    # （AAC のままつなぐと、各区間の末尾の詰め物で継ぎ目ごとに約20msの無音とずれが入る）
+    raw = d / "build" / "final-parts.mkv"
+    sr = 48000
+    ins, chains = [], []
+    for i, f in enumerate(files, 1):
+        ins += ["-i", str(f)]
+        n = int(round(probe_duration(f) * sr))
+        chains.append(f"[{i}:a]aresample={sr},atrim=end_sample={n},asetpts=N/SR/TB[a{i}]")
+    fc = ";".join(chains) + ";" + "".join(f"[a{i}]" for i in range(1, len(files) + 1)) + \
+        f"concat=n={len(files)}:v=0:a=1[a]"
+    run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst)] + ins +
+        ["-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "pcm_f32le", str(raw)])
     final = d / "output" / f"{slug}.mp4"
     state = load_state(slug)
     state["final_raw"] = rel(raw, ROOT)
