@@ -164,6 +164,16 @@
       "stage": "final",
       "paid_requests": 0,
       "submitted": "2026-12-01T00:04:08",
+      "status": "failed",
+      "run": "productions/20261127-hydrogen-steel/runs/final.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-01T00:45:09.780Z"
+    },
+    {
+      "id": "bld_20261201T004604332Z_88CF927E64",
+      "stage": "final",
+      "paid_requests": 0,
+      "submitted": "2026-12-01T00:46:10",
       "status": "submitted",
       "run": "productions/20261127-hydrogen-steel/runs/final.svrun",
       "placeholder_voice": false
