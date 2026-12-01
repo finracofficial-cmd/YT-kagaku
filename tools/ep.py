@@ -23,6 +23,7 @@
     python3 tools/ep.py thumbnail <slug>             サムネイル（youtube/thumbnail.png）を合成
     python3 tools/ep.py youtube <slug>               概要欄（チャプター入り）・タグ・字幕用テキストを書き出す
     python3 tools/ep.py qa <slug>                    完成動画の検査（尺・音量・黒画面・コマ一覧）
+    python3 tools/ep.py subs <slug> [--burn]         字幕（ASS・SRT）を作る。--burn で書き出し済みの本編に焼き込み直す（再レンダリング不要）
     python3 tools/ep.py status <slug>                この回の進捗
     python3 tools/ep.py voices [--all]               ElevenLabs の声の一覧と日本語の声の試聴ファイル（無料）
     python3 tools/ep.py voice-design [--n 3] [--yes] （HypiHub）ナレーターの声の候補をつくる（有料）
@@ -256,6 +257,8 @@ class Episode:
         self.dir = ep_dir(slug)
         self.data = load_episode(slug)
         self.dryrun = dryrun
+        sc = subtitle_cfg(cfg)
+        cards.SAFE_BOTTOM = int(sc["safe_bottom"]) if sc["enabled"] else 0   # 字幕の帯の分、カードの下端を上げる
         v = cfg["video"]
         self.fps = int(v["fps"])
         self.xfade = int(v["crossfade_frames"])
@@ -461,7 +464,7 @@ class Episode:
 
     def _card(self, ctype, params):
         cid = "card-" + h8(cards.CARD_VERSION, ctype, json.dumps(params, ensure_ascii=False, sort_keys=True),
-                           self.channel, json.dumps(cards.THEME, sort_keys=True))
+                           self.channel, json.dumps(cards.THEME, sort_keys=True), cards.SAFE_BOTTOM)
         self.cards[cid] = (ctype, params)
         return cid
 
@@ -546,11 +549,11 @@ def write_placeholders(ep: Episode, skip: set = frozenset()) -> dict:
     for ch in ep.chapters:
         if ch["vo"] in skip:
             continue
-        p = pdir / f"{ch['vo']}.wav"
+        p = pdir / f"{ch['vo']}-silent.wav"     # 無音（ノイズにすると書き出しの音量そろえで「シャー」と大きくなる）
         secs = max(1.0, round(ep.est_seconds(len(ch["speech"])) * ep.fps) / ep.fps)
         if not p.exists():
-            run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i",
-                 f"anoisesrc=color=pink:amplitude=0.004:duration={secs:.3f}", "-ar", "48000", "-ac", "1", str(p)])
+            run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono",
+                 "-t", f"{secs:.3f}", str(p)])
         files[ch["vo"]] = p
         ep.chapters[ch["index"] - 1]["placeholder_seconds"] = secs
     return files
@@ -870,7 +873,10 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     for ch in ep.chapters:
         a(f'    <audio:Clip id="a-{ch["seg"]}" source={{{ch["vom"]}.media}} during={{program.{ch["seg"]}}} gain="{cfg["audio"].get("voice_gain", 1.0)}"/>')
     if has_bgm:
-        a(f'    <audio:Clip id="a-bgm" source={{bgm-media.media}} during={{program.window}} gain="{cfg["audio"].get("bgm_gain", 0.04)}" fade-in="{fps}f" fade-out="{fps * 3}f">')
+        voices = [files[c["vo"]] for c in ep.chapters if c["vo"] in files and files[c["vo"]].parent.name == "voice"]
+        g = bgm_gain(cfg, bgm, voices)
+        a(f"    <!-- BGM gain {g}（ナレーションより {cfg['audio'].get('bgm_below_voice_db', '?')} dB 下） -->")
+        a(f'    <audio:Clip id="a-bgm" source={{bgm-media.media}} during={{program.window}} gain="{g}" fade-in="{fps}f" fade-out="{fps * 3}f">')
         a('      <audio:Map target-at="start" source-at="start" rate="1" wrap-from="start" wrap-until="end"/>')
         a("    </audio:Clip>")
     for s in flashes:
@@ -977,6 +983,40 @@ def ensure_bgm(cfg: dict) -> Path | None:
     return p
 
 
+def lufs(path: Path) -> float | None:
+    """ファイルの統合ラウドネス（LUFS）。結果は <file>.lufs に保存して再利用する（無料・ローカル）。"""
+    try:
+        st = path.stat()
+    except OSError:
+        return None
+    key = f"{st.st_size}:{int(st.st_mtime)}"
+    cache = path.with_name(path.name + ".lufs")
+    if cache.exists():
+        k, _, v = cache.read_text().partition(" ")
+        if k == key:
+            return float(v)
+    p = run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128", "-f", "null", "-"],
+            capture=True, check=False)
+    m = re.findall(r"I:\s+(-?[\d.]+) LUFS", p.stderr)
+    if not m:
+        return None
+    cache.write_text(f"{key} {m[-1]}")
+    return float(m[-1])
+
+
+def bgm_gain(cfg: dict, bgm: Path, voice_files: list) -> float:
+    """BGM の音量（倍率）。audio.bgm_below_voice_db があれば、ナレーションの音量からその dB だけ下げた大きさにそろえる。
+    無ければ audio.bgm_gain をそのまま使う。仮の声（無音）のときは -16 LUFS のナレーションを想定する。"""
+    au = cfg.get("audio") or {}
+    below = au.get("bgm_below_voice_db")
+    b = lufs(bgm) if below is not None else None
+    if b is None:
+        return float(au.get("bgm_gain", 0.04))
+    vs = [x for x in (lufs(f) for f in voice_files) if x is not None]
+    v = (sum(vs) / len(vs) if vs else -16.0) + 20 * math.log10(max(float(au.get("voice_gain", 1.0)), 1e-6))
+    return round(10 ** ((v - float(below) - b) / 20), 4)
+
+
 def media_for(slug: str, mid: str) -> Path | None:
     """生成済みの素材ファイル（media/voice|images|videos/<id>.*）を探す。"""
     sub = "voice" if mid.startswith("vo-") else "videos" if mid.startswith("vid-") else "images"
@@ -1032,6 +1072,8 @@ def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=Non
             if (mid.startswith("vo-") and ep.voice_provider == "elevenlabs") or \
                (mid.startswith("img-") and (ep.image_provider == "openai" or mid in ep.src_images)) or mid.startswith("vid-"):
                 files[mid] = f
+    state["placeholder_voice"] = any(c["vo"] in files and files[c["vo"]].parent.name == "placeholders" for c in ep.chapters)
+    save_state(slug, state)
     # 実ファイルの音声の長さ（未記録なら測る）
     for ch in ep.chapters:
         f = files.get(ch["vo"])
@@ -1222,7 +1264,8 @@ def submit(slug: str, comp: dict, stage: str, yes: bool):
     state = load_state(slug)
     state.setdefault("builds", []).append({"id": bid, "stage": stage, "paid_requests": paid,
                                             "submitted": dt.datetime.now().isoformat(timespec="seconds"),
-                                            "status": "submitted", "run": rel(run_path, ROOT)})
+                                            "status": "submitted", "run": rel(run_path, ROOT),
+                                            "placeholder_voice": bool(state.get("placeholder_voice"))})
     save_state(slug, state)
     print(f"Build {bid} を投入しました。完了待ち: python3 tools/ep.py wait {slug}")
     return bid
@@ -1375,13 +1418,96 @@ def wait_build(slug: str, bid: str | None):
         raw = d / "build" / f"{stage}-{bid[-6:]}.mp4"
         run(HYPIT + ["get", bid, "--output", out_name, "--to", rel(raw, ROOT)])
         final = d / "output" / (f"{slug}.mp4" if stage == "final" else f"{slug}-{stage}.mp4")
-        loudnorm(raw, final)
+        state = load_state(slug)
+        state[f"{stage}_raw"] = rel(raw, ROOT)
+        save_state(slug, state)
+        export_video(slug, raw, final, placeholder=bool(entry.get("placeholder_voice")))
         state = load_state(slug)
         state[f"{stage}_video"] = rel(final, ROOT)
         save_state(slug, state)
         print(f"書き出し: {rel(final, ROOT)}")
     elif stage == "thumb":
         compose_thumbnail(slug)
+
+
+def subtitle_cfg(cfg: dict) -> dict:
+    return dict({"enabled": False, "font": "Noto Sans JP", "size": 54, "outline": 4, "shadow": 1,
+                 "max_line": 24, "max_cue": 40, "margin_bottom": 40, "safe_bottom": 100}, **(cfg.get("subtitles") or {}))
+
+
+def make_subtitles(slug: str) -> tuple[Path, Path, int] | None:
+    """ElevenLabs の文字タイミング（media/voice/*.align.json）から字幕を作る。
+    build/subs.ass（焼き込み用）と youtube/captions.srt（YouTube の字幕ファイル用）。タイミングが無ければ None。"""
+    import subs
+    cfg = load_config()
+    sc = subtitle_cfg(cfg)
+    ep = Episode(slug, cfg)
+    cues = []
+    for t, ch in chapter_starts(slug):
+        al = align_for(slug, ch["vo"])
+        if not al:
+            return None
+        cues += subs.chapter_cues(ch["scenes"], displayed, al, t, int(sc["max_line"]), int(sc["max_cue"]))
+    cues = subs.finish(cues)
+    d = ep.dir
+    (d / "build").mkdir(parents=True, exist_ok=True)
+    (d / "youtube").mkdir(parents=True, exist_ok=True)
+    ass, srt = d / "build" / "subs.ass", d / "youtube" / "captions.srt"
+    subs.write_ass(cues, ass, sc, (cfg["video"]["width"], cfg["video"]["height"]))
+    subs.write_srt(cues, srt)
+    return ass, srt, len(cues)
+
+
+def subtitle_fonts() -> Path:
+    """libass に渡すフォントの置き場（Noto Sans JP 太字の WOFF。FreeType がそのまま読める）。"""
+    fdir = ROOT / "build" / "fonts"
+    fdir.mkdir(parents=True, exist_ok=True)
+    src = ROOT / "node_modules/@fontsource/noto-sans-jp/files/noto-sans-jp-japanese-700-normal.woff"
+    dst = fdir / src.name
+    if src.exists() and not dst.exists():
+        shutil.copy2(src, dst)
+    return fdir
+
+
+def export_video(slug: str, raw: Path, final: Path, placeholder: bool = False):
+    """Hypit の書き出しに、字幕の焼き込み（subtitles.enabled）と音量そろえ（-14 LUFS）をかけて output/ に置く。
+    仮の声（無音）の下書きでは音量をそろえない（BGM だけが持ち上がるため）。"""
+    cfg = load_config()
+    sc = subtitle_cfg(cfg)
+    made = make_subtitles(slug) if sc["enabled"] and not placeholder else None
+    if not made:
+        if placeholder:
+            final.parent.mkdir(parents=True, exist_ok=True)
+            run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw), "-c", "copy", "-movflags", "+faststart", str(final)])
+        else:
+            loudnorm(raw, final)
+        return
+    ass, srt, n = made
+    print(f"字幕 {n}枚を焼き込みます（{rel(srt, ROOT)} も書き出し）")
+    vf = f"subtitles=filename={ass}:fontsdir={subtitle_fonts()}"
+    final.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-loglevel", "error", "-stats", "-y", "-i", str(raw), "-vf", vf,
+         "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
+         "-movflags", "+faststart", str(final)])
+
+
+def cmd_subs(args):
+    """字幕を作り直す。--burn なら、記録してある書き出し（state の <stage>_raw）に焼き込み直す（本編の再レンダリング不要）。"""
+    made = make_subtitles(args.slug)
+    if not made:
+        raise EpError("ElevenLabs の文字タイミング（media/voice/*.align.json）がありません。先に gen voice を実行してください。")
+    ass, srt, n = made
+    print(f"字幕 {n}枚: {rel(ass, ROOT)} / {rel(srt, ROOT)}")
+    if args.burn:
+        state = load_state(args.slug)
+        raw = state.get(f"{args.stage}_raw")
+        if not raw or not (ROOT / raw).exists():
+            raise EpError(f"{args.stage} の書き出し（Hypit の出力）が記録されていません。先に build {args.stage} を実行してください。")
+        d = ep_dir(args.slug)
+        final = d / "output" / (f"{args.slug}.mp4" if args.stage == "final" else f"{args.slug}-{args.stage}.mp4")
+        export_video(args.slug, ROOT / raw, final)
+        print(f"書き出し: {rel(final, ROOT)}")
 
 
 def loudnorm(src: Path, dst: Path):
@@ -2298,6 +2424,8 @@ def main():
     p = sub.add_parser("thumbnail"); p.add_argument("slug"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_thumbnail)
     p = sub.add_parser("youtube"); p.add_argument("slug"); p.set_defaults(f=cmd_youtube)
     p = sub.add_parser("qa"); p.add_argument("slug"); p.add_argument("--video"); p.set_defaults(f=cmd_qa)
+    p = sub.add_parser("subs"); p.add_argument("slug"); p.add_argument("--burn", action="store_true")
+    p.add_argument("--stage", default="final"); p.set_defaults(f=cmd_subs)
     p = sub.add_parser("status"); p.add_argument("slug"); p.set_defaults(f=cmd_status)
     p = sub.add_parser("voices"); p.add_argument("--all", action="store_true"); p.set_defaults(f=cmd_voices)
     p = sub.add_parser("voice-design"); p.add_argument("--n", type=int, default=3); p.add_argument("--yes", action="store_true")

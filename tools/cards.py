@@ -15,7 +15,8 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
-CARD_VERSION = "4"  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
+CARD_VERSION = "4"
+SAFE_BOTTOM = 0     # 焼き込み字幕のために画面下に空ける高さ（px）。ep.py が config の subtitles から設定する  # デザインを変えたら上げる（カードのファイル名＝ハッシュが変わり、再書き出しされる）
 
 THEME = {
     "navy": "#0c1f3d",
@@ -57,11 +58,11 @@ body{font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased}
 .light{color:%(ink)s;background-color:%(light)s;background-image:
   linear-gradient(%(grid_light)s 1px,transparent 1px),linear-gradient(90deg,%(grid_light)s 1px,transparent 1px);
   background-size:64px 64px}
-.frame{position:absolute;inset:0;padding:110px 150px;display:flex;flex-direction:column}
+.frame{position:absolute;inset:0;padding:110px 150px %(pb)dpx;display:flex;flex-direction:column}
 .gold{color:%(gold)s}
 .h{font-weight:900;font-size:66px;letter-spacing:.04em;line-height:1.25;display:flex;align-items:center;gap:26px}
 .h::before{content:"";width:14px;height:64px;background:%(gold)s;border-radius:3px;flex:none}
-.foot{position:absolute;left:150px;right:150px;bottom:54px;font-size:28px;display:flex;justify-content:space-between;opacity:.7}
+.foot{position:absolute;left:150px;right:150px;bottom:%(fb)dpx;font-size:28px;display:flex;justify-content:space-between;opacity:.7}
 .t,.q,.h,li,.tx,.n,.v,.hl,.cm{text-wrap:balance;line-break:strict}
 """
 
@@ -72,7 +73,7 @@ def esc(s) -> str:
 
 def _doc(body_class: str, inner: str, ctx: dict, extra_css: str = "", foot: str = "", transparent=False) -> str:
     w, h = ctx.get("size", (1920, 1080))
-    css = BASE_CSS % dict(THEME, w=w, h=h)
+    css = BASE_CSS % dict(THEME, w=w, h=h, pb=110 + SAFE_BOTTOM, fb=54 + SAFE_BOTTOM)
     meta_t = '<meta name="capture-transparent" content="1">' if transparent else ""
     bg = "html,body{background:transparent!important}" if transparent else ""
     foot_html = "" if transparent or not foot else f'<div class="foot"><span>{esc(foot)}</span><span></span></div>'
@@ -230,7 +231,7 @@ def card_map(v, ctx):
 .n{{font-weight:900;font-size:120px;letter-spacing:.06em;line-height:1.15}}
 .rule{{width:180px;height:6px;background:{THEME['gold']};margin-top:36px;border-radius:3px}}
 svg{{height:960px;width:auto;flex:none}}
-.cr{{position:absolute;right:40px;bottom:22px;font-size:20px;color:{THEME['mist']};opacity:.6}}
+.cr{{position:absolute;right:40px;bottom:{22 + SAFE_BOTTOM}px;font-size:20px;color:{THEME['mist']};opacity:.6}}
 """
     inner = (f'<div class="txt"><div class="s">{esc(v.get("sub",""))}</div><div class="n">{esc(name)}</div><div class="rule"></div></div>'
              f'<svg viewBox="{m["viewBox"]}" xmlns="http://www.w3.org/2000/svg">{paths}</svg><div class="cr">{esc(MAP_CREDIT)}</div>')
@@ -246,7 +247,7 @@ def card_bars(v, ctx):
     n = max(len(items), 1)
     barw = min(250, int(1300 / n) - 70)
     # 枠（1080-上下110）から見出し・数値・項目名・下余白を引いた高さ。単位の行があるとその分低くする（出典と重ならないように）
-    maxh = 430 if v.get("unit") else 490
+    maxh = (430 if v.get("unit") else 490) - SAFE_BOTTOM
     bars = []
     for idx, it in enumerate(items):
         val = _num(it.get("value"))
@@ -329,7 +330,7 @@ def card_timeline(v, ctx):
 def card_label(v, ctx):
     """左下の地名札と、引き出し線つきのラベル（callouts: [{x, y, text}]、x/y は画面の%）。"""
     css = f"""
-.frame{{justify-content:flex-end;padding:0 0 90px 90px}}
+.frame{{justify-content:flex-end;padding:0 0 {90 + SAFE_BOTTOM}px 90px}}
 .lb{{align-self:flex-start;background:{THEME['band']};color:#fff;font-weight:700;font-size:42px;
   padding:14px 34px 14px 28px;border-left:10px solid {THEME['gold']};letter-spacing:.05em}}
 .co{{position:absolute;display:flex;align-items:center}}
@@ -444,7 +445,7 @@ li::before{{content:"";position:absolute;left:0;top:.45em;width:22px;height:22px
 
 def card_name(v, ctx):
     css = f"""
-.frame{{justify-content:flex-end;padding:0 0 110px 0}}
+.frame{{justify-content:flex-end;padding:0 0 {110 + SAFE_BOTTOM}px 0}}
 .nm{{align-self:flex-start;background:{THEME['band']};padding:26px 70px 30px 90px;border-left:12px solid {THEME['gold']}}}
 .ro{{font-weight:700;font-size:40px;color:{THEME['mist']};letter-spacing:.04em}}
 .nn{{font-weight:900;font-size:88px;color:#fff;letter-spacing:.12em;line-height:1.2;margin-top:4px}}

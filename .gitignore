@@ -40,3 +40,5 @@ channel/voice/previews/
 footage/
 channel/audio/candidates/
 channel/audio/bgm.mp3
+channel/audio/*.lufs
+/build/

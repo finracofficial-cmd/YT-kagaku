@@ -74,12 +74,24 @@ stock:
 
 audio:
   bgm: channel/audio/bgm.mp3          # 無ければ bgm_url から自動で取得（リポジトリには入れない）
-  bgm_gain: 0.04                      # 参考動画は BGM がほぼ聞こえない程度
+  bgm_below_voice_db: 26             # BGM はナレーションの音量（LUFS）からこの dB だけ下げる（参考動画は「ほぼ聞こえない程度」）。ep.py が実測して倍率を決める
+  bgm_gain: 0.2                       # bgm_below_voice_db が無いときの倍率
   bgm_url: https://incompetech.com/music/royalty-free/mp3-royaltyfree/Deep%20Relaxation.mp3   # 無ければ自動で取得（2026-11-30 オーナーが「おまかせ」→ この曲に決定）
   bgm_minutes: 30                     # 取得した曲をこの長さに切って使う（本編より長ければループしない）
   bgm_credit: '"Deep Relaxation" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/'   # CC BY は表記が必須。ep.py youtube が概要欄の「▼音楽」に入れる
   voice_gain: 1.0
   sfx_gain: 0.35                      # 白フラッシュの「シュッ」。うるさいとコメントで叩かれるので控えめに
+
+subtitles:
+  # 焼き込み字幕（2026-11-30 オーナーの指示で追加。参考チャンネルには無い）。ElevenLabs の文字タイミングから作り、
+  # 書き出しのあとに ffmpeg で焼き込む（直すときは本編を再レンダリングせず `ep.py subs <slug> --burn`）
+  enabled: true
+  font: Noto Sans JP                  # node_modules/@fontsource/noto-sans-jp の太字
+  size: 54                            # 1080p での文字の大きさ（px）
+  outline: 4                          # 黒いふち
+  max_line: 24                        # 1行の最大字数（2行まで）
+  margin_bottom: 40                   # 画面の下端からの余白
+  safe_bottom: 100                    # 字幕の帯の分、地名札・図表の出典などを上に上げる高さ
 
 timing:
   # ElevenLabs の音声があれば自動で timestamps（文字単位のタイミング）を使う。以下は HypiHub のとき:

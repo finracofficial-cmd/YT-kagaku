@@ -103,7 +103,33 @@
     "vid-d8c1bcf1.video": "stock",
     "vid-d795bcdc.video": "stock",
     "vid-40d204f8.video": "stock",
-    "vid-7c31fdc2.video": "stock"
+    "vid-7c31fdc2.video": "stock",
+    "vo-fae95822.audio": "elevenlabs",
+    "vo-e8fdd1a6.audio": "elevenlabs",
+    "vo-41de5fa3.audio": "elevenlabs",
+    "vo-cb53c886.audio": "elevenlabs",
+    "vo-504ca716.audio": "elevenlabs",
+    "vo-ca414ea8.audio": "elevenlabs",
+    "vo-155b8969.audio": "elevenlabs",
+    "vo-22e54ac1.audio": "elevenlabs",
+    "vo-9d0c44bd.audio": "elevenlabs",
+    "vo-acc84f1d.audio": "elevenlabs",
+    "vo-9a968b52.audio": "elevenlabs",
+    "vo-b6610b82.audio": "elevenlabs",
+    "img-44a226f6.image": "openai",
+    "img-ef4e9955.image": "openai",
+    "vid-baad5259.video": "stock",
+    "vid-042bcdbd.video": "stock",
+    "vid-60b8c733.video": "stock",
+    "vid-f34ff8e2.video": "stock",
+    "vid-4835a1ae.video": "stock",
+    "vid-94ddce31.video": "stock",
+    "vid-2ea74411.video": "stock",
+    "vid-13ba5295.video": "stock",
+    "vid-1ae87067.video": "stock",
+    "vid-e14ffab0.video": "stock",
+    "vid-d527dbfb.video": "stock",
+    "vid-66878d40.video": "stock"
   },
   "builds": [
     {
@@ -134,7 +160,20 @@
       "finished": "2026-11-30T10:52:09.567Z"
     }
   ],
-  "durations": {},
+  "durations": {
+    "vo-fae95822": 72.306939,
+    "vo-e8fdd1a6": 41.038367,
+    "vo-41de5fa3": 102.112653,
+    "vo-cb53c886": 125.100408,
+    "vo-504ca716": 143.621224,
+    "vo-ca414ea8": 133.982041,
+    "vo-155b8969": 164.675918,
+    "vo-22e54ac1": 147.487347,
+    "vo-9d0c44bd": 148.37551,
+    "vo-acc84f1d": 51.173878,
+    "vo-9a968b52": 80.927347,
+    "vo-b6610b82": 148.323265
+  },
   "video_credits": {
     "vid-d9b6b439": {
       "query": "hydrogen tank",
@@ -751,7 +790,127 @@
       "stock_id": 31575749,
       "page_url": "https://www.pexels.com/video/precision-engineering-with-cnc-machine-in-workshop-31575749/",
       "user": "Allan González"
+    },
+    "vid-baad5259": {
+      "query": "rusty metal close up",
+      "provider": "pexels",
+      "stock_id": 7829491,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-rusty-metal-7829491/",
+      "user": "Monstera Production"
+    },
+    "vid-042bcdbd": {
+      "query": "blast furnace",
+      "provider": "pexels",
+      "stock_id": 5121701,
+      "page_url": "https://www.pexels.com/video/video-of-molten-metal-in-a-factory-5121701/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-60b8c733": {
+      "query": "wind turbines coast",
+      "provider": "pexels",
+      "stock_id": 13395532,
+      "page_url": "https://www.pexels.com/video/wind-turbines-on-sea-shore-13395532/",
+      "user": "李魯斯"
+    },
+    "vid-f34ff8e2": {
+      "query": "steel plant smoke",
+      "provider": "pexels",
+      "stock_id": 29308411,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-industrial-factory-with-smokestacks-29308411/",
+      "user": "Soumyadeep Das"
+    },
+    "vid-4835a1ae": {
+      "query": "blast furnace",
+      "provider": "pexels",
+      "stock_id": 5121753,
+      "page_url": "https://www.pexels.com/video/flowing-molten-steel-5121753/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-94ddce31": {
+      "query": "steel mill",
+      "provider": "pexels",
+      "stock_id": 19587106,
+      "page_url": "https://www.pexels.com/video/steel-mill-hyperlapse-19587106/",
+      "user": "Eric Skaggs"
+    },
+    "vid-2ea74411": {
+      "query": "steel plant smoke",
+      "provider": "pexels",
+      "stock_id": 5115941,
+      "page_url": "https://www.pexels.com/video/aerial-shot-of-industrial-factory-5115941/",
+      "user": "Tom Fisk"
+    },
+    "vid-13ba5295": {
+      "query": "factory sunset",
+      "provider": "pexels",
+      "stock_id": 34527269,
+      "page_url": "https://www.pexels.com/video/sunset-industrial-skyline-with-smoke-34527269/",
+      "user": "SHOX ART"
+    },
+    "vid-1ae87067": {
+      "query": "factory sunset",
+      "provider": "pexels",
+      "stock_id": 34472066,
+      "page_url": "https://www.pexels.com/video/sunset-over-industrial-landscape-with-river-34472066/",
+      "user": "Matthias Groeneveld"
+    },
+    "vid-e14ffab0": {
+      "query": "bullet train",
+      "provider": "pexels",
+      "stock_id": 38736255,
+      "page_url": "https://www.pexels.com/video/high-speed-shinkansen-departing-japanese-station-38736255/",
+      "user": "Arash K"
+    },
+    "vid-d527dbfb": {
+      "query": "factory sunset",
+      "provider": "pexels",
+      "stock_id": 40913597,
+      "page_url": "https://www.pexels.com/video/seaside-industrial-urban-landscape-at-dusk-40913597/",
+      "user": "Altaf Shah"
+    },
+    "vid-66878d40": {
+      "query": "factory sunset",
+      "provider": "pexels",
+      "stock_id": 17469009,
+      "page_url": "https://www.pexels.com/video/drone-time-lapse-of-an-industrial-park-at-dusk-17469009/",
+      "user": "Kevin Krämer"
     }
   },
-  "animatic_video": "productions/20261127-hydrogen-steel/output/20261127-hydrogen-steel-animatic.mp4"
+  "animatic_video": "productions/20261127-hydrogen-steel/output/20261127-hydrogen-steel-animatic.mp4",
+  "usage": [
+    {
+      "what": "img-44a226f6",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 139,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 139
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 1511
+      }
+    },
+    {
+      "what": "img-ef4e9955",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 126,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 126
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 1498
+      }
+    }
+  ]
 }

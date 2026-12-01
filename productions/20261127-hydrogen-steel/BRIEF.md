@@ -15,6 +15,7 @@
 - 注意: 1,000t は試験炉の還元鉄（中間品）。「鋼材を量産」とは言わない。2040年は目標
 - 予算: `channel/config.yaml` の budget.per_episode_usd に従う（現在 0 → 有料生成は毎回承認）
 - オーナーからの指示・制約: まず台本を見せる（音声・画像の生成はまだしない）
+- **2026-11-30 オーナー承認**: ナレーション（ElevenLabs 8,083字）と AI写真2枚（OpenAI gpt-image-2 medium）を承認。サムネはまだ作らない。BGMのノイズ（シャー音）を直す・字幕を画面下につける、の指示あり
 
 ## 進捗
 - [x] テーマ決定（/yt-theme）
@@ -24,9 +25,12 @@
 - [x] 絵コンテ episode.yaml（/yt-storyboard）— 12章・134シーン・推定22分19秒・lint 注意なし。実写81・写真35・図表18、白フラッシュ17、枠つき17・重ね文字10・パネル8・2つの箱6・大きな数字4
 - [x] 素材映像（/yt-footage）— YouTube なし（オーナー判断）。公式プレス写真16（うち報道1＝宝武・新華網、提携の確認が必要）・Wikimedia Commons 15（429 で未取得、再実行で取る）・Pexels 66／Pixabay 15 の実写81。AI写真（有料）は2枚だけ（s016 しくみ図・s097 将来の炉、s126 は再利用）。一覧は research/footage.md、権利は公開前にオーナーが確認
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
-- [ ] ビデオコンテ（ep.py animatic）
-- [ ] 音声（ep.py gen voice）→ 試聴OK
-- [ ] 画像（ep.py gen images）→ コンタクトシートOK
+- [x] ビデオコンテ（ep.py animatic --fast）— 22分20秒・黒画面0・無音0。図表カードの出典の重なりを直した（cards v4）
+- [x] 音声（ep.py gen voice）— 12章 8,083字・約22分39秒（ElevenLabs Takashi・速さ0.9）→ 試聴はオーナー確認待ち
+- [x] 画像（ep.py gen images）— AI写真2枚（s016 しくみ図・s097 将来の炉）。文字・ロゴなし
+- [x] Wikimedia Commons の15枚 → upload.wikimedia.org がこの環境から 429（待っても解除されない）ため差し替え：
+  公式写真の使い回し3（s046 波崎・s077 ミドレックス・s079 戸畑）、Pexels 12（場所を特定するラベルは外した）
+- [x] 字幕（焼き込み・436枚）と BGM の音量（ナレーション −26dB）— オーナーの指示（下書きの「シャー」は仮音声のノイズが原因だった）
 - [ ] 本編レンダリング（ep.py build final）
 - [ ] サムネイル（ep.py thumbnail）
 - [ ] 概要欄確定（ep.py youtube）
