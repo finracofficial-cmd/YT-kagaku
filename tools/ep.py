@@ -1652,10 +1652,12 @@ def export_video(slug: str, raw: Path, final: Path, placeholder: bool = False):
         return
     ass, srt, n = made
     print(f"字幕 {n}枚を焼き込みます（{rel(srt, ROOT)} も書き出し）")
-    vf = f"subtitles=filename={ass}:fontsdir={subtitle_fonts()}"
+    # 時刻はコマ番号から作り直す（mkv の時刻はミリ秒単位なので、そのままだと固定30fpsへの変換でコマが1枚重複し、以後が1コマずれる）
+    fps = int(cfg["video"].get("fps", 30))
+    vf = f"setpts=N/({fps}*TB),subtitles=filename={ass}:fontsdir={subtitle_fonts()}"
     final.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-loglevel", "error", "-stats", "-y", "-i", str(raw), "-vf", vf,
-         "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-r", str(fps), "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
          "-af", loud_filter(raw), "-ar", "48000", "-c:a", "aac", "-b:a", "192k",
          "-movflags", "+faststart", str(final)])
 
