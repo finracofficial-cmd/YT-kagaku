@@ -1,0 +1,52 @@
+2026年11月4日、日本製鉄は、茨城県神栖市の波崎研究開発センターにある高さおよそ60メートルの試験炉で、水素だけを使って鉄鉱石から酸素を抜く試験を行ったと発表しました。3月に動き始めてから作った還元鉄は累計1,000トンを超え、300時間を超えて止まらずに動いたこともあります。原料は、ふだん直接還元で使う上等な鉱石ではなく、高炉向けの質の低い鉱石です。一方、1901年に官営八幡製鉄所が操業を始めた福岡県北九州市の八幡では、2026年4月に高炉を電炉に替える工事が始まりました。八幡・広畑・周南の3か所の電炉転換8,687億円に、国が最大2,514億円を支援します。会社は、本物の大きさの水素の炉の技術を2040年頃に確立することを目指しています。水素の量と値段の壁、ドイツ・アメリカ・中国・韓国の動き、いつ買えていくらなのかまで、事実だけでまとめました。
+
+東京・大田区の町工場で四十五年、旋盤で金属を削ってきた松本健三です。この動画では、水素は石炭で作る鉄を過去のものにするのか、そして茨城・波崎で始まった水素だけで鉄を作る挑戦が、どこまで来ていて、何が足りないのかをお話しします。町工場の目で見る 日本の新技術は、日本の会社が生んだ新しい技術を、作る現場の目でまっすぐ伝えるチャンネルです。
+
+▼出典（主なもの。全64件は固定コメントにまとめています）
+・日本製鉄「水素100%による低品位鉄鉱石からの直接還元鉄の試験製造に成功」(2026-11-04) https://www.nipponsteel.com/newsroom/news/2026/20261104_100.html
+・日本製鉄「日本製鉄のグリーントランスフォーメーション取組状況」説明会資料 (2026-03-24) https://www.nipponsteel.com/ir/library/strategy/pdf/20260324_100.pdf
+・NEDO 成果報告会2025「水素だけで低品位の鉄鉱石を還元する直接水素還元技術の開発」 https://www.nedo.go.jp/content/800031455.pdf
+・NEDOほか「日本初、グリーン水素を使用した還元鉄試作に成功しました」(2026-07-31) https://www.nedo.go.jp/news/press/AA5_101957.html
+・季刊 新日鉄住金 Vol.4「鉄鉱石から鉄ができるまで」(2013) https://www.nipponsteel.com/company/publications/quarterly-nssmc/pdf/2013_11_004_16_17.pdf
+・日本製鉄「波崎研究開発センター」 https://www.nipponsteel.com/tech/laboratory/access/hasaki.html
+・日本製鉄「高炉プロセスから電炉プロセスへの転換投資を決定」(2025-05-30) https://www.nipponsteel.com/newsroom/news/2025/__icsFiles/afieldfile/2025/09/10/20250530_200.pdf
+・日本製鉄「九州製鉄所八幡地区 電炉プロセス転換工事に着工」(2026-04-15) https://www.nipponsteel.com/newsroom/news/2026/20260415_100.html
+・時事通信（ビジネス+IT）「日本製鉄、電炉化を本格検討＝八幡は高炉から転換」(2023-05-10) https://www.sbbit.jp/article/refers/113704
+・日本製鉄「九州製鉄所 八幡地区 歴史」 https://www.nipponsteel.com/works/kyushu/yawata/about/history.html
+・日本製鉄（経済産業省 審議会資料）「鉄鋼業のカーボンニュートラルに向けた水素利用について」(2024-06-25) https://www.meti.go.jp/shingikai/enecho/shoene_shinene/sho_energy/kojo_handan/pdf/2024_001_06_00.pdf
+・日本製鉄「NSCarbolex Neutral」 https://www.nipponsteel.com/product/nscarbolex/neutral/
+・再生可能エネルギー・水素等関係閣僚会議「水素基本戦略」(2023-06-06) https://www.cas.go.jp/jp/seisaku/saisei_energy/pdf/hydrogen_basic_strategy_kaitei.pdf
+・経済産業省「製鉄プロセスにおける水素活用」研究開発・社会実装計画 (2023-12-22) https://www.nedo.go.jp/content/100970273.pdf
+・worldsteel「World Steel in Figures 2026」 https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+・欧州委員会 プレスリリース IP/23/3928（thyssenkrupp への支援）(2023-07-20) https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_3928/IP_23_3928_EN.pdf
+・EUROMETAL「thyssenkrupp postpones commissioning of Duisburg DRI plant to 2029」(2026-11-09) https://eurometal.net/?p=44248
+・JETRO「日本製鉄がUSスチールの買収を完了し完全子会社化」(2025-06-19) https://www.jetro.go.jp/biznews/2025/06/355b114b1a1c0119.html
+・U.S. Steel「Breaks Ground on $1.9 Billion Arkansas Direct Reduced Iron Production Plant」(2026-10-30) https://www.ussteel.com/prereleases/-/blogs/u-s-steel-breaks-ground-on-1-9-billion-arkansas-direct-reduced-iron-production-plant
+・新華網「探访绿色钢铁的“梦工厂”」(2024-08-30) https://www.xinhuanet.com/science/20240830/ba7898ca64e4474bba24b96180b86ae6/c.html
+・GMK Center「South Korea has approved the site for POSCO's hydrogen-based DRI plant」(2026-04-04) https://gmk.center/en/news/south-korea-has-approved-the-site-for-posco-s-hydrogen-based-dri-plant/
+・JETRO「EU CBAM本格適用、排出量の把握や管理がコストや競争力に影響」(2026-09-18) https://www.jetro.go.jp/biz/areareports/special/2026/0901/7ccb71129ad97bb2.html
+・EPO・IEA「Hydrogen patents for a clean energy future」(2023-01) https://link.epo.org/web/hydrogen_patents_for_a_clean_energy_future_2023_en.pdf
+・JR東海「中央新幹線品川・名古屋間の総工事費に関するお知らせ」(2025-10-29) https://jr-central.co.jp/news/release/_pdf/000044731.pdf
+・NHK「リニア中央新幹線 開業時期の年内公表断念を表明 JR東海社長」(2026-11-18) https://news.web.nhk/newsweb/na/nd-20261118de77740
+
+▼ご注意
+・松本健三は物語を伝えるための架空のキャラクターです。音声は合成音声です。映像は会社・機関の公式素材と映像素材サイトの素材が中心で、しくみ図など一部はAIで生成したイメージです。
+・内容は2026年11月27日時点の公開情報にもとづきます。目標や計画の数字は変わることがあります。
+
+#水素製鉄 #日本製鉄 #脱炭素 #神栖市 #町工場の目で見る日本の新技術
+
+地図データ: Map of Japan by Victor Cazanave (svg-maps), CC BY 4.0
+
+▼映像・写真提供
+・写真：日本製鉄
+・写真：Midrex Technologies
+・写真：HYBRIT / LKAB
+・写真：NEDO
+・写真：日本製鉄（新日鐵住金 2014年）
+・写真：Helena Sundberg / HYBRIT
+・画像：thyssenkrupp Steel
+・画像：Midrex Technologies
+・写真：新華網
+
+▼音楽
+・"Deep Relaxation" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
