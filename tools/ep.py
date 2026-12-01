@@ -621,7 +621,9 @@ def timestamp_offsets(ch: dict, align: dict) -> list:
 
 
 def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=None, fast=False,
-               estimate_ok=False, files: dict | None = None, offsets: dict | None = None) -> str:
+               estimate_ok=False, files: dict | None = None, offsets: dict | None = None, keep=None) -> str:
+    """keep=(開始秒, 終了秒 or None) のとき、その区間に映らない実写シーンの映像素材は読み込まない（区間ごとの書き出し用。
+    区間の中のコマは変わらない。映像の下ごしらえは Build ごとに全素材ぶん走るので、これで区間の書き出しが速くなる）。"""
     cfg = ep.cfg
     files = files or {}
     offsets = offsets or {}
@@ -756,6 +758,19 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
         for s in ep.scenes:
             win[s["id"]] = f"program.w-{s['id']}"
     a("")
+    drop = set()                     # 区間の外の実写シーン（keep のときだけ）
+    if keep and starts:
+        cst, t = {}, 0.0
+        for ch in ep.chapters:
+            cst[ch["seg"]] = t
+            t += (durations.get(ch["vo"]) or ep.est_seconds(len(ch["speech"]))) + ep.gap
+        k0, k1 = keep[0] - 3.0, (keep[1] + 3.0 if keep[1] is not None else float("inf"))
+        t0s = [cst[starts[s["id"]][0]] + starts[s["id"]][1] / fps for s in ep.scenes]
+        for i, s in enumerate(ep.scenes):
+            e = t0s[i + 1] + xf / fps if i + 1 < len(ep.scenes) else float("inf")
+            if s["type"] == VIDEO and (e < k0 or t0s[i] > k1):
+                drop.add(s["id"])
+    used_vids = {s["video"] for s in ep.scenes if s["type"] == VIDEO and s["id"] not in drop}
     # Images（生成済みファイル or Hypit で生成）
     img_ref = {}
     for iid in ep.src_images:                      # 提携・公式の写真
@@ -780,6 +795,8 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
             a(f'  <{alias}:{tag} id="{iid}" prompt={{{pid}}} aspect-ratio="16:9" quality="{q}" output-format="png" nsfw-check="true"/>')
     # Videos（実写の映像素材。音は使わない）
     for vid in ep.videos:
+        if drop and vid not in used_vids:
+            continue
         if vid not in files:
             raise EpError(f"映像 {vid} のファイルがありません（python3 tools/ep.py gen <slug> videos）")
         a(f'  <media:Video id="{vid}" src="{rel(files[vid], adir)}"/>')
@@ -803,6 +820,8 @@ def build_svml(ep: Episode, mode: str, timing: str, durations: dict, preview=Non
     def media_attr(s):
         if s["type"] == PHOTO:
             return f'image={img_ref[s["image"]]} extent={{wide}}', ""
+        if s["id"] in drop:          # 区間の外：映らないので軽い絵で置いておく
+            return f'image={{{ep.endcard}}} extent={{wide}}', ""
         vmap = (f'<visual:Map target-at="start" source-at="{int(round(s["video_start"] * fps))}f" rate="1" '
                 f'wrap-from="start" wrap-until="end"/>')
         return f'media={{{s["video"]}-m.media}}', vmap
@@ -1033,7 +1052,7 @@ def align_for(slug: str, vo: str) -> dict | None:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
 
 
-def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=None, timing=None) -> dict:
+def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=None, timing=None, keep=None) -> dict:
     cfg = load_config()
     ep = Episode(slug, cfg, dryrun=dryrun)
     state = load_state(slug)
@@ -1101,7 +1120,7 @@ def compile_episode(slug: str, stage: str, dryrun=False, fast=False, preview=Non
     author_name = "animatic.svml" if dryrun else "main.svml"
     author = ep.dir / "authors" / author_name
     author.write_text(build_svml(ep, "dryrun" if dryrun else "real", timing, durations, preview, fast,
-                                 estimate_ok=not rendering and not dryrun, files=files, offsets=offsets),
+                                 estimate_ok=not rendering and not dryrun, files=files, offsets=offsets, keep=keep),
                       encoding="utf-8")
 
     # Run の組み立て（HypiHub で生成するものだけ、記録済みの成果物を再利用する）
@@ -1307,7 +1326,8 @@ def cmd_render(args):
     pdir.mkdir(parents=True, exist_ok=True)
     files = []
     for k, (f0, f1) in enumerate(parts, 1):
-        comp = compile_episode(slug, "preview", preview=(f0 / fps, None if f1 is None else f1 / fps))
+        rng = (f0 / fps, None if f1 is None else f1 / fps)
+        comp = compile_episode(slug, "preview", preview=rng)       # 区間の名前（key）は全体の内容から決める
         body = re.sub(r'\n  <html:Video id="preview"[^\n]*', "", comp["author"].read_text(encoding="utf-8"))
         key = h8(body, f0, f1)
         out = pdir / f"part{k:02d}-{key}.mp4"
@@ -1323,6 +1343,7 @@ def cmd_render(args):
             if ((info or {}).get("build") or {}).get("outcome") in ("failed", "cancelled") or not info:
                 bid = None
         if not bid:
+            comp = compile_episode(slug, "preview", preview=rng, keep=rng)   # 投入するのは区間の素材だけ読む版
             bid = submit(slug, comp, "part", yes=False)
             state = load_state(slug)
             state.setdefault("parts", {})[key] = bid
