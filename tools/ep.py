@@ -2001,6 +2001,14 @@ def cmd_youtube(args):
     # YouTube の「文字起こしの自動同期」に使えるナレーション全文
     transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
     (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")
+    # 台本（完成動画と同じ文・章の見出しと開始時刻つき。人に渡す・コメントに貼る用）
+    untitled = {0: "冒頭", 1: "自己紹介と約束"}
+    parts = [meta["title"], ""]
+    starts = chapter_starts(args.slug)
+    for i, (t, ch) in enumerate(starts):
+        head = ch["title"] or untitled.get(i) or ("おわりに" if i == len(starts) - 1 else "答え")
+        parts += [f"【{fmt_ts(t)} {head}】", *(displayed(s["text"]) for s in ch["scenes"]), ""]
+    (d / "youtube/script.txt").write_text("\n".join(parts).rstrip() + "\n", encoding="utf-8")
     warn = []
     if len(meta["title"]) > 100:
         warn.append("タイトルが100字を超えています")
@@ -2010,7 +2018,7 @@ def cmd_youtube(args):
         warn.append("概要欄が5000字を超えています")
     if use_chapters and "{{CHAPTERS}}" not in (meta.get("description") or ""):
         warn.append("概要欄に {{CHAPTERS}} がありません（チャプターが入りません）")
-    print("書き出し: youtube/title.txt, description.txt, tags.txt, transcript.txt")
+    print("書き出し: youtube/title.txt, description.txt, tags.txt, transcript.txt, script.txt（台本）")
     for w in warn:
         print("  注意: " + w)
 
