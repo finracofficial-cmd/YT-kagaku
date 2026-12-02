@@ -381,6 +381,45 @@
       "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
       "placeholder_voice": false,
       "finished": "2026-12-02T03:35:08.358Z"
+    },
+    {
+      "id": "bld_20261202T082132058Z_FC971F9C90",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-02T08:22:00",
+      "status": "complete",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-02T09:03:51.163Z"
+    },
+    {
+      "id": "bld_20261202T090417805Z_3AB7F39089",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-02T09:04:35",
+      "status": "complete",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-02T09:37:24.937Z"
+    },
+    {
+      "id": "bld_20261202T093736780Z_1411BA3934",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-02T09:37:48",
+      "status": "complete",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-02T10:07:50.054Z"
+    },
+    {
+      "id": "bld_20261202T100802970Z_5510E47EF0",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-02T10:08:21",
+      "status": "submitted",
+      "run": "productions/20261127-hydrogen-steel/runs/preview.svrun",
+      "placeholder_voice": false
     }
   ],
   "durations": {
@@ -1179,26 +1218,30 @@
     "4a620cee": "bld_20261202T015737978Z_0A0F80C50C",
     "6184ddc5": "bld_20261202T022634816Z_FC3671125A",
     "4dd3e738": "bld_20261202T030029145Z_764AB0B1C9",
-    "03cbfdc1": "bld_20261202T032711082Z_1E0A59CBB7"
+    "03cbfdc1": "bld_20261202T032711082Z_1E0A59CBB7",
+    "21cbe8b8": "bld_20261202T082132058Z_FC971F9C90",
+    "d262d476": "bld_20261202T090417805Z_3AB7F39089",
+    "9da95249": "bld_20261202T093736780Z_1411BA3934",
+    "5697fb33": "bld_20261202T100802970Z_5510E47EF0"
   },
   "timeline": {
-    "key": "78c0861c",
-    "build": "bld_20261202T010027760Z_F7F67B1B5C",
-    "frames": 41590,
+    "key": "e1670190",
+    "build": "bld_20261202T082132058Z_FC971F9C90",
+    "frames": 39075,
     "fps": 30,
     "starts": {
       "ch01": 0,
-      "ch02": 2213,
-      "ch03": 3379,
-      "ch04": 6500,
-      "ch05": 10205,
-      "ch06": 14662,
-      "ch07": 18694,
-      "ch08": 23633,
-      "ch09": 28256,
-      "ch10": 32865,
-      "ch11": 37432,
-      "ch12": 39826
+      "ch02": 2082,
+      "ch03": 3195,
+      "ch04": 6105,
+      "ch05": 9548,
+      "ch06": 13745,
+      "ch07": 17656,
+      "ch08": 22318,
+      "ch09": 26505,
+      "ch10": 30827,
+      "ch11": 35122,
+      "ch12": 37404
     }
   },
   "final_raw": "productions/20261127-hydrogen-steel/build/final-parts.mkv",
