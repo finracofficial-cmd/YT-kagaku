@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;-webkit-font-smoothing:antialiased;color:#fff;
+  background-color:#0c1f3d;background-image:
+  radial-gradient(ellipse at 50% 45%,rgba(40,80,140,.38),transparent 70%),
+  linear-gradient(rgba(255,255,255,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.065) 1px,transparent 1px),
+  linear-gradient(180deg,#0c1f3d,#081629);
+  background-size:100% 100%,64px 64px,64px 64px,100% 100%;overflow:hidden}
+.gold{color:#e8b23a}
