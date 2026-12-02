@@ -17,7 +17,7 @@
 | s100 | 写真 | 日本製鉄 | 公式プレスリリース画像 | — | https://www.nipponsteel.com/newsroom/news/2026/__icsFiles/artimage/2026/11/11/cj4_n2026/1111_03.jpg |
 | s110 | 写真 | thyssenkrupp Steel | 公式プレスリリース画像 | — | https://www.thyssenkrupp-steel.com/media/content_1/presse/bilder/2026/oktober_15/tk-steel_pressefoto_rendering_dr-anlage.jpg |
 | s115 | 写真 | Midrex Technologies | 公式プレスリリース画像 | — | https://www.midrex.com/wp-content/uploads/2026/06/BRS-Model-1024x572-1.jpg |
-| s117 | 写真 | 新華網 | 報道写真（提携の確認が必要） | — | https://www.xinhuanet.com/science/20240830/ba7898ca64e4474bba24b96180b86ae6/20240830ba7898ca64e4474bba24b96180b86ae6_20240830c1c2e351c8b14ffa9b4842c6862a3920.jpg |
+| s117 | 写真 | 新華網 | 報道写真（オーナーが使用を承認 2026-12-02） | — | https://www.xinhuanet.com/science/20240830/ba7898ca64e4474bba24b96180b86ae6/20240830ba7898ca64e4474bba24b96180b86ae6_20240830c1c2e351c8b14ffa9b4842c6862a3920.jpg |
 | s004 | 映像 | Nuno Magalhães（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/industrial-landscape-with-smokestacks-in-bright-daylight-37525175/ |
 | s005 | 映像 | Kaffeesüchtig（pixabay） | Pixabay Content License（無料・表記不要） | — | https://pixabay.com/videos/id-324023/ |
 | s007 | 映像 | 2427999（pixabay） | Pixabay Content License（無料・表記不要） | — | https://pixabay.com/videos/id-10447/ |
