@@ -668,7 +668,7 @@ chapters:
   - text: 中国では、[[宝武|ほうぶ]]が2023年12月に、100万トン級の水素系のシャフト炉を動かしました。水素の割合は公表されていません。
     visual:
       type: photo
-      source: {url: 'https://www.xinhuanet.com/science/20240830/ba7898ca64e4474bba24b96180b86ae6/20240830ba7898ca64e4474bba24b96180b86ae6_20240830c1c2e351c8b14ffa9b4842c6862a3920.jpg', owner: 新華網, basis: 報道写真（提携の確認が必要）, credit: 写真：新華網}
+      source: {url: 'https://www.xinhuanet.com/science/20240830/ba7898ca64e4474bba24b96180b86ae6/20240830ba7898ca64e4474bba24b96180b86ae6_20240830c1c2e351c8b14ffa9b4842c6862a3920.jpg', owner: 新華網, basis: 報道写真（オーナーが使用を承認 2026-12-02）, credit: 写真：新華網}
       frame: blur
       label: 中国・湛江 宝武の水素系シャフト炉
       prompt: A tall blue shaft furnace tower in a modern steel plant with green lawns, aerial view.

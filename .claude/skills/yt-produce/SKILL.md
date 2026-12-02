@@ -29,10 +29,17 @@ argument-hint: "<slug> [animatic|voice|images|videos|final|thumb|all]"
 
 ## 2. 音声（ElevenLabs）
 
+0. **読み表**：ElevenLabs（multilingual v2）は漢字を中国語の読みに引っぱられて読むことがある（石炭→「じったん」）。
+   config の `voice.elevenlabs.kana: true` のとき、読み上げ文の漢字は `research/yomi.yaml`（表記: よみ）ですべてひらがなに開く。
+   `python3 tools/ep.py yomi $0 --init` で台本の漢字の語を表に足し、読みを1語ずつ書く（送りがなで読みが変わる字は
+   「出す: だす」「出る: でる」のように送りがなまで含める。音の変わる数字＋助数詞は「1本: いっぽん」）。
+   `python3 tools/ep.py yomi $0` で漢字の残りが0になり、`research/yomi-check.md` が出来たら、
+   `ep.py` で開いた全文（`python3 -c` で ch["speech"] を表示）を通して読み、語の切れ目の取り違え
+   （「割り当て」→わりりあて、「量産で刃物」→りょうさんではもの）を直す。区切りがまぎらわしい語はカタカナにする。
 1. `python3 tools/ep.py gen $0 voice` → 見積もり → 承認後 `--yes`。章ごとに mp3 と文字単位のタイミング（.align.json）が
    `media/voice/` に保存され、絵の切り替えは言葉に合わせて自動で決まる（WhisperX 不要）。
-2. **試聴**：`media/voice/*.mp3` をオーナーに渡す（SendUserFile）。読み間違いは episode.yaml の該当文に `[[表記|よみ]]` を足して
-   もう一度 `gen voice --yes`（その章だけ作り直す）。
+2. **試聴**：`media/voice/*.mp3` をオーナーに渡す（SendUserFile）。読み間違いは `research/yomi.yaml`（その回だけ）か episode.yaml の `[[表記|よみ]]` を直して
+   もう一度 `gen voice --yes`（変わった章だけ作り直す）。
 3. 実測の速度（字/秒）が config の `chars_per_second` と大きく違えば更新する。
 
 ## 3. 写真（OpenAI）と実写（Pexels）

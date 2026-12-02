@@ -218,6 +218,31 @@ def displayed(text: str) -> str:
     return READING_RE.sub(lambda m: m.group(1), clean(text))
 
 
+KANJI_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff々〆〇ヵヶ]+")
+
+
+def load_yomi(path: Path) -> dict:
+    """回の読み表 research/yomi.yaml（表記: よみ）。読みが空の行は未記入として扱わない。"""
+    if not path.exists():
+        return {}
+    d = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return {str(k): str(v) for k, v in d.items() if v not in (None, "")}
+
+
+def yomi_pattern(table: dict):
+    """長い表記から先に当てる。数字で始まる表記は数字の途中（21本 の 1本 など）では当てない。"""
+    if not table:
+        return None
+    alts = [("(?<![0-9,.])" if k[0].isdigit() else "") + re.escape(k) for k in sorted(table, key=len, reverse=True)]
+    return re.compile("|".join(alts))
+
+
+def apply_yomi(text: str, table: dict, pat=None) -> str:
+    """読み上げ文の漢字を読み表でかなに開く（ElevenLabs が漢字を中国語読みにするのを防ぐ。字幕は漢字のまま）。"""
+    pat = pat or yomi_pattern(table)
+    return pat.sub(lambda m: table[m.group(0)], text) if pat else text
+
+
 def _esc_script(s: str, dual=False) -> str:
     s = s.replace("\\", "\\\\")
     for ch in "@<{}|" + (">" if dual else ""):
@@ -258,6 +283,8 @@ class Episode:
         self.cfg = cfg
         self.dir = ep_dir(slug)
         self.data = load_episode(slug)
+        self.yomi = load_yomi(self.dir / "research" / "yomi.yaml")
+        self.yomi_re = yomi_pattern(self.yomi)
         self.dryrun = dryrun
         sc = subtitle_cfg(cfg)
         cards.SAFE_BOTTOM = int(sc["safe_bottom"]) if sc["enabled"] else 0   # 字幕の帯の分、カードの下端を上げる
@@ -333,7 +360,7 @@ class Episode:
                 if vtype == VIDEO and vis.get("stock") and not vis.get("src") and not vis.get("source") and no_stock and vis.get("prompt"):
                     vtype = PHOTO          # 無料素材のキーが無いときは prompt の写真で代用（キーを入れれば実写になる）
                 scene = {"id": sid, "chapter": seg, "text": text, "visual": vis, "type": vtype,
-                         "spoken": spoken(text), "index": n - 1,
+                         "spoken": apply_yomi(spoken(text), self.yomi, self.yomi_re), "index": n - 1,
                          "flash": (sc.get("transition") or vis.get("transition")) == "flash"}
                 if vtype == PHOTO:
                     if vis.get("reuse"):
@@ -1662,6 +1689,61 @@ def export_video(slug: str, raw: Path, final: Path, placeholder: bool = False):
          "-movflags", "+faststart", str(final)])
 
 
+def kanji_left(ep) -> dict:
+    """読み表を当てた後も読み上げ文に残る漢字（シーンID → 漢字の並び）。"""
+    return {s["id"]: KANJI_RE.findall(s["spoken"]) for s in ep.scenes if KANJI_RE.search(s["spoken"])}
+
+
+def cmd_yomi(args):
+    """読み上げ文の漢字が読み表（research/yomi.yaml）で全部かなになっているかを確かめ、確認表を書き出す。"""
+    cfg = load_config()
+    ep = Episode(args.slug, cfg)
+    path = ep.dir / "research" / "yomi.yaml"
+    left = kanji_left(ep)
+    if args.init and left:
+        ctx = {}
+        for s in ep.scenes:
+            for m in KANJI_RE.finditer(s["spoken"]):
+                ctx.setdefault(m.group(0), s["spoken"][max(0, m.start() - 4):m.end() + 4])
+        head = "" if path.exists() else ("# 読み上げ用の読み表（表記: よみ）。ElevenLabs に渡す前に漢字をすべてひらがなに開く。字幕は漢字のまま。\n"
+                                         "# 長い表記から先に当てる。送りがなで読みが変わる字は送りがなまで含めて書く（出す: だす / 出る: でる）。\n")
+        add = [f'"{w}": ""   # …{c}…' for w, c in sorted(ctx.items(), key=lambda x: (-len(x[0]), x[0]))]
+        with path.open("a", encoding="utf-8") as f:
+            f.write(head + "\n# ---- 未記入（ep.py yomi --init が追加。読みを書く）\n" + "\n".join(add) + "\n")
+        print(f"{path.relative_to(ROOT)} に未記入の語を {len(add)}件 追加しました。読みを書いてから、もう一度実行してください。")
+        return
+    # 確認表：どの表記をどう読ませたか（回数と例）
+    table, pat = ep.yomi, ep.yomi_re
+    used, example = {}, {}
+    if pat:
+        for s in ep.scenes:
+            base = spoken(s["text"])
+            for m in pat.finditer(base):
+                k = m.group(0)
+                used[k] = used.get(k, 0) + 1
+                example.setdefault(k, base[max(0, m.start() - 6):m.end() + 6])
+    lines = [f"# 読みの確認表: {args.slug}", "",
+             "読み上げ（ElevenLabs）に渡す前に、漢字をこの読みでひらがなに開いています。字幕は漢字のままです。",
+             "読みがおかしいものがあれば `research/yomi.yaml` を直して `ep.py gen voice` で作り直します（直した章だけ再課金）。", "",
+             "| 表記 | よみ | 回数 | 例 |", "|---|---|---|---|"]
+    for k in sorted(used, key=lambda k: (-used[k], k)):
+        lines.append(f"| {k} | {table[k]} | {used[k]} | …{example[k]}… |")
+    unused = [k for k in table if k not in used]
+    if unused:
+        lines += ["", f"台本に出てこない表記（{len(unused)}件）: " + "、".join(unused)]
+    out = ep.dir / "research" / "yomi-check.md"
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    chars = sum(len(c["speech"]) for c in ep.chapters)
+    print(f"読み表 {len(table)}語（台本で使ったもの {len(used)}語）→ 確認表 {out.relative_to(ROOT)}")
+    print(f"読み上げ文 {chars:,}字（{len(ep.chapters)}章）")
+    if left:
+        print(f"漢字が残っているシーン {len(left)}件（ep.py yomi {args.slug} --init で未記入の語を読み表に足せます）:")
+        for sid, ws in left.items():
+            print(f"  {sid}: {'、'.join(ws)}")
+        raise SystemExit(1)
+    print("漢字の残り: 0（すべてかなで読み上げます）")
+
+
 def cmd_subs(args):
     """字幕を作り直す。--burn なら、記録してある書き出し（state の <stage>_raw）に焼き込み直す（本編の再レンダリング不要）。"""
     made = make_subtitles(args.slug)
@@ -2024,6 +2106,10 @@ def cmd_gen(args):
         if ep.voice_provider != "elevenlabs":
             raise EpError("voice.provider が elevenlabs ではありません（HypiHub は ep.py build voice）")
         need_vo = [c for c in ep.chapters if not media_for(slug, c["vo"]) or not align_for(slug, c["vo"])]
+        left = kanji_left(ep)
+        if need_vo and cfg["voice"]["elevenlabs"].get("kana") and left:
+            raise EpError(f"読み上げ文に漢字が残っています（{len(left)}シーン。例 {next(iter(left))}: {'、'.join(next(iter(left.values()))[:5])}）。"
+                          f"ElevenLabs は漢字を読み違えるので、research/yomi.yaml に読みを書いてください（ep.py yomi {slug} --init）")
         chars = sum(len(c["speech"]) for c in need_vo)
         if need_vo:
             paid = True
@@ -2647,6 +2733,8 @@ def main():
     p = sub.add_parser("qa"); p.add_argument("slug"); p.add_argument("--video"); p.set_defaults(f=cmd_qa)
     p = sub.add_parser("render"); p.add_argument("slug"); p.add_argument("--minutes", type=float, default=4.0)
     p.set_defaults(f=cmd_render)
+    p = sub.add_parser("yomi"); p.add_argument("slug"); p.add_argument("--init", action="store_true")
+    p.set_defaults(f=cmd_yomi)
     p = sub.add_parser("subs"); p.add_argument("slug"); p.add_argument("--burn", action="store_true")
     p.add_argument("--stage", default="final"); p.set_defaults(f=cmd_subs)
     p = sub.add_parser("status"); p.add_argument("slug"); p.set_defaults(f=cmd_status)
