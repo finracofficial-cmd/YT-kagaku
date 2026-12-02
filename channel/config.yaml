@@ -28,8 +28,11 @@ voice:
   provider: elevenlabs
   elevenlabs:
     voice_id: ok4ERsdqy0XfV8XdOi3U    # Takashi - Calm Narrator（ボイスライブラリ・日本語で検証済み。2026-11-30 オーナーが決定）
-    model_id: eleven_multilingual_v2  # 長いナレーションで安定。表情を強めたいなら eleven_v3
-    kana: true                        # 読み上げ文の漢字を research/yomi.yaml ですべてひらがなに開く（v2 は漢字を中国語読みすることがある。石炭→じったん 2026-12-02）
+    model_id: eleven_v4               # 2026-12-02 オーナーが試聴して決定。multilingual v2 は日本語の抑揚が外国人っぽく（「中国人みたい」）、
+                                      # 漢字を中国語読みすることもあった（石炭→じったん）。v4 は漢字のままで正しく読めた
+    language_code: ja                 # 言語を日本語に固定する（v4・v3・v2.5 で使える）
+    kana: false                       # true で読み上げ文の漢字を research/yomi.yaml ですべてひらがなに開く（multilingual v2 用の対策）。
+                                      # ひらがなだけだと語の切れ目が伝わらず抑揚が不自然になるので、v4 では使わない。読みの修正は [[表記|よみ]] で
     output_format: mp3_44100_192
     settings: {stability: 0.6, similarity_boost: 0.8, style: 0.05, use_speaker_boost: true, speed: 0.9}   # 1.0 だと約6.8字/秒で速い（2026-11-30 試聴）
   # ---- 以下は provider: hypihub のときに使う

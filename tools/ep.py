@@ -283,7 +283,9 @@ class Episode:
         self.cfg = cfg
         self.dir = ep_dir(slug)
         self.data = load_episode(slug)
-        self.yomi = load_yomi(self.dir / "research" / "yomi.yaml")
+        # 読み表（research/yomi.yaml）で漢字をかなに開くのは voice.elevenlabs.kana が true のときだけ
+        kana = cfg["voice"].get("provider") == "elevenlabs" and bool((cfg["voice"].get("elevenlabs") or {}).get("kana"))
+        self.yomi = load_yomi(self.dir / "research" / "yomi.yaml") if kana else {}
         self.yomi_re = yomi_pattern(self.yomi)
         self.dryrun = dryrun
         sc = subtitle_cfg(cfg)
@@ -303,6 +305,8 @@ class Episode:
             el = vc["elevenlabs"]
             self.voice_key = ("eleven", el["voice_id"], el["model_id"], el.get("output_format", ""),
                               json.dumps(el.get("settings") or {}, sort_keys=True))
+            if el.get("language_code"):
+                self.voice_key += (el["language_code"],)
         else:
             self.voice_key = (self.clone_model, self.voice_sha)
         im = cfg["images"]
@@ -1697,6 +1701,7 @@ def kanji_left(ep) -> dict:
 def cmd_yomi(args):
     """読み上げ文の漢字が読み表（research/yomi.yaml）で全部かなになっているかを確かめ、確認表を書き出す。"""
     cfg = load_config()
+    cfg["voice"].setdefault("elevenlabs", {})["kana"] = True    # この確認はかなに開く前提で行う
     ep = Episode(args.slug, cfg)
     path = ep.dir / "research" / "yomi.yaml"
     left = kanji_left(ep)
@@ -2172,7 +2177,7 @@ def cmd_gen(args):
             prev = ep.chapters[i - 1]["speech"] if i > 0 else None
             nxt = ep.chapters[i + 1]["speech"] if i + 1 < len(ep.chapters) else None
             audio, align = gen.eleven_tts(ch["speech"], el["voice_id"], el["model_id"], el.get("output_format", "mp3_44100_192"),
-                                          el.get("settings") or {}, prev, nxt)
+                                          el.get("settings") or {}, prev, nxt, el.get("language_code"))
             d = ep.dir / "media" / "voice"
             d.mkdir(parents=True, exist_ok=True)
             (d / f"{ch['vo']}{ext}").write_bytes(audio)

@@ -95,9 +95,12 @@ def eleven_subscription() -> dict:
 
 
 def eleven_tts(text: str, voice_id: str, model_id: str, output_format: str, settings: dict,
-               previous_text: str | None = None, next_text: str | None = None) -> tuple[bytes, dict]:
-    """1章ぶんの読み上げ。音声（バイト列）と文字単位のタイミングを返す。"""
+               previous_text: str | None = None, next_text: str | None = None,
+               language_code: str | None = None) -> tuple[bytes, dict]:
+    """1章ぶんの読み上げ。音声（バイト列）と文字単位のタイミングを返す。language_code（ja など）で言語を固定できる。"""
     payload = {"text": text, "model_id": model_id, "voice_settings": settings or {}}
+    if language_code:
+        payload["language_code"] = language_code
     if previous_text:
         payload["previous_text"] = previous_text[-300:]
     if next_text:
