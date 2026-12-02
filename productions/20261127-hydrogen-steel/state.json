@@ -129,7 +129,19 @@
     "vid-1ae87067.video": "stock",
     "vid-e14ffab0.video": "stock",
     "vid-d527dbfb.video": "stock",
-    "vid-66878d40.video": "stock"
+    "vid-66878d40.video": "stock",
+    "vo-29a618ad.audio": "elevenlabs",
+    "vo-829db2d8.audio": "elevenlabs",
+    "vo-6dc81f08.audio": "elevenlabs",
+    "vo-3c28ca39.audio": "elevenlabs",
+    "vo-2187909f.audio": "elevenlabs",
+    "vo-b525d078.audio": "elevenlabs",
+    "vo-d01f9622.audio": "elevenlabs",
+    "vo-7620f57f.audio": "elevenlabs",
+    "vo-28e69dd3.audio": "elevenlabs",
+    "vo-560ac5a0.audio": "elevenlabs",
+    "vo-a900eff4.audio": "elevenlabs",
+    "vo-3445a489.audio": "elevenlabs"
   },
   "builds": [
     {
@@ -311,7 +323,19 @@
     "vo-9d0c44bd": 148.37551,
     "vo-acc84f1d": 51.173878,
     "vo-9a968b52": 80.927347,
-    "vo-b6610b82": 148.323265
+    "vo-b6610b82": 148.323265,
+    "vo-29a618ad": 38.29551,
+    "vo-829db2d8": 73.16898,
+    "vo-6dc81f08": 103.47102,
+    "vo-3c28ca39": 122.906122,
+    "vo-2187909f": 147.983673,
+    "vo-b525d078": 133.825306,
+    "vo-d01f9622": 164.075102,
+    "vo-7620f57f": 153.521633,
+    "vo-28e69dd3": 153.051429,
+    "vo-560ac5a0": 151.666939,
+    "vo-a900eff4": 50.337959,
+    "vo-3445a489": 79.229388
   },
   "video_credits": {
     "vid-d9b6b439": {
