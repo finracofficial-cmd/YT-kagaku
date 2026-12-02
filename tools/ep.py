@@ -1769,11 +1769,13 @@ def cmd_subs(args):
 
 def loud_filter(src: Path, target: float = -14.0) -> str:
     """YouTube 向けに -14 LUFS へそろえる音声フィルタ。全体に一定の音量をかけ、ピークだけをリミッターで抑える。
-    （loudnorm の動的モードは、ナレーションの合間に BGM を持ち上げて「ふわっ」と大きくするので使わない）"""
+    （loudnorm の動的モードは、ナレーションの合間に BGM を持ち上げて「ふわっ」と大きくするので使わない）
+    リミッターは 4 倍にアップサンプリングしてからかける（サンプル間のピーク＝トゥルーピークも抑えるため。
+    48kHz のままだと AAC にしたあとピークが 0 dBFS を超えることがあった）。"""
     i = lufs(src)
     if i is None:
         return "loudnorm=I=-14:TP=-1.5:LRA=11"
-    return f"volume={target - i:.2f}dB,alimiter=limit=0.84:level=false"
+    return f"volume={target - i:.2f}dB,aresample=192000,alimiter=limit=0.84:level=false,aresample=48000"
 
 
 def loudnorm(src: Path, dst: Path):
