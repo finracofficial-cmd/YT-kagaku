@@ -1,0 +1,870 @@
+{
+  "outputs": {
+    "img-d84cdabd.image": "source",
+    "img-4341b3d1.image": "source",
+    "img-5ba2ece1.image": "source",
+    "img-21784379.image": "source",
+    "img-32ee6039.image": "source",
+    "img-a2f7a6ed.image": "source",
+    "img-d0521a16.image": "source",
+    "img-b1d32d8c.image": "source",
+    "img-092c26a8.image": "source",
+    "img-da87d431.image": "source",
+    "img-b3a1a541.image": "source",
+    "img-f376dd29.image": "source",
+    "img-7f14adfc.image": "source",
+    "img-049c2f2b.image": "source",
+    "img-e5685836.image": "source",
+    "img-94540bfb.image": "source",
+    "img-10272e8e.image": "source",
+    "vid-1fd89ce1.video": "stock",
+    "vid-8b603ae0.video": "stock",
+    "vid-adfc20e4.video": "stock",
+    "vid-eaeff481.video": "stock",
+    "vid-dacf0c6d.video": "stock",
+    "vid-f8a08b23.video": "stock",
+    "vid-0f206937.video": "stock",
+    "vid-ee16224a.video": "stock",
+    "vid-3df0d7c7.video": "stock",
+    "vid-2d017a94.video": "stock",
+    "vid-a5f6bb79.video": "stock",
+    "vid-09a6a65d.video": "stock",
+    "vid-36a1bbbb.video": "stock",
+    "vid-10f9f544.video": "stock",
+    "vid-135d5aa0.video": "stock",
+    "vid-72b940a2.video": "stock",
+    "vid-b4f20e3d.video": "stock",
+    "vid-a93f6b8c.video": "stock",
+    "vid-fc1fb39d.video": "stock",
+    "vid-a335a849.video": "stock",
+    "vid-d7c7d4b1.video": "stock",
+    "vid-468abeb4.video": "stock",
+    "vid-3658a611.video": "stock",
+    "vid-6e42d946.video": "stock",
+    "vid-a783ecdc.video": "stock",
+    "vid-94e8d23e.video": "stock",
+    "vid-20980e97.video": "stock",
+    "vid-91042c5f.video": "stock",
+    "vid-dbc0350f.video": "stock",
+    "vid-a94c1dfb.video": "stock",
+    "vid-1a4d1a46.video": "stock",
+    "vid-686238d3.video": "stock",
+    "vid-94e0b2e9.video": "stock",
+    "vid-18f66a67.video": "stock",
+    "vid-06943d92.video": "stock",
+    "vid-06ee4241.video": "stock",
+    "vid-528aa877.video": "stock",
+    "vid-ad788ab3.video": "stock",
+    "vid-9f08def0.video": "stock",
+    "vid-8336d060.video": "stock",
+    "vid-72e15fa9.video": "stock",
+    "vid-da4dbf94.video": "stock",
+    "vid-4d2665fe.video": "stock",
+    "vid-87fa6657.video": "stock",
+    "vid-d0e52136.video": "stock",
+    "vid-6d457c79.video": "stock",
+    "vid-01d9f55b.video": "stock",
+    "vid-4377ee97.video": "stock",
+    "vid-8df30f6e.video": "stock",
+    "vid-e0f7eda2.video": "stock",
+    "vid-320dd79b.video": "stock",
+    "vid-6a75228e.video": "stock",
+    "vid-80652c3d.video": "stock",
+    "vid-36deb3bc.video": "stock",
+    "vid-b5d84a69.video": "stock",
+    "vid-ba3706a6.video": "stock",
+    "vid-05ede162.video": "stock",
+    "vid-48c57306.video": "stock",
+    "vid-de5ecfb2.video": "stock",
+    "vid-bbae88bc.video": "stock",
+    "vid-c3e71b53.video": "stock",
+    "vid-bc069e68.video": "stock",
+    "vid-11f55260.video": "stock",
+    "vid-09d384bb.video": "stock",
+    "vid-d580fb04.video": "stock",
+    "vid-9f997da9.video": "stock",
+    "vid-e91e5564.video": "stock",
+    "vid-4660309f.video": "stock",
+    "vid-365d30f9.video": "stock",
+    "vid-40a25c9a.video": "stock",
+    "vid-8029be84.video": "stock",
+    "vid-db3fe924.video": "stock",
+    "vid-08088bf4.video": "stock",
+    "vid-d2ff5291.video": "stock",
+    "vid-543e7d83.video": "stock",
+    "vid-5dc19fc8.video": "stock",
+    "vid-ce2be466.video": "stock",
+    "vid-86a20ae8.video": "stock",
+    "vid-edadd335.video": "stock",
+    "vid-01fec5d3.video": "stock",
+    "vid-9c80ed38.video": "stock",
+    "vid-65f3b625.video": "stock",
+    "vid-3595b6e3.video": "stock",
+    "vid-53ba086d.video": "stock",
+    "vid-b6e69b02.video": "stock",
+    "vid-e7f7fe92.video": "stock",
+    "vid-a94001d6.video": "stock",
+    "vid-7b73f00d.video": "stock",
+    "vid-4c3269a9.video": "stock",
+    "vid-2632b2ba.video": "stock",
+    "vid-c0c78454.video": "stock",
+    "vid-da1d6fcb.video": "stock",
+    "vid-956986e8.video": "stock",
+    "vid-bda0a054.video": "stock",
+    "vid-870de302.video": "stock",
+    "img-b20b7f56.image": "source",
+    "img-5c00753c.image": "source",
+    "vid-8ca89c00.video": "stock",
+    "vid-d2cf68a7.video": "stock",
+    "vid-f6a1a32d.video": "stock",
+    "vid-95804411.video": "stock",
+    "vid-e62160db.video": "stock",
+    "vid-37102564.video": "stock",
+    "vid-04d6e4c0.video": "stock",
+    "vid-97ffafba.video": "stock",
+    "vid-8508e367.video": "stock"
+  },
+  "builds": [
+    {
+      "id": "bld_20261203T025431771Z_CB67BB121C",
+      "stage": "animatic",
+      "paid_requests": 0,
+      "submitted": "2026-12-03T02:54:39",
+      "status": "submitted",
+      "run": "productions/20261203-domestic-drone/runs/animatic.svrun",
+      "placeholder_voice": true
+    }
+  ],
+  "durations": {},
+  "video_credits": {
+    "vid-1fd89ce1": {
+      "query": "drone rain",
+      "provider": "pexels",
+      "stock_id": 12718913,
+      "page_url": "https://www.pexels.com/video/rain-from-clouds-over-town-12718913/",
+      "user": "K"
+    },
+    "vid-8b603ae0": {
+      "query": "drone flying",
+      "provider": "pexels",
+      "stock_id": 39549847,
+      "page_url": "https://www.pexels.com/video/drone-flying-through-bright-blue-sky-39549847/",
+      "user": "Sergei Starostin"
+    },
+    "vid-adfc20e4": {
+      "query": "drone camera",
+      "provider": "pexels",
+      "stock_id": 39549848,
+      "page_url": "https://www.pexels.com/video/drone-flying-at-twilight-over-paved-surface-39549848/",
+      "user": "Sergei Starostin"
+    },
+    "vid-eaeff481": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386619,
+      "page_url": "https://www.pexels.com/video/modern-automated-warehouse-conveyor-system-32386619/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-dacf0c6d": {
+      "query": "old factory building",
+      "provider": "pexels",
+      "stock_id": 34383344,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-abandoned-industrial-factory-34383344/",
+      "user": "Wayne Speedy"
+    },
+    "vid-f8a08b23": {
+      "query": "drone flying",
+      "provider": "pexels",
+      "stock_id": 18352221,
+      "page_url": "https://www.pexels.com/video/a-drone-flying-in-the-sky-at-sunset-18352221/",
+      "user": "yaman ozuduru"
+    },
+    "vid-0f206937": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb94444",
+      "page_url": "https://pixabay.com/videos/id-94444/",
+      "user": "RoyBuri"
+    },
+    "vid-ee16224a": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386533,
+      "page_url": "https://www.pexels.com/video/automated-industrial-production-line-in-action-32386533/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-3df0d7c7": {
+      "query": "drone flying",
+      "provider": "pexels",
+      "stock_id": 39549850,
+      "page_url": "https://www.pexels.com/video/flying-drone-in-scenic-outdoor-setting-39549850/",
+      "user": "Sergei Starostin"
+    },
+    "vid-2d017a94": {
+      "query": "rice field aerial",
+      "provider": "pixabay",
+      "stock_id": "pb388001",
+      "page_url": "https://pixabay.com/videos/id-388001/",
+      "user": "AlifAhmad_1117"
+    },
+    "vid-a5f6bb79": {
+      "query": "nagoya",
+      "provider": "pexels",
+      "stock_id": 20391424,
+      "page_url": "https://www.pexels.com/video/a-view-of-the-city-from-a-high-rise-building-20391424/",
+      "user": "Cheng"
+    },
+    "vid-09a6a65d": {
+      "query": "japan government building",
+      "provider": "pexels",
+      "stock_id": 36227299,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-historic-neoclassical-building-36227299/",
+      "user": "Alexander Mass"
+    },
+    "vid-36a1bbbb": {
+      "query": "yen",
+      "provider": "pexels",
+      "stock_id": 8479054,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-person-computing-8479054/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-10f9f544": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386569,
+      "page_url": "https://www.pexels.com/video/high-tech-automated-manufacturing-process-32386569/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-135d5aa0": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb138650",
+      "page_url": "https://pixabay.com/videos/id-138650/",
+      "user": "1ucci"
+    },
+    "vid-72b940a2": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386590,
+      "page_url": "https://www.pexels.com/video/advanced-robotics-in-automated-factory-32386590/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-b4f20e3d": {
+      "query": "rice field aerial",
+      "provider": "pexels",
+      "stock_id": 4878656,
+      "page_url": "https://www.pexels.com/video/drone-footage-of-agricultural-land-4878656/",
+      "user": "Tom Fisk"
+    },
+    "vid-a93f6b8c": {
+      "query": "circuit board",
+      "provider": "pexels",
+      "stock_id": 3866849,
+      "page_url": "https://www.pexels.com/video/close-up-footage-of-an-electronic-circuit-board-3866849/",
+      "user": "Steve B"
+    },
+    "vid-fc1fb39d": {
+      "query": "agriculture drone spraying",
+      "provider": "pexels",
+      "stock_id": 34182419,
+      "page_url": "https://www.pexels.com/video/drone-technology-advancing-modern-agriculture-34182419/",
+      "user": "Magda Ehlers"
+    },
+    "vid-a335a849": {
+      "query": "container port",
+      "provider": "pexels",
+      "stock_id": 32747083,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-bustling-container-port-32747083/",
+      "user": "Toàn BDS"
+    },
+    "vid-d7c7d4b1": {
+      "query": "drone flying",
+      "provider": "pixabay",
+      "stock_id": "pb27363",
+      "page_url": "https://pixabay.com/videos/id-27363/",
+      "user": "TheNabinRai"
+    },
+    "vid-468abeb4": {
+      "query": "earthquake damage",
+      "provider": "pixabay",
+      "stock_id": "pb338958",
+      "page_url": "https://pixabay.com/videos/id-338958/",
+      "user": "MrWashingt0n"
+    },
+    "vid-3658a611": {
+      "query": "quadcopter close up",
+      "provider": "pexels",
+      "stock_id": 4207978,
+      "page_url": "https://www.pexels.com/video/a-close-up-shot-of-a-drone-propeller-spinning-4207978/",
+      "user": "K"
+    },
+    "vid-6e42d946": {
+      "query": "drone camera",
+      "provider": "pexels",
+      "stock_id": 39549832,
+      "page_url": "https://www.pexels.com/video/high-tech-grey-drone-on-urban-pavement-39549832/",
+      "user": "Sergei Starostin"
+    },
+    "vid-a783ecdc": {
+      "query": "japan government building",
+      "provider": "pexels",
+      "stock_id": 20391410,
+      "page_url": "https://www.pexels.com/video/a-view-of-a-city-from-a-high-rise-building-20391410/",
+      "user": "Cheng"
+    },
+    "vid-94e8d23e": {
+      "query": "container port",
+      "provider": "pexels",
+      "stock_id": 35907902,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-busy-shipping-port-at-dusk-35907902/",
+      "user": "willy one"
+    },
+    "vid-20980e97": {
+      "query": "electronics assembly",
+      "provider": "pexels",
+      "stock_id": 7423954,
+      "page_url": "https://www.pexels.com/video/person-using-a-soldering-iron-7423954/",
+      "user": "Gustavo Fring"
+    },
+    "vid-91042c5f": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386536,
+      "page_url": "https://www.pexels.com/video/automated-factory-conveyor-in-action-32386536/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-dbc0350f": {
+      "query": "japan government building",
+      "provider": "pexels",
+      "stock_id": 18413834,
+      "page_url": "https://www.pexels.com/video/tokio-18413834/",
+      "user": "Timo Volz"
+    },
+    "vid-a94c1dfb": {
+      "query": "lathe",
+      "provider": "pexels",
+      "stock_id": 8322146,
+      "page_url": "https://www.pexels.com/video/a-person-sanding-a-metal-8322146/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-1a4d1a46": {
+      "query": "electronics assembly",
+      "provider": "pexels",
+      "stock_id": 7314027,
+      "page_url": "https://www.pexels.com/video/industry-lens-blur-travel-7314027/",
+      "user": "kaboompics"
+    },
+    "vid-686238d3": {
+      "query": "circuit board",
+      "provider": "pexels",
+      "stock_id": 6754822,
+      "page_url": "https://www.pexels.com/video/close-up-shot-of-a-printed-circuit-board-6754822/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-94e0b2e9": {
+      "query": "lithium battery",
+      "provider": "pexels",
+      "stock_id": 36167827,
+      "page_url": "https://www.pexels.com/video/electrician-working-on-industrial-battery-bank-36167827/",
+      "user": "Mumtaz  Niazi"
+    },
+    "vid-18f66a67": {
+      "query": "steering wheel",
+      "provider": "pixabay",
+      "stock_id": "pb123666",
+      "page_url": "https://pixabay.com/videos/id-123666/",
+      "user": "blackmarketmusic"
+    },
+    "vid-06943d92": {
+      "query": "soldering",
+      "provider": "pexels",
+      "stock_id": 7314033,
+      "page_url": "https://www.pexels.com/video/person-using-soldering-iron-while-repairing-circuit-board-7314033/",
+      "user": "kaboompics"
+    },
+    "vid-06ee4241": {
+      "query": "electric motor",
+      "provider": "pexels",
+      "stock_id": 856084,
+      "page_url": "https://www.pexels.com/video/exhaust-fan-856084/",
+      "user": "Pixabay"
+    },
+    "vid-528aa877": {
+      "query": "quadcopter close up",
+      "provider": "pexels",
+      "stock_id": 39549840,
+      "page_url": "https://www.pexels.com/video/modern-drone-on-pavement-39549840/",
+      "user": "Sergei Starostin"
+    },
+    "vid-ad788ab3": {
+      "query": "circuit board",
+      "provider": "pexels",
+      "stock_id": 6754820,
+      "page_url": "https://www.pexels.com/video/printed-circuit-board-close-up-6754820/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-9f08def0": {
+      "query": "semiconductor",
+      "provider": "pixabay",
+      "stock_id": "pb13370",
+      "page_url": "https://pixabay.com/videos/id-13370/",
+      "user": "Art-Production"
+    },
+    "vid-8336d060": {
+      "query": "drone flying",
+      "provider": "pexels",
+      "stock_id": 39118274,
+      "page_url": "https://www.pexels.com/video/drone-hovering-near-historic-architecture-39118274/",
+      "user": "Media Hopper Studio"
+    },
+    "vid-72e15fa9": {
+      "query": "strong wind trees",
+      "provider": "pexels",
+      "stock_id": 39273036,
+      "page_url": "https://www.pexels.com/video/scenic-beech-forest-on-danish-coastline-39273036/",
+      "user": "Sergey Guk"
+    },
+    "vid-da4dbf94": {
+      "query": "electronics assembly",
+      "provider": "pexels",
+      "stock_id": 7325841,
+      "page_url": "https://www.pexels.com/video/a-person-holding-an-electronic-chip-7325841/",
+      "user": "kaboompics"
+    },
+    "vid-4d2665fe": {
+      "query": "weaving loom",
+      "provider": "pexels",
+      "stock_id": 32655899,
+      "page_url": "https://www.pexels.com/video/artisan-weaving-on-traditional-loom-32655899/",
+      "user": "Magda Ehlers"
+    },
+    "vid-87fa6657": {
+      "query": "weaving loom",
+      "provider": "pexels",
+      "stock_id": 32655896,
+      "page_url": "https://www.pexels.com/video/handweaving-with-loom-and-alpaca-wool-32655896/",
+      "user": "Magda Ehlers"
+    },
+    "vid-d0e52136": {
+      "query": "cnc machine",
+      "provider": "pexels",
+      "stock_id": 9033891,
+      "page_url": "https://www.pexels.com/video/a-machine-is-cutting-metal-with-a-metal-cutting-tool-9033891/",
+      "user": "Daniel Smyth"
+    },
+    "vid-6d457c79": {
+      "query": "container port",
+      "provider": "pexels",
+      "stock_id": 30261704,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-busy-container-terminal-30261704/",
+      "user": "Toàn BDS"
+    },
+    "vid-01d9f55b": {
+      "query": "semiconductor",
+      "provider": "pexels",
+      "stock_id": 6755158,
+      "page_url": "https://www.pexels.com/video/close-up-shot-of-electronic-chip-6755158/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-4377ee97": {
+      "query": "old factory building",
+      "provider": "pexels",
+      "stock_id": 30051697,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-historic-factory-in-yorkshire-30051697/",
+      "user": "David Pickup |  Advertising & Marketing  🇬🇧"
+    },
+    "vid-8df30f6e": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386532,
+      "page_url": "https://www.pexels.com/video/industrial-robot-arm-in-high-tech-factory-32386532/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-e0f7eda2": {
+      "query": "cnc machine",
+      "provider": "pexels",
+      "stock_id": 36591394,
+      "page_url": "https://www.pexels.com/video/precision-cnc-machine-metalworking-process-36591394/",
+      "user": "AnkhMark"
+    },
+    "vid-320dd79b": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb109642",
+      "page_url": "https://pixabay.com/videos/id-109642/",
+      "user": "mickhenson"
+    },
+    "vid-6a75228e": {
+      "query": "soldering",
+      "provider": "pexels",
+      "stock_id": 3865789,
+      "page_url": "https://www.pexels.com/video/close-up-view-of-a-melting-solder-3865789/",
+      "user": "Steve B"
+    },
+    "vid-80652c3d": {
+      "query": "soldering",
+      "provider": "pexels",
+      "stock_id": 6754826,
+      "page_url": "https://www.pexels.com/video/gadget-repair-using-a-soldering-iron-6754826/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-36deb3bc": {
+      "query": "electronics assembly",
+      "provider": "pexels",
+      "stock_id": 4709393,
+      "page_url": "https://www.pexels.com/video/a-person-is-working-on-a-project-with-a-small-piece-of-electronics-4709393/",
+      "user": "cottonbro studio"
+    },
+    "vid-b5d84a69": {
+      "query": "drone flying",
+      "provider": "pixabay",
+      "stock_id": "pb126412",
+      "page_url": "https://pixabay.com/videos/id-126412/",
+      "user": "orlandoalan"
+    },
+    "vid-ba3706a6": {
+      "query": "circuit board",
+      "provider": "pexels",
+      "stock_id": 6754818,
+      "page_url": "https://www.pexels.com/video/close-up-view-of-a-motherboard-6754818/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-05ede162": {
+      "query": "drone camera",
+      "provider": "pexels",
+      "stock_id": 31904479,
+      "page_url": "https://www.pexels.com/video/octocopter-drone-with-advanced-sensors-31904479/",
+      "user": "TimePRO TV"
+    },
+    "vid-48c57306": {
+      "query": "mining",
+      "provider": "pexels",
+      "stock_id": 35362239,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-expansive-open-pit-mine-35362239/",
+      "user": "celal keser"
+    },
+    "vid-de5ecfb2": {
+      "query": "factory assembly line",
+      "provider": "pixabay",
+      "stock_id": "pb40054",
+      "page_url": "https://pixabay.com/videos/id-40054/",
+      "user": "AlexKopeykin"
+    },
+    "vid-bbae88bc": {
+      "query": "drone pilot",
+      "provider": "pexels",
+      "stock_id": 39118273,
+      "page_url": "https://www.pexels.com/video/drone-controller-operation-in-outdoor-setting-39118273/",
+      "user": "Media Hopper Studio"
+    },
+    "vid-c3e71b53": {
+      "query": "factory assembly line",
+      "provider": "pexels",
+      "stock_id": 32386567,
+      "page_url": "https://www.pexels.com/video/close-up-of-machinery-in-manufacturing-process-32386567/",
+      "user": "Usman AbdulrasheedGambo"
+    },
+    "vid-bc069e68": {
+      "query": "drone camera",
+      "provider": "pexels",
+      "stock_id": 39549849,
+      "page_url": "https://www.pexels.com/video/hand-operating-drone-on-pavement-39549849/",
+      "user": "Sergei Starostin"
+    },
+    "vid-11f55260": {
+      "query": "drone rain",
+      "provider": "pexels",
+      "stock_id": 12718910,
+      "page_url": "https://www.pexels.com/video/overcast-and-rainfall-over-city-12718910/",
+      "user": "K"
+    },
+    "vid-09d384bb": {
+      "query": "drone camera",
+      "provider": "pexels",
+      "stock_id": 11762315,
+      "page_url": "https://www.pexels.com/video/drone-on-exposition-11762315/",
+      "user": "wowi allinsky"
+    },
+    "vid-d580fb04": {
+      "query": "drone camera",
+      "provider": "pixabay",
+      "stock_id": "pb276605",
+      "page_url": "https://pixabay.com/videos/id-276605/",
+      "user": "Drone4u"
+    },
+    "vid-9f997da9": {
+      "query": "quadcopter close up",
+      "provider": "pexels",
+      "stock_id": 39549838,
+      "page_url": "https://www.pexels.com/video/drone-landing-on-paved-surface-39549838/",
+      "user": "Sergei Starostin"
+    },
+    "vid-e91e5564": {
+      "query": "quadcopter close up",
+      "provider": "pexels",
+      "stock_id": 7132169,
+      "page_url": "https://www.pexels.com/video/a-person-inserting-battery-on-a-drone-7132169/",
+      "user": "MrColo"
+    },
+    "vid-4660309f": {
+      "query": "drone pilot",
+      "provider": "pexels",
+      "stock_id": 3946072,
+      "page_url": "https://www.pexels.com/video/hands-technology-white-tools-3946072/",
+      "user": "cottonbro studio"
+    },
+    "vid-365d30f9": {
+      "query": "drone pilot",
+      "provider": "pexels",
+      "stock_id": 3946210,
+      "page_url": "https://www.pexels.com/video/technology-white-devices-device-3946210/",
+      "user": "cottonbro studio"
+    },
+    "vid-40a25c9a": {
+      "query": "workshop",
+      "provider": "pexels",
+      "stock_id": 7520877,
+      "page_url": "https://www.pexels.com/video/tools-used-in-glass-making-7520877/",
+      "user": "cottonbro studio"
+    },
+    "vid-8029be84": {
+      "query": "cnc machine",
+      "provider": "pexels",
+      "stock_id": 31751327,
+      "page_url": "https://www.pexels.com/video/automated-industrial-drilling-machine-in-action-31751327/",
+      "user": "Dominik Zítka"
+    },
+    "vid-db3fe924": {
+      "query": "agriculture drone spraying",
+      "provider": "pexels",
+      "stock_id": 34182418,
+      "page_url": "https://www.pexels.com/video/aerial-drone-spraying-technology-on-farm-field-34182418/",
+      "user": "Magda Ehlers"
+    },
+    "vid-08088bf4": {
+      "query": "quadcopter close up",
+      "provider": "pexels",
+      "stock_id": 39549843,
+      "page_url": "https://www.pexels.com/video/aerial-drone-hovering-in-suburban-setting-39549843/",
+      "user": "Sergei Starostin"
+    },
+    "vid-d2ff5291": {
+      "query": "washington dc",
+      "provider": "pixabay",
+      "stock_id": "pb239278",
+      "page_url": "https://pixabay.com/videos/id-239278/",
+      "user": "InOldNews"
+    },
+    "vid-543e7d83": {
+      "query": "washington dc",
+      "provider": "pexels",
+      "stock_id": 29188205,
+      "page_url": "https://www.pexels.com/video/iconic-view-of-white-house-on-sunny-day-29188205/",
+      "user": "In Old News LLC"
+    },
+    "vid-5dc19fc8": {
+      "query": "drone flying",
+      "provider": "pexels",
+      "stock_id": 39549854,
+      "page_url": "https://www.pexels.com/video/aerial-drone-captures-scenic-view-of-tropical-garden-39549854/",
+      "user": "Sergei Starostin"
+    },
+    "vid-ce2be466": {
+      "query": "container port",
+      "provider": "pexels",
+      "stock_id": 30281175,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-busy-shipping-port-terminal-30281175/",
+      "user": "Toàn BDS"
+    },
+    "vid-86a20ae8": {
+      "query": "circuit board",
+      "provider": "pixabay",
+      "stock_id": "pb47217",
+      "page_url": "https://pixabay.com/videos/id-47217/",
+      "user": "nanoslavic"
+    },
+    "vid-edadd335": {
+      "query": "kyiv",
+      "provider": "pexels",
+      "stock_id": 13414116,
+      "page_url": "https://www.pexels.com/video/drone-view-of-the-dnieper-river-in-the-city-of-kiev-ukraine-13414116/",
+      "user": "utopia 36"
+    },
+    "vid-01fec5d3": {
+      "query": "container port",
+      "provider": "pixabay",
+      "stock_id": "pb23008",
+      "page_url": "https://pixabay.com/videos/id-23008/",
+      "user": "bellergy"
+    },
+    "vid-9c80ed38": {
+      "query": "kyiv",
+      "provider": "pexels",
+      "stock_id": 12107267,
+      "page_url": "https://www.pexels.com/video/river-in-kiev-12107267/",
+      "user": "utopia 36"
+    },
+    "vid-65f3b625": {
+      "query": "taipei",
+      "provider": "pexels",
+      "stock_id": 19498518,
+      "page_url": "https://www.pexels.com/video/sunny-day-in-taipei-city-19498518/",
+      "user": "Timo Volz"
+    },
+    "vid-3595b6e3": {
+      "query": "lathe",
+      "provider": "pexels",
+      "stock_id": 6263179,
+      "page_url": "https://www.pexels.com/video/close-up-of-a-machine-used-to-cut-metal-6263179/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-53ba086d": {
+      "query": "electronics assembly",
+      "provider": "pexels",
+      "stock_id": 7609195,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-circuit-board-7609195/",
+      "user": "Steve B"
+    },
+    "vid-b6e69b02": {
+      "query": "shenzhen",
+      "provider": "pexels",
+      "stock_id": 35987653,
+      "page_url": "https://www.pexels.com/video/spectacular-shenzhen-skyline-at-night-35987653/",
+      "user": "LayG Traveller"
+    },
+    "vid-e7f7fe92": {
+      "query": "rice field aerial",
+      "provider": "pexels",
+      "stock_id": 4878651,
+      "page_url": "https://www.pexels.com/video/drone-footage-of-rice-fields-4878651/",
+      "user": "Tom Fisk"
+    },
+    "vid-a94001d6": {
+      "query": "cnc machine",
+      "provider": "pexels",
+      "stock_id": 19791092,
+      "page_url": "https://www.pexels.com/video/turning-steel-on-a-cnc-machine-19791092/",
+      "user": "Daniel Smyth"
+    },
+    "vid-7b73f00d": {
+      "query": "agriculture drone spraying",
+      "provider": "pexels",
+      "stock_id": 34182417,
+      "page_url": "https://www.pexels.com/video/modern-farming-with-aerial-drones-in-action-34182417/",
+      "user": "Magda Ehlers"
+    },
+    "vid-4c3269a9": {
+      "query": "drone pilot",
+      "provider": "pexels",
+      "stock_id": 12583856,
+      "page_url": "https://www.pexels.com/video/man-with-a-drone-remote-control-12583856/",
+      "user": "Jonathan Cooper"
+    },
+    "vid-2632b2ba": {
+      "query": "drone pilot",
+      "provider": "pexels",
+      "stock_id": 19224368,
+      "page_url": "https://www.pexels.com/video/dji-mavic-3-pro-19224368/",
+      "user": "Volkan Yılmaz"
+    },
+    "vid-c0c78454": {
+      "query": "electric motor",
+      "provider": "pixabay",
+      "stock_id": "pb41477",
+      "page_url": "https://pixabay.com/videos/id-41477/",
+      "user": "DmitrySteshenko"
+    },
+    "vid-da1d6fcb": {
+      "query": "electronics assembly",
+      "provider": "pixabay",
+      "stock_id": "pb371590",
+      "page_url": "https://pixabay.com/videos/id-371590/",
+      "user": "Media_Hopper_Studio"
+    },
+    "vid-956986e8": {
+      "query": "shinkansen",
+      "provider": "pexels",
+      "stock_id": 31295806,
+      "page_url": "https://www.pexels.com/video/bullet-train-departing-from-modern-station-31295806/",
+      "user": "Arash K"
+    },
+    "vid-bda0a054": {
+      "query": "shinkansen",
+      "provider": "pixabay",
+      "stock_id": "pb66410",
+      "page_url": "https://pixabay.com/videos/id-66410/",
+      "user": "魔理沙のズボラ飯"
+    },
+    "vid-870de302": {
+      "query": "rice field aerial",
+      "provider": "pexels",
+      "stock_id": 36796036,
+      "page_url": "https://www.pexels.com/video/lush-green-paddy-fields-aerial-view-36796036/",
+      "user": "Serg Alesenko"
+    },
+    "vid-8ca89c00": {
+      "query": "shenzhen",
+      "provider": "pexels",
+      "stock_id": 35987648,
+      "page_url": "https://www.pexels.com/video/dynamic-nighttime-skyline-of-shenzhen-towers-35987648/",
+      "user": "LayG Traveller"
+    },
+    "vid-d2cf68a7": {
+      "query": "agriculture drone spraying",
+      "provider": "pexels",
+      "stock_id": 34182416,
+      "page_url": "https://www.pexels.com/video/drone-technology-in-modern-farming-34182416/",
+      "user": "Magda Ehlers"
+    },
+    "vid-f6a1a32d": {
+      "query": "earthquake damage",
+      "provider": "pexels",
+      "stock_id": 33421811,
+      "page_url": "https://www.pexels.com/video/4k-aerial-view-of-urban-destruction-site-33421811/",
+      "user": "Keysi Estrada"
+    },
+    "vid-95804411": {
+      "query": "nagoya",
+      "provider": "pixabay",
+      "stock_id": "pb307855",
+      "page_url": "https://pixabay.com/videos/id-307855/",
+      "user": "Stephnino"
+    },
+    "vid-e62160db": {
+      "query": "old factory building",
+      "provider": "pexels",
+      "stock_id": 39695474,
+      "page_url": "https://www.pexels.com/video/historic-industrial-building-with-tower-39695474/",
+      "user": "Ivan Chumak"
+    },
+    "vid-37102564": {
+      "query": "weaving loom",
+      "provider": "pexels",
+      "stock_id": 32655898,
+      "page_url": "https://www.pexels.com/video/weaving-alpaca-wool-on-traditional-loom-32655898/",
+      "user": "Magda Ehlers"
+    },
+    "vid-04d6e4c0": {
+      "query": "weaving loom",
+      "provider": "pexels",
+      "stock_id": 3967195,
+      "page_url": "https://www.pexels.com/video/a-person-weaving-using-a-loom-3967195/",
+      "user": "K"
+    },
+    "vid-97ffafba": {
+      "query": "cnc machine",
+      "provider": "pexels",
+      "stock_id": 15780166,
+      "page_url": "https://www.pexels.com/video/a-factory-worker-operating-a-laser-cutting-machine-15780166/",
+      "user": "Pilan Filmes"
+    },
+    "vid-8508e367": {
+      "query": "rice field aerial",
+      "provider": "pexels",
+      "stock_id": 36030316,
+      "page_url": "https://www.pexels.com/video/lush-green-terraced-rice-fields-aerial-view-36030316/",
+      "user": "Tom Fisk"
+    }
+  },
+  "placeholder_voice": true
+}
