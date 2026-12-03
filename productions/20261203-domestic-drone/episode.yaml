@@ -101,7 +101,7 @@ chapters:
       label: 愛知県の資料（2026年11月2日）
       prompt: A government document on a desk.
   - text: この法律にもとづく認定をドローンで受けたのは、全国で初めて。国の一覧に載っているのは、今もこの1社だけです。
-    visual: {type: video, stock: japan government building, provider: pexels, pick: 0, prompt: 'Aerial view of government office towers in Tokyo, hazy daylight.'}
+    visual: {type: video, stock: japanese flag, provider: pixabay, pick: 2, prompt: 'The Japanese national flag waving against a grey sky.'}
   - text: 作る場所は、愛知県[[清須市|きよすし]]。[[豊和工業|ほうわこうぎょう]]という会社の敷地の中で、報道によれば本社工場の一角です。
     visual: {type: map, pref: 愛知県, name: 清須市, sub: 豊和工業の敷地の中}
   - text: 工場への投資はおよそ30億円と報じられています。国の助成は最大15億円です。
@@ -585,7 +585,7 @@ chapters:
   - text: それでも、2025年の上半期に輸入したドローン部品の金額の38パーセントは中国からでした。
     visual: {type: video, stock: container port, provider: pixabay, pick: 4, prompt: Container port.}
   - text: ウクライナの研究者は、取材に「ウクライナも欧州も、必要な規模と速さと値段で、中国の供給元をまだ置き換えられない」と話しています。
-    visual: {type: video, stock: kyiv, provider: pexels, pick: 2, prompt: Aerial view of the Dnipro river.}
+    visual: {type: video, stock: ukraine, provider: pixabay, pick: 0, prompt: 'The Ukrainian flag waving over Kyiv at sunset.'}
   - text: 台湾は、中国の部品を使わない供給網を2027年までにつくるため、5年で442億台湾ドル、日本円で2,100億円あまりの予算を組みました。
     visual: {type: video, stock: taipei, provider: pexels, pick: 4, label: 台湾・台北, prompt: Taipei skyline.}
   - text: 日本の基金は139億円。同じ国の基金で、半導体には8,062億円が積まれています。この139億円、皆さんは多いと思いますか、少ないと思いますか。

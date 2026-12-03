@@ -122,7 +122,9 @@
     "vid-37102564.video": "stock",
     "vid-04d6e4c0.video": "stock",
     "vid-97ffafba.video": "stock",
-    "vid-8508e367.video": "stock"
+    "vid-8508e367.video": "stock",
+    "vid-40cf1c63.video": "stock",
+    "vid-1dde9ddf.video": "stock"
   },
   "builds": [
     {
@@ -130,9 +132,10 @@
       "stage": "animatic",
       "paid_requests": 0,
       "submitted": "2026-12-03T02:54:39",
-      "status": "submitted",
+      "status": "complete",
       "run": "productions/20261203-domestic-drone/runs/animatic.svrun",
-      "placeholder_voice": true
+      "placeholder_voice": true,
+      "finished": "2026-12-03T04:09:31.254Z"
     }
   ],
   "durations": {},
@@ -864,7 +867,23 @@
       "stock_id": 36030316,
       "page_url": "https://www.pexels.com/video/lush-green-terraced-rice-fields-aerial-view-36030316/",
       "user": "Tom Fisk"
+    },
+    "vid-40cf1c63": {
+      "query": "japanese flag",
+      "provider": "pixabay",
+      "stock_id": "pb46571",
+      "page_url": "https://pixabay.com/videos/id-46571/",
+      "user": "yoschaen"
+    },
+    "vid-1dde9ddf": {
+      "query": "ukraine",
+      "provider": "pixabay",
+      "stock_id": "pb110269",
+      "page_url": "https://pixabay.com/videos/id-110269/",
+      "user": "AlexKopeykin"
     }
   },
-  "placeholder_voice": true
+  "placeholder_voice": true,
+  "animatic_raw": "productions/20261203-domestic-drone/build/animatic-BB121C.mp4",
+  "animatic_video": "productions/20261203-domestic-drone/output/20261203-domestic-drone-animatic.mp4"
 }

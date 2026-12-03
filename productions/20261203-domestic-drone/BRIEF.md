@@ -22,7 +22,7 @@
 - [x] 絵コンテ episode.yaml（/yt-storyboard）— 140シーン（実写104・写真25・図表11、公式写真25）・白フラッシュ18・生成画像0枚・推定22分45秒・lint 注意なし
 - [x] タイトル・サムネ文字・概要欄（/yt-meta）— 3パターン（型A★★★1位・型C★★☆・型E★★☆）、サムネ「次は国産ドローン／愛知で年5万8千台」、タグ23、出典64件（youtube/sources-full.txt＝固定コメント用）
 - [x] 素材（/yt-footage）— 無料素材の実写104本・公式写真19枚を取得（research/footage.md）。Wikimedia は 429 のため差し替え
-- [ ] ビデオコンテ（ep.py animatic）
+- [x] ビデオコンテ（ep.py animatic）— 22分45秒・コマ一覧（review/frames.jpg）を確認。ブラジルの建物（s015）と同じ空撮の重複（s120）を差し替え
 - [ ] 音声（ep.py build voice）→ 試聴OK
 - [ ] 画像（ep.py build images）→ コンタクトシートOK
 - [ ] 本編レンダリング（ep.py build final）

@@ -49,7 +49,7 @@
 - s010: stock "drone flying" pexels pick 4
 - s011: stock "rice field aerial" pixabay pick 9
 - s012: stock "nagoya" pexels pick 0（章タイトル）
-- s015: stock "japan government building" pexels pick 0
+- s015: stock "japanese flag" pixabay pick 2（ビデオコンテ確認で差し替え：元の pexels 0 はブラジルの建物だった）
 - s017: stock "yen" pexels pick 1
 - s020: stock "factory assembly line" pexels pick 0
 - s022: stock "lathe" pixabay pick 7
@@ -124,7 +124,7 @@
 - s117: stock "circuit board" pixabay pick 5
 - s118: stock "kyiv" pexels pick 4
 - s119: stock "container port" pixabay pick 4
-- s120: stock "kyiv" pexels pick 2
+- s120: stock "ukraine" pixabay pick 0（ビデオコンテ確認で差し替え：元の kyiv pexels 2 は s118 とほぼ同じ空撮だった）
 - s121: stock "taipei" pexels pick 4
 - s123: stock "lathe" pexels pick 0
 - s124: stock "electronics assembly" pexels pick 8
