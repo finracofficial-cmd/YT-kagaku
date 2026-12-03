@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -245,7 +246,7 @@ def download(url: str, dst: Path):
 
 # ---------------------------------------------------------------- partner / official footage
 
-MEDIA_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".jpg", ".jpeg", ".png", ".webp")
+MEDIA_EXT = (".mp4", ".mov", ".m4v", ".webm", ".mkv", ".jpg", ".jpeg", ".png", ".webp", ".pdf")
 
 
 def source_key(url: str) -> str:
@@ -296,6 +297,36 @@ def fetch_source(url: str, cache_dir: Path) -> Path:
     err = (p.stderr or p.stdout)[-400:]
     raise GenError("動画ページから取得できませんでした。この環境では YouTube 等がダウンロードを制限することがあります。"
                    "ご自身のPCで取得して Google Drive に置き、その共有リンクを url に書いてください。\n" + err)
+
+
+def source_image_bytes(f: Path, src: dict) -> bytes:
+    """写真の素材ファイルを画像のバイト列にする。PDF（官公庁の公開資料など）は
+    `page`（1始まり、既定1）のページを、`image: N` があればそのページに埋め込まれた N 番目の画像
+    （pdfimages -list の num の並び。0始まり）を、無ければページ全体を 200dpi で画像にする。
+    `crop: [左, 上, 右, 下]`（画像に対する%）で切り抜ける（PDF 以外の写真にも効く）。"""
+    from PIL import Image
+    if f.suffix.lower() == ".pdf":
+        page = int(src.get("page") or 1)
+        with tempfile.TemporaryDirectory() as td:
+            if src.get("image") is not None:
+                subprocess.run(["pdfimages", "-f", str(page), "-l", str(page), "-png", str(f), f"{td}/p"], check=True)
+                imgs = sorted(Path(td).glob("p-*.png"))
+                n = int(src["image"])
+                if n >= len(imgs):
+                    raise GenError(f"PDF の {page} ページに {n} 番目の画像がありません（{len(imgs)} 枚）")
+                data = imgs[n].read_bytes()
+            else:
+                subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", "200", "-png", "-singlefile", str(f), f"{td}/page"], check=True)
+                data = (Path(td) / "page.png").read_bytes()
+    else:
+        data = f.read_bytes()
+    if src.get("crop"):
+        x0, y0, x1, y1 = (float(v) for v in src["crop"])
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+        w, h = im.size
+        im = im.crop((int(w * x0 / 100), int(h * y0 / 100), int(w * x1 / 100), int(h * y1 / 100)))
+        buf = io.BytesIO(); im.save(buf, "PNG"); data = buf.getvalue()
+    return data
 
 
 def cut_video(src: Path, dst: Path, start: float, end: float | None, fps=30):

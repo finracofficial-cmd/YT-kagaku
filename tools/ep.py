@@ -371,7 +371,8 @@ class Episode:
                         scene["image_ref"] = vis["reuse"]
                     elif vis.get("source"):
                         src = self._source(sid, vis["source"], "image")
-                        iid = "img-" + h8("source", src["url"])
+                        # 同じ PDF の別ページ・別の切り抜きは別の写真として扱う
+                        iid = "img-" + h8("source", src["url"], *[str(src[k]) for k in ("page", "image", "crop") if src.get(k) is not None])
                         self.src_images[iid] = src
                         scene["image"] = iid
                     else:
@@ -2221,7 +2222,7 @@ def cmd_gen(args):
         src = ep.src_images[iid]
         try:
             f = gen.fetch_source(src["url"], cache)
-            gen.save_16x9(f.read_bytes(), ep.dir / "media" / "images" / f"{iid}.jpg")
+            gen.save_16x9(gen.source_image_bytes(f, src), ep.dir / "media" / "images" / f"{iid}.jpg")
             state.setdefault("outputs", {})[f"{iid}.image"] = "source"
             print(f"  写真 {iid}: {src.get('owner', '')} {src['url'][:70]}")
         except Exception as e:  # noqa: BLE001
@@ -2450,7 +2451,8 @@ def cmd_stocksearch(args):
                 thumb = ((v.get("videos") or {}).get("medium") or {}).get("thumbnail") or f"https://i.vimeocdn.com/video/{v.get('picture_id')}_640x360.jpg"
                 dur, page = v.get("duration"), v.get("pageURL")
                 w = max((f.get("width") or 0) for f in (v.get("videos") or {}).values()) if v.get("videos") else 0
-            tmp = out / f"_s{len(items)}.jpg"
+            # 一時ファイルは検索ごとに別の名前にする（同時に複数の検索を走らせても混ざらないように）
+            tmp = out / f"_s-{gen.source_key(args.query)}-{os.getpid()}-{len(items)}.jpg"
             try:
                 tmp.write_bytes(gen._request("GET", thumb, {}, raw=True, timeout=60))
             except Exception:  # noqa: BLE001
