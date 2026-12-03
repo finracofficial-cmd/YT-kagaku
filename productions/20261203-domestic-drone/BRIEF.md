@@ -17,8 +17,8 @@
 ## 進捗
 - [x] テーマ決定（/yt-theme）— 21点・12件から選定（productions/_themes/20261203.md）
 - [x] 事実シート（/yt-research）— 3パート統合・出典122件・事実243件＋計算7件（research/facts.md）
-- [x] 台本（/yt-script）— 7,859字・scriptcheck 30/30・2人の読者 12/10点→改稿（research/script-review.md）。仮タイトルに「豊田佐吉」を入れるとフックの謎が先に割れる点に注意
-- [ ] ファクトチェック（/yt-factcheck）
+- [x] 台本（/yt-script）— 改稿 7,859字・scriptcheck 30/30・2人の読者 12/10点→改稿（research/script-review.md）。仮タイトルに「豊田佐吉」を入れるとフックの謎が先に割れる点に注意
+- [x] ファクトチェック（/yt-factcheck）— 138件・修正27・要確認0。豊和工業の中国「注視リスト」掲載（2026-06-29）を追加。最終 7,890字・30/30（research/factcheck.md）
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
 - [ ] ビデオコンテ（ep.py animatic）

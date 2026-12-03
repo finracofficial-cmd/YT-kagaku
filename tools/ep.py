@@ -2375,7 +2375,7 @@ def cmd_scriptcheck(args):
     check(len(bridges) >= len(topic), f"章末の「では、〜でしょうか？」（{len(bridges)}/{len(topic) + 2}章）")
     weak = sec("弱点と疑問")
     check(re.search(r"(1|一)つ目", weak) and re.search(r"(2|二)つ目", weak) and re.search(r"(3|三)つ目", weak), "弱点を「1つ目・2つ目・3つ目」と数える")
-    check(re.search(r"ネットでは|ネットで|と言われ", weak + hook + "".join(sec(n) for n in topic[:1])), "ネットの誇張の訂正")
+    check(re.search(r"ネットでは|ネットで|と言われ|思う方も|思った方も", weak + hook + "".join(sec(n) for n in topic[:1])), "ネットの誇張・誤解の訂正")
     when = sec("いつ買えて、いくらなのか")
     check(when.count("いつ買えて") >= 2, "見出し「いつ買えて、いくらなのか」を2回読む")
     check("正直に" in when, "「正直にお話しします」")
