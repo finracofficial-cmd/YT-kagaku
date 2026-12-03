@@ -20,8 +20,10 @@ argument-hint: "<slug>"
 
 ## 作るもの → `productions/$0/youtube/meta.yaml`
 
-1. **タイトル**：型A〜D（参考チャンネルの型）から5案 → 採点表（各0〜2点×5観点）をチャットに出し、最高点を `title`、
-   残りを `title_candidates` に入れる。事実の範囲を超える誇張は不可（facts.md と照合）。
+1. **タイトル**（オーナーの決まり・毎回）：**3パターン**（①型A 過去のもの ②型B/C 作った・量産へ ③型E 見出し）で1案ずつ作り、
+   チャットに各案の**おすすめ度（★1〜3）と理由**、最後に**1位**を出す。1位を `title`、残りを `title_candidates` に入れ、
+   5観点の採点（各0〜2点）は meta.yaml のコメントに残す。事実の範囲を超える誇張は不可（facts.md と照合。
+   「誰も不可能だと思った」「新発明」の言い換えは title-formulas.md）。
 2. **サムネ**：`thumbnail.line1`（黄色の行・5〜9字。「次は〇〇」など主役）、`line2`（水色の行・5〜9字。
    場所/世界初/数字）、`prompt`（背景画像。thumbnail-rules.md の型で、日の丸・主役の物体・現地の風景を具体的に。英語）。
 3. **概要欄** `description`：description-template.md の順番どおり（要約段落 → 職人の段落 → `{{CHAPTERS}}` →
