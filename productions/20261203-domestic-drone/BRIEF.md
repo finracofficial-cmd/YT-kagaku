@@ -16,7 +16,7 @@
 
 ## 進捗
 - [x] テーマ決定（/yt-theme）— 21点・12件から選定（productions/_themes/20261203.md）
-- [ ] 事実シート（/yt-research）
+- [x] 事実シート（/yt-research）— 3パート統合・出典122件・事実243件＋計算7件（research/facts.md）
 - [ ] 台本（/yt-script）
 - [ ] ファクトチェック（/yt-factcheck）
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
