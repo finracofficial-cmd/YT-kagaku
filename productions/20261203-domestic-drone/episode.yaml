@@ -193,12 +193,7 @@ chapters:
       link: {left: 無人ヘリ エンジンと機械, right: ドローン モーター・電池・電子部品}
       prompt: Close-up of a printed circuit board with chips.
   - text: 深圳には、そうした部品の工場が何十年もかけて集まっています。[[DJI|ディージェイアイ]]は値段を下げて数を売り、国内のメーカーからも、性能でも中国製が上だという声が上がっています。
-    visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/c/c0/Skyline_in_Shenzhen_%2820250327%29.jpg', owner: Fumikas Sagisavas, basis: Wikimedia Commons（CC0）, credit: 写真：Fumikas Sagisavas /
-          CC0（Wikimedia Commons）}
-      label: 中国・深圳
-      prompt: Skyline of Shenzhen, China.
+    visual: {type: video, stock: shenzhen, provider: pexels, pick: 6, prompt: A big Chinese city skyline at night.}
   - text: 報道によれば、2025年4月の時点で、国内の市場は中国のメーカーが9割を超え、国産はわずか3パーセントです。
     visual:
       type: bars
@@ -220,13 +215,7 @@ chapters:
       highlight: 1
       note: 数え方は異なる。出典：農林水産省・日本産業用無人航空機工業会
   - text: 数え方は違いますが、売れた台数に比べて、国内で作られた分はずっと少ないのです。
-    visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/3/32/Pesticide_scatter_by_rc_copter02.jpg', owner: takami torao, basis: Wikimedia Commons（Public domain）, credit: 写真：takami torao / Public
-          domain（Wikimedia Commons）}
-      frame: blur
-      label: 無人ヘリでの農薬散布
-      prompt: A radio-controlled helicopter spraying a rice field.
+    visual: {type: video, stock: agriculture drone spraying, provider: pexels, pick: 9, prompt: A worker refilling an agricultural drone tank.}
   - text: 私の工場の周りにも、海外の安い機械が入ってきた時代がありました。悔しいけれど、安くて十分に使えるなら、現場はそちらを選びます。
     visual: {type: video, stock: container port, provider: pexels, pick: 1, prompt: Container ship at a port with cranes.}
   - text: 値段を下げられるのは、数を作った側なのです。では、なぜ国は今になって、国産にこだわるのでしょうか？
@@ -237,12 +226,7 @@ chapters:
     transition: flash
     visual: {type: title, stock: earthquake damage, provider: pixabay, pick: 1, prompt: Damaged houses after an earthquake in Japan.}
   - text: 歩けば5〜6時間かかる道のりが、10分ほどだったと報告されています。国の資料は、この空の道具に4つの急所があると書いています。人の体にたとえてみます。
-    visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/4/43/R6_noto_earthquake_wajima_street_2024-02-17_13.jpg', owner: Hurohukidaikon, basis: Wikimedia Commons（CC BY 4.0）, credit: 写真：Hurohukidaikon
-          / CC BY 4.0（Wikimedia Commons）}
-      label: 石川県輪島市（2024年2月）
-      prompt: A damaged street after an earthquake in Japan.
+    visual: {type: video, stock: earthquake damage, provider: pexels, pick: 0, prompt: Aerial view of rubble after an earthquake.}
   - text: 頭脳にあたるのが、機体の姿勢を保つフライトコントローラー。声にあたるのが、カメラの映像を地上へ送る装置。
     visual:
       type: photo
@@ -363,12 +347,13 @@ chapters:
     visual: {type: video, stock: strong wind trees, provider: pexels, pick: 6, prompt: Trees bending in strong wind.}
   - text: '[[戸谷|とや]]社長は会議で、こう話しました。「金額的には輸入品より安い10万円台を目標としており、それも全国で初めて愛知県から量産しようとしております。」'
     visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Nagoya_City_Hall_%26_Aichi_Prefectural_Government_Office_20171115.jpg', owner: Suicasmo, basis: Wikimedia Commons（CC BY-SA 4.0）,
-        credit: 写真：Suicasmo / CC BY-SA 4.0（Wikimedia Commons）}
-      label: 愛知県庁（名古屋市）
+      type: video
+      stock: nagoya
+      provider: pixabay
+      pick: 0
+      label: 名古屋市
       headline: {text: 輸入品より安い10万円台, sub: 戸谷社長（愛知県の会合で）, style: band}
-      prompt: A government building in Nagoya.
+      prompt: Nagoya Castle under a blue sky.
   - text: 部品の会社が5つ、6つと集まれば、どこか1社の遅れが全体の遅れになります。
     visual:
       type: photo
@@ -379,12 +364,7 @@ chapters:
   - text: 国産の部品で組むというのは、その段取りを全部、日本の中で組み直すということです。
     visual: {type: video, stock: electronics assembly, provider: pexels, pick: 6, prompt: 'Workers'' hands assembling small electronic products on a clean factory line, bright even light.'}
   - text: では、なぜ量産の工場は、[[清須|きよす]]のあの会社の敷地に置かれるのでしょうか？
-    visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/5/52/Kiyosu_Castle_%28Kiyosu_Aichi%29_VLux5_hdsr_39.jpg', owner: Hyppolyte de Saint-Rambert, basis: Wikimedia Commons（CC BY 4.0）, credit: 写真：Hyppolyte
-          de Saint-Rambert / CC BY 4.0（Wikimedia Commons）}
-      label: 愛知県清須市
-      prompt: A Japanese castle by a river.
+    visual: {type: video, stock: old factory building, provider: pexels, pick: 7, prompt: An old brick factory building with a tower.}
 - title: 織機の会社の敷地
   scenes:
   - text: 織機の会社の敷地。ここで、豊和工業の話です。1907年2月、名古屋で「[[豊田式織機|とよだしきしょっき]]株式会社」という会社が生まれました。
@@ -392,12 +372,12 @@ chapters:
     visual: {type: title, stock: weaving loom, provider: pexels, pick: 1, prompt: An old weaving loom working.}
   - text: 布を織る機械、[[織機|しょっき]]を作る会社です。トヨタ自動車の社史によれば、このとき[[豊田佐吉|とよださきち]]が、常務取締役技師長に就いています。
     visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/1/1d/Power_Loom_by_Howa_Machinery.jpg', owner: Fumihiro Kato, basis: Wikimedia Commons（CC BY 4.0）, credit: 写真：Fumihiro Kato / CC BY 4.0（Wikimedia
-          Commons）}
-      label: 豊和工業の織機
+      type: video
+      stock: weaving loom
+      provider: pexels
+      pick: 6
       name: {name: 豊田佐吉, role: 常務取締役技師長（1907年）}
-      prompt: An old power loom on display.
+      prompt: Hands working a wooden loom.
   - text: ただし佐吉は、研究開発の考え方で経営陣とぶつかり、3年あまりたった1910年4月に、この会社を去りました。
     visual: {type: video, stock: weaving loom, provider: pexels, pick: 4, prompt: 'Threads on a weaving loom, close-up.'}
   - text: 会社は1941年に「豊和重工業」となって兵器や工作機械も作るようになり、1945年に今の豊和工業になりました。
@@ -640,9 +620,12 @@ chapters:
   - text: ここで、最初にお約束した話の答えです。工場の場所の謎。それは、豊田佐吉が技師長を務めた織機の会社、豊和工業の敷地でした。
     transition: flash
     visual:
-      type: photo
-      reuse: s069
+      type: video
+      stock: weaving loom
+      provider: pexels
+      pick: 8
       headline: {text: 豊田佐吉の織機の会社, style: marker}
+      prompt: A person at a wooden loom seen from behind.
   - text: その会社が[[Prodrone|プロドローン]]に出資し、一緒にドローンを開発していて、今ある施設を使えば早く工場を立ち上げられる、と両社は説明しています。
     visual:
       type: photo
@@ -663,7 +646,7 @@ chapters:
   - text: 趣味の小型機や田んぼの上では、当分、中国製の時代が続くでしょう。けれど、国や自治体の点検、災害の現場からは、中国製ばかりの空は、少しずつ過去のものになっていくはずです。
     visual: {type: video, stock: agriculture drone spraying, provider: pexels, pick: 7, prompt: Spray drone over a field.}
   - text: 2029年に[[清須|きよす]]の工場が、年に何万台を、毎日同じ品質で出せるようになれば、日本は自分の空の道具を、自分で作れる国になります。
-    visual: {type: photo, reuse: s067, label: 愛知県清須市}
+    visual: {type: video, stock: cnc machine, provider: pexels, pick: 6, prompt: A laser cutting bed in a factory.}
   - text: つまずけば、国産ドローンは、高くて数の少ない「守りのための道具」にとどまるでしょう。
     visual: {type: video, stock: drone pilot, provider: pexels, pick: 0, prompt: 'A small grey folding quadcopter drone hovering in the air, soft daylight, shallow depth of field.'}
   - text: '[[戸谷|とや]]社長は、こう書いています。「愛知のドローン量産工場から、日本は再び世界に羽ばたくと確信しています。」答えが出るのは、あと2年あまり先です。'
@@ -682,15 +665,10 @@ chapters:
     visual: {type: video, stock: electronics assembly, provider: pixabay, pick: 4, prompt: 'Workers'' hands assembling small electronic products on a clean factory line, bright even light.'}
   - text: 前回の予告から1本遅れましたが、次回は、[[JR東海|ジェイアールとうかい]]の超電導リニアです。
     transition: flash
-    visual:
-      type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/8/87/JR_Central_SCMaglev_L0_Series_Shinkansen_201408081002.jpg', owner: Hisagi, basis: Wikimedia Commons（CC BY-SA 4.0）, credit: 写真：Hisagi
-          / CC BY-SA 4.0（Wikimedia Commons）}
-      label: 超電導リニア L0系（山梨）
-      prompt: A maglev train on a test track.
+    visual: {type: video, stock: shinkansen, provider: pexels, pick: 6, prompt: A bullet train at a platform.}
   - text: 工事費の見通しは11兆円にふくらみ、11月18日には、開業時期の年内の公表も見送られました。11兆円の計画は、どこまで来ているのでしょうか。
-    visual: {type: video, stock: shinkansen, provider: pexels, pick: 6, prompt: A bullet train passing.}
+    visual: {type: video, stock: shinkansen, provider: pixabay, pick: 1, prompt: A bullet train passing on elevated tracks.}
   - text: 次に取り上げてほしい日本の技術があれば、それもコメントで教えてください。
-    visual: {type: video, stock: shinkansen, provider: pixabay, pick: 1, prompt: 'A small grey folding quadcopter drone hovering in the air, soft daylight, shallow depth of field.'}
+    visual: {type: video, stock: rice field aerial, provider: pexels, pick: 9, prompt: 'A small grey folding quadcopter drone hovering in the air, soft daylight, shallow depth of field.'}
   - text: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
     visual: {type: video, stock: rice field aerial, provider: pexels, pick: 8, prompt: A drone silhouette at sunset.}

@@ -1,0 +1,65 @@
+【出典（全64件）】この動画の数字・日付・発言の出典です。
+・愛知県「あいちモビリティイノベーションプロジェクト『空と道がつながる愛知モデル2030』第7回ＰＴ会合 議事録」（会合日 2026-11-02） https://www.pref.aichi.jp/uploaded/attachment/637933.pdf
+・愛知県「参考資料 Prodrone製 国産量産モデルPD4-mini（仮称）」（第7回PT会合資料）2026-11-02 https://www.pref.aichi.jp/uploaded/attachment/635787.pdf
+・愛知県「資料2 あいちモビリティイノベーションプロジェクトにおける供給力強化の取組について」（第7回プロジェクトチーム会合資料）2026-11-02 https://www.pref.aichi.jp/uploaded/attachment/635785.pdf
+・厚生労働省 薬事・食品衛生審議会 資料1（平成26年2月）「正常な生乳の比重は1.027〜1.035（平均1.032（15℃））」 https://www.mhlw.go.jp/file/05-Shingikai-11121000-Iyakushokuhinkyoku-Soumuka/0000036781.pdf
+・Prodrone「企業情報（会社概要・役員紹介・株主・認証）」閲覧 2026-12-03 https://www.prodrone.com/company
+・経済産業省「無人航空機に係る安定供給確保を図るための取組方針」2026-03-13 https://www.meti.go.jp/policy/economy/economic_security/drone/drone_policy.pdf
+・一般社団法人 日本産業用無人航空機工業会（JUAV）「産業用無人航空機 生産・販売調査表 生産実績（合計）（過去5年間の推移）」2025-11（2024年版） https://www.juav.org/statistical_data/data/production_domestic-2024.pdf
+・Prodrone「経済産業省『供給確保計画』の認定について ～国産ドローンの安定供給を推進～」2026-09-02 https://www.prodrone.com/news/10446
+・Prodrone「豊和工業内にProdrone第１量産工場を新設～同社を引受先とする第三者割当増資を実施のお知らせ～」2026-09-07 https://www.prodrone.com/news/10461
+・豊和工業「株式会社Prodroneとのドローン開発・製造連携について」（適時開示）2026-09-07 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260907/20260907532284.pdf
+・豊和工業「有価証券報告書 第188期（2025年4月1日〜2026年3月31日）」（EDINET S100YF38）2026-06-23 https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YF38.pdf
+・Prodrone「ジェイテクトの国産フライトコントローラ開発に協力」2024-09-12 https://www.prodrone.com/news/9539
+・愛知県「第7回プロジェクトチーム会合を開催します」（出席者の読み仮名つき）2026-10-26 https://www.pref.aichi.jp/press-release/nextgeneration-airmobility/soramichi2026-pt7.html
+・経済産業省「無人航空機（無人航空機の安定供給の確保）」「4．認定供給確保計画」の一覧（2026-12-03 閲覧） https://www.meti.go.jp/policy/economy/economic_security/drone/index1.html
+・日本経済新聞「プロドローン、愛知にドローン量産工場　30億円投じ年5.8万台生産」2026-09-18 https://www.nikkei.com/article/DGXZQOFD0701R0X00C26A9000000/
+・Prodrone「総額18.4億円のシリーズD資金調達を完了」2026-11-24 https://www.prodrone.com/news/2026112402
+・ヤマハ発動機「ストーリー：28 産業用無人ヘリコプター「R-50」の開発 - ヤマハヒストリー」（2026-12-03 閲覧） https://global.yamaha-motor.com/jp/stories/history/stories/0028.html
+・ヤマハ発動機「ストーリー：44 ソリューション分野でも期待が高まる産業用無人ヘリ - ヤマハヒストリー」（2026-12-03 閲覧） https://global.yamaha-motor.com/jp/stories/history/stories/0044.html
+・DJI「About Us」（2026-12-03 閲覧） https://www.dji.com/company
+・MIT Technology Review（Zeyi Yang）「Why China's dominance in commercial drones has become a global security matter」2024-06-26 https://www.technologyreview.com/2024/06/26/1094249/china-commercial-drone-dji-security/amp/
+・Fortune「For China's high-flying drone maker, the sky's the limit」2017-08-09 https://fortune.com/2017/08/09/for-chinas-high-flying-drone-maker-the-skys-the-limit/
+・ニュースイッチ（日刊工業新聞）「ドローン部品の〝脱中国〟、ACSLが進める背景事情」2026-08-27 https://newswitch.jp/p/50103
+・東洋経済オンライン（奥田貫）「ドローン国産6割は幻想なのか､｢脱中国依存｣への難路」2026-04-07 https://toyokeizai.net/articles/-/939975
+・農林水産省 農産局 技術普及課「令和7年度 農業分野におけるドローンの活用状況」2026-03（令和8年3月） https://www.maff.go.jp/j/kanbo/smart/attach/pdf/drone-205.pdf
+・株式会社NEXT DELIVERY「能登半島地震 ドローンによる緊急物資輸送 対応報告」（国土交通省 第12回 過疎地域等におけるドローン物流ビジネスモデル検討会 資料7）2024（日付の記載なし） https://www.mlit.go.jp/seisakutokatsu/freight/content/001731603.pdf
+・内閣府 政策統括官（経済安全保障担当）付「経済安全保障推進法に基づく重要物資の安定的な供給の確保（サプライチェーン強靱化）に向けた各特定重要物資に関するサプライチェーンの分析と取組内容」2026-11 https://www.cao.go.jp/keizai_anzen_hosho/suishinhou/supply_chain/doc/sc_gaiyou2.pdf
+・関係省庁申合せ「政府機関等における無人航空機の調達等に関する方針について」2020-09-14（総務省消防庁が別紙5として掲載） https://www.fdma.go.jp/mission/develop/items/r8/r8_kinkyu_besshi5.pdf
+・内閣府「小野田内閣府特命担当大臣記者会見要旨 令和7年12月19日」2025-12-19 https://www.cao.go.jp/minister/2510_k_onoda/kaiken/20251219kaiken.html
+・NEDO「安定供給確保支援基金事業」 https://www.nedo.go.jp/content/800058710.pdf
+・コエテコ（大橋礼）「経済産業省に聞く国産ドローン支援『特定重要物資制度と139億円補助金』」2026-02-18 https://coeteco.jp/articles/14950
+・新華網（中国 商務部・海関総署・国家国防科工局・中央軍委装備発展部 公告2023年第28号）「关于对部分无人机实施临时出口管制的公告」2023-07-31 https://www.news.cn/fortune/2023-07/31/c_1129778268.htm
+・界面新聞「四部门:决定对特定无人驾驶航空飞行器或无人驾驶飞艇相关物项实施出口管制」2023-07-31 https://www.jiemian.com/article/9840126.html
+・CISTEC 事務局「中国当局が日本企業等を『輸出規制管理リスト』(計20団体)及び『注視リスト』(計20団体)に追加掲載（速報）」2026-06-29 https://cistec.or.jp/service/keizai_anzenhosho/china/data/20260629.pdf
+・中華人民共和国商務部「商务部公告2026年第28号 公布将20家日本实体列入关注名单」2026-06-29 https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_c2ab731429dc4bc3ba8696cd0e6ad857.html
+・日刊工業新聞（ニュースイッチ）「需要の6割量産へ…国産ドローン基盤確保、政府が本腰を入れる」2026-01-09 https://newswitch.jp/p/48023
+・経済産業省 無人機産業基盤強化検討会「中間取りまとめ」2025-12-24 https://www.meti.go.jp/shingikai/mono_info_service/drone_industry/pdf/20251224_1.pdf
+・Prodrone「純国産ドローン試作機完成、SAMURAI Tech」2026-04-17 https://www.prodrone.com/news/10328
+・ジェイテクト「ドローンの姿勢制御システムの開発に着手」2024-09-12 https://www.jtekt.co.jp/news/2024/004059.html
+・EE Times Japan（清水洋治／テカナリエ）「最新ドローンを分解　本体も中身も中国勢が圧倒：この10年で起こったこと、次の10年で起こること（98）」2025-11-28 https://eetimes.itmedia.co.jp/ee/articles/2511/27/news060.html
+・EE Times Japan（報道）清水洋治（テカナリエ）「最新ドローンを分解　半導体は『ほぼ中国製』」2024-07-02 https://eetimes.itmedia.co.jp/ee/articles/2407/02/news097.html
+・気象庁「風の強さと吹き方」（PDF）閲覧 2026-12-03 https://www.jma.go.jp/jma/kishou/know/yougo_hp/kazehyo.pdf
+・トヨタ自動車「トヨタ自動車75年史 第1部 第1章 第2節 第1項 豊田式織機株式会社における挫折」（日付記載なし）閲覧 2026-12-03 https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter1/section2/item1.html
+・トヨタ自動車「トヨタ自動車75年史 第1部 第1章 第2節 第1項 豊田式織機株式会社の常務取締役を辞任」閲覧 2026-12-03 https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter1/section2/item1_a.html
+・豊和工業「2027年3月期 第2四半期（中間期）決算説明会資料」（TDnet）2026-11-24 https://www.release.tdnet.info/inbs/140120261124584847.pdf
+・ニュースイッチ（日刊工業新聞）「安全保障高いドローン、ACSLが更新需要を狙う」2021-12-09 https://newswitch.jp/p/29950
+・消防庁 事務連絡「『政府機関等における無人航空機の調達等に関する方針について（関係省庁申し合わせ）』について（情報提供）」2020-09-16 https://www.fdma.go.jp/laws/tutatsu/items/a9010a88648fe9b174a2c2bb98a96dfa64762779.pdf
+・財務省『ファイナンス』2025年10月号 コラム 海外経済の潮流157「戦略物資としての側面を得た中国産レアアース」（廣元未希）2025-10 https://www.mof.go.jp/public_relations/finance/2025010/202510g.html
+・MONOist（報道）「安全安心な国産ドローンは蒼天を駆けるか、ACSLが『SOTEN』を発売」2021-12-08 https://monoist.itmedia.co.jp/mn/articles/2112/08/news045.html
+・ACSL「進化し続ける国産ドローン SOTEN（蒼天）」2023-07-21 https://www.acsl.co.jp/admin/wp-content/uploads/2023/07/20230721_press-release_Continuously-evolving-SOTEN.pdf
+・ソニー「Airpeak S1の販売終了のお知らせ」2024-11-01 https://www.sony.jp/airpeak/info2/20241101/index.html
+・DRONE（drone.jp・報道）「DJI、新型の産業用ドローン『DJI Matrice 4』シリーズを発表」2025-01-08 https://www.drone.jp/?p=107814
+・AV Watch（報道）「DJI製ドローンで最軽量『Neo 2』。自転車も安定追尾し4K/60p撮影。全方向障害物検知」2025-11-13 https://av.watch.impress.co.jp/docs/news/2063158.html
+・株式会社ジーフォース（newscast 配信のプレスリリース）「100g未満のジンバル搭載ドローン『LEVIO』を3月26日から Makuakeで先行販売開始」2025-03-26 https://newscast.jp/smart/news/0200312
+・国土交通省「無人航空機の登録制度の概要」（日付の記載なし。令和8年5月末時点のデータを含む） https://www.mlit.go.jp/koku/content/001443264.pdf
+・国土交通省「無人航空機登録ポータルサイト」（2026-12-03 閲覧。最新のお知らせ 2026-08-01） https://www.mlit.go.jp/koku/drone/
+・米官報 Federal Register「Executive Order 14307 of June 6, 2025: Unleashing American Drone Dominance」2025-06-11 https://www.govinfo.gov/content/pkg/FR-2025-06-11/html/2025-10814.htm
+・米連邦通信委員会（FCC）「FACT SHEET: FCC Updates Covered List to Include Foreign UAS and UAS Critical Components on Going Forward Basis」2025-12-22 https://docs.fcc.gov/public/attachments/DOC-416839A1.txt
+・ホワイトハウス「Fact Sheet: President Donald J. Trump Bolsters National Security and Strengthens U.S. Supply Chains by Imposing Tariffs on Drones and Their Parts and Components」2026-08-13 https://www.whitehouse.gov/fact-sheets/2026/08/fact-sheet-president-donald-j-trump-bolsters-national-security-and-strengthens-u-s-supply-chains-by-imposing-tariffs-on-drones-and-their-parts-and-components/
+・Kyiv Independent「Ukrainian drones made up over 96% of UAVs military used in 2024, defense minister says」2024-12-28 https://kyivindependent.com/ukrainian-drones-made-up-over-96-of-uavs-military-used-in-2024-defense-minister-says/amp
+・RFE/RL（Colin Hood）「Ukraine's Drone War Exposes An Uncomfortable Reliance On China」2026-08-30 https://www.rferl.org/a/ukraine-drones-china-chinese-components/33835808.html
+・Taipei Times「Taiwan aiming to be major UAV player」2026-03-23 https://www.taipeitimes.com/News/front/archives/2026/03/23/2003854292
+・x-rates.com「TWD to JPY」1.00 TWD = 4.880678 JPY（Dec 03, 2026 02:11 UTC）閲覧 2026-12-03 https://www.x-rates.com/calculator/?from=TWD&to=JPY&amount=1
+・JR東海 2025-10-29「中央新幹線品川・名古屋間の総工事費に関するお知らせ」（PDF） https://jr-central.co.jp/news/release/_pdf/000044731.pdf
+・NHK 2026-11-18「リニア中央新幹線 開業時期の年内公表断念を表明 JR東海社長」 https://news.web.nhk/newsweb/na/nd-20261118de77740

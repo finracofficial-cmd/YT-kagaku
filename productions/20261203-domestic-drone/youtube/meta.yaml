@@ -1,26 +1,82 @@
 # /yt-meta が埋める。tools/ep.py youtube が title.txt / description.txt / tags.txt を書き出す。
-title: ""
-title_candidates: []        # 採点つきの候補（A/Bテスト用）
+# タイトルは3パターン（型A・型C・型E）で1案ずつ。オーナーの決まり（channel/style/title-formulas.md）。2026-12-03
+# 採点（各0〜2点：構図・地名/大企業名・数字/固有名詞・絵が浮かぶ・誇張なし）
+# 「豊田佐吉」「織機」はフックの謎（工場の場所）の答えなので、タイトル・サムネ・概要欄の頭には出さない。
+# 前回（EP1）は型B。今回は型Aを1位にして型が続かないようにした。
+title: "国産ドローンが「中国製ばかりの空」を過去のものにするかもしれない…愛知・清須で年5万8千台を目指す量産工場"   # 1位・型A・★★★・10点
+title_candidates:           # A/Bテスト候補
+  - "年1,000台しか作っていない日本が、ドローン年5万8千台の量産へ…愛知・清須の工場と「10万円台」の国産機"   # 型C・★★☆・9点
+  - "10台に9台が海外製のドローンに\"国産の量産工場\"…名古屋のProdroneが愛知・清須で目指す年5万8千台"   # 型E・★★☆・9点
+  # 台本を書いたときの仮タイトル
+  - "国産ドローンを1つの工場で年5万8千台…「中国製ばかり」の空は変わるのか"
 intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
 thumbnail:
-  line1: ""                 # 黄色の行（5〜9字）例: 次はダイヤ半導体
-  line2: ""                 # 水色の行（5〜9字）例: 福島に世界初の工場
-  prompt: ""                # 背景画像のプロンプト（英語）。thumbnail-rules.md の型（日の丸・主役・現地）
+  line1: 次は国産ドローン        # 黄色の行（8字）
+  line2: 愛知で年5万8千台        # 水色の行（8字）。2029年3月までの目標（年5万8千台を作れる力）
+  prompt: "Vivid cinematic key visual for a Japanese technology news thumbnail, 16:9, bright daylight with a clear blue sky. On the left, a large Japanese national flag waving. In the center, a compact matte grey folding quadcopter drone with four arms and spinning propellers, a generic original design with no markings, huge and glowing with a soft white rim light, sparkling with light, hovering in the air. In the background on the right, a long modern factory building beside bright green rice paddies and low hills under a clear sky in Aichi, Japan. High contrast, saturated colors, sharp focus, the lower 40% of the frame is simpler for text. No text, no letters, no logos, no faces."
 description: |
-  ここに要約段落（日付・地名・組織名・数字。最後は「〜まで、事実だけでまとめました。」）
+  2026年11月2日、名古屋市で開かれた愛知県の会合で、名古屋のドローンメーカーProdroneが、2027年1月に出荷する予定の国産量産モデル「PD4-mini（仮称）」を初めて公開しました。重さ1.2キロ、目標の値段は「輸入品より安い10万円台」です。会社は2026年9月、経済安全保障推進法にもとづく国の認定をドローンで初めて受け、愛知県清須市にある豊和工業の敷地に量産工場を置いて、2029年3月までに年5万8千台を作れる力をつけることを目指しています。日本で作られるドローンは年1,000台ほど、仕事に使われるドローンの10台のうち9台が海外製という中での計画です。量産工場がその場所に置かれる意外な理由、部品の国産化と値段の課題、アメリカ・ウクライナ・台湾の動き、いつ買えていくらなのかまで、事実だけでまとめました。
 
-  ここに職人の段落（「〈経歴〉、〈名前〉です。この動画では、〜をお話しします。〈チャンネル名〉は、〜」）
+  東京・大田区の町工場で四十五年、旋盤で金属を削ってきた松本健三です。この動画では、国産ドローンは「中国製ばかりの空」を過去のものにするのか、そして愛知・清須で始まる国産ドローンの量産の挑戦が、どこまで来ていて、何が足りないのかをお話しします。町工場の目で見る 日本の新技術は、日本の会社が生んだ新しい技術を、作る現場の目でまっすぐ伝えるチャンネルです。
 
   {{CHAPTERS}}
 
-  ▼出典
-  ・
+  ▼出典（主なもの。全64件は固定コメントにまとめています）
+  ・愛知県「資料2 あいちモビリティイノベーションプロジェクトにおける供給力強化の取組について」（第7回PT会合資料）(2026-11-02) https://www.pref.aichi.jp/uploaded/attachment/635785.pdf
+  ・愛知県「参考資料 Prodrone製 国産量産モデルPD4-mini（仮称）」（第7回PT会合資料）(2026-11-02) https://www.pref.aichi.jp/uploaded/attachment/635787.pdf
+  ・愛知県「第7回PT会合 議事録」(2026-11-02) https://www.pref.aichi.jp/uploaded/attachment/637933.pdf
+  ・Prodrone「経済産業省『供給確保計画』の認定について」(2026-09-02) https://www.prodrone.com/news/10446
+  ・Prodrone「豊和工業内にProdrone第１量産工場を新設」(2026-09-07) https://www.prodrone.com/news/10461
+  ・豊和工業「株式会社Prodroneとのドローン開発・製造連携について」(2026-09-07) https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260907/20260907532284.pdf
+  ・Prodrone「総額18.4億円のシリーズD資金調達を完了」(2026-11-24) https://www.prodrone.com/news/2026112402
+  ・Prodrone「純国産ドローン試作機完成、SAMURAI Tech」(2026-04-17) https://www.prodrone.com/news/10328
+  ・日本経済新聞「プロドローン、愛知にドローン量産工場　30億円投じ年5.8万台生産」(2026-09-18) https://www.nikkei.com/article/DGXZQOFD0701R0X00C26A9000000/
+  ・経済産業省「無人航空機に係る安定供給確保を図るための取組方針」(2026-03-13) https://www.meti.go.jp/policy/economy/economic_security/drone/drone_policy.pdf
+  ・経済産業省 無人機産業基盤強化検討会「中間取りまとめ」(2025-12-24) https://www.meti.go.jp/shingikai/mono_info_service/drone_industry/pdf/20251224_1.pdf
+  ・関係省庁申合せ「政府機関等における無人航空機の調達等に関する方針について」(2020-09-14) https://www.fdma.go.jp/mission/develop/items/r8/r8_kinkyu_besshi5.pdf
+  ・CISTEC「中国当局が日本企業等を『輸出規制管理リスト』及び『注視リスト』に追加掲載（速報）」(2026-06-29) https://cistec.or.jp/service/keizai_anzenhosho/china/data/20260629.pdf
+  ・農林水産省「令和7年度 農業分野におけるドローンの活用状況」(2026-03) https://www.maff.go.jp/j/kanbo/smart/attach/pdf/drone-205.pdf
+  ・日本産業用無人航空機工業会「産業用無人航空機 生産・販売調査表」(2025-11) https://www.juav.org/statistical_data/data/production_domestic-2024.pdf
+  ・ヤマハ発動機「産業用無人ヘリコプター『R-50』の開発 - ヤマハヒストリー」 https://global.yamaha-motor.com/jp/stories/history/stories/0028.html
+  ・トヨタ自動車「トヨタ自動車75年史 豊田式織機株式会社における挫折」 https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter1/section2/item1.html
+  ・豊和工業「2027年3月期 第2四半期（中間期）決算説明会資料」(2026-11-24) https://www.release.tdnet.info/inbs/140120261124584847.pdf
+  ・ニュースイッチ（日刊工業新聞）「ドローン部品の〝脱中国〟、ACSLが進める背景事情」(2026-08-27) https://newswitch.jp/p/50103
+  ・EE Times Japan「最新ドローンを分解　本体も中身も中国勢が圧倒」(2025-11-28) https://eetimes.itmedia.co.jp/ee/articles/2511/27/news060.html
+  ・ホワイトハウス「Fact Sheet: ... Imposing Tariffs on Drones and Their Parts and Components」(2026-08-13) https://www.whitehouse.gov/fact-sheets/2026/08/fact-sheet-president-donald-j-trump-bolsters-national-security-and-strengthens-u-s-supply-chains-by-imposing-tariffs-on-drones-and-their-parts-and-components/
+  ・RFE/RL「Ukraine's Drone War Exposes An Uncomfortable Reliance On China」(2026-08-30) https://www.rferl.org/a/ukraine-drones-china-chinese-components/33835808.html
+  ・Taipei Times「Taiwan aiming to be major UAV player」(2026-03-23) https://www.taipeitimes.com/News/front/archives/2026/03/23/2003854292
+  ・JR東海「中央新幹線品川・名古屋間の総工事費に関するお知らせ」(2025-10-29) https://jr-central.co.jp/news/release/_pdf/000044731.pdf
+  ・NHK「リニア中央新幹線 開業時期の年内公表断念を表明 JR東海社長」(2026-11-18) https://news.web.nhk/newsweb/na/nd-20261118de77740
 
   ▼ご注意
-  ・〈名前〉はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像は会社・機関の公式素材と映像素材サイトの素材が中心で、一部はAIで生成したイメージです。
+  ・松本健三はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像は会社・機関の公式素材、Wikimedia Commons の写真、映像素材サイトの素材です。サムネイルの背景はAIで生成したイメージです。
+  ・内容は2026年12月3日時点の公開情報にもとづきます。目標や計画の数字、PD4-miniの名前（仮称）や仕様は変わることがあります。
 
-  #技術名 #会社名 #分野 #地名 #チャンネル名
-tags: []
+  #国産ドローン #Prodrone #経済安全保障 #清須市 #町工場の目で見る日本の新技術
+tags:
+  - "国産ドローン"
+  - "ドローン"
+  - "Prodrone"
+  - "プロドローン"
+  - "PD4-mini"
+  - "豊和工業"
+  - "清須市"
+  - "愛知県"
+  - "名古屋"
+  - "量産工場"
+  - "DJI"
+  - "中国製ドローン"
+  - "経済安全保障推進法"
+  - "特定重要物資"
+  - "脱中国"
+  - "サプライチェーン"
+  - "ACSL"
+  - "無人ヘリ"
+  - "ヤマハ発動機"
+  - "豊田佐吉"
+  - "日本の技術"
+  - "町工場"
+  - "町工場の目で見る日本の新技術"
 upload:
-  altered_content: true     # 実在の場所等をAIで写実的に描いた回は true
-  notes: ""
+  altered_content: true     # サムネの背景がAI画像。本編にAI画像はない（実写・公式写真・Commons・カードのみ）。語り手は架空の人物・合成音声。オーナーが最終判断
+  notes: "出典の全件は youtube/sources-full.txt（固定コメント用・64件・約8,500字）。語り手の名前は config で【仮】"
