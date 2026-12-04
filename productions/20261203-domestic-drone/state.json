@@ -124,7 +124,19 @@
     "vid-97ffafba.video": "stock",
     "vid-8508e367.video": "stock",
     "vid-40cf1c63.video": "stock",
-    "vid-1dde9ddf.video": "stock"
+    "vid-1dde9ddf.video": "stock",
+    "vo-b300b41c.audio": "elevenlabs",
+    "vo-b57c0e3a.audio": "elevenlabs",
+    "vo-f80ec64e.audio": "elevenlabs",
+    "vo-2b4dabbb.audio": "elevenlabs",
+    "vo-ccae213f.audio": "elevenlabs",
+    "vo-fdc33f8a.audio": "elevenlabs",
+    "vo-091bcae8.audio": "elevenlabs",
+    "vo-a36effb4.audio": "elevenlabs",
+    "vo-ec44635e.audio": "elevenlabs",
+    "vo-bd9e67d9.audio": "elevenlabs",
+    "vo-f9140f7f.audio": "elevenlabs",
+    "thumb-bg.image": "openai"
   },
   "builds": [
     {
@@ -138,7 +150,19 @@
       "finished": "2026-12-03T04:09:31.254Z"
     }
   ],
-  "durations": {},
+  "durations": {
+    "vo-b300b41c": 115.147755,
+    "vo-b57c0e3a": 109.244082,
+    "vo-f80ec64e": 115.147755,
+    "vo-2b4dabbb": 125.309388,
+    "vo-ccae213f": 139.546122,
+    "vo-fdc33f8a": 139.885714,
+    "vo-091bcae8": 120.999184,
+    "vo-a36effb4": 141.087347,
+    "vo-ec44635e": 135.000816,
+    "vo-bd9e67d9": 49.71102,
+    "vo-f9140f7f": 86.282449
+  },
   "video_credits": {
     "vid-1fd89ce1": {
       "query": "drone rain",
@@ -883,7 +907,26 @@
       "user": "AlexKopeykin"
     }
   },
-  "placeholder_voice": true,
+  "placeholder_voice": false,
   "animatic_raw": "productions/20261203-domestic-drone/build/animatic-BB121C.mp4",
-  "animatic_video": "productions/20261203-domestic-drone/output/20261203-domestic-drone-animatic.mp4"
+  "animatic_video": "productions/20261203-domestic-drone/output/20261203-domestic-drone-animatic.mp4",
+  "usage": [
+    {
+      "what": "thumb-bg",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 155,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 155
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 5643
+      }
+    }
+  ]
 }
