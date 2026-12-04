@@ -372,12 +372,11 @@ chapters:
     visual: {type: title, stock: weaving loom, provider: pexels, pick: 1, prompt: An old weaving loom working.}
   - text: 布を織る機械、[[織機|しょっき]]を作る会社です。トヨタ自動車の社史によれば、このとき[[豊田佐吉|とよださきち]]が、常務取締役技師長に就いています。
     visual:
-      type: video
-      stock: weaving loom
-      provider: pexels
-      pick: 6
+      type: photo
+      source: {url: 'https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter1/section2/images/l01_01_02_01_img01.jpg', owner: トヨタ自動車, basis: 公式サイトの画像（社史『トヨタ自動車75年史』の「39年式織機」）, credit: 写真：トヨタ自動車}
+      frame: true
       name: {name: 豊田佐吉, role: 常務取締役技師長（1907年）}
-      prompt: Hands working a wooden loom.
+      prompt: An antique wooden power loom, black-and-white photo.
   - text: ただし佐吉は、研究開発の考え方で経営陣とぶつかり、3年あまりたった1910年4月に、この会社を去りました。
     visual: {type: video, stock: weaving loom, provider: pexels, pick: 4, prompt: 'Threads on a weaving loom, close-up.'}
   - text: 会社は1941年に「豊和重工業」となって兵器や工作機械も作るようになり、1945年に今の豊和工業になりました。

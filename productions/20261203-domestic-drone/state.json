@@ -194,6 +194,35 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-04T02:01:15",
+      "status": "complete",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-04T02:30:07.259Z"
+    },
+    {
+      "id": "bld_20261204T023016202Z_53ACB66500",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T02:30:35",
+      "status": "complete",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-04T03:05:25.539Z"
+    },
+    {
+      "id": "bld_20261204T032400973Z_EF82CFF7E9",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T03:24:02",
+      "status": "submitted",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false
+    },
+    {
+      "id": "bld_20261204T032535612Z_80966E8034",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T03:25:37",
       "status": "submitted",
       "run": "productions/20261203-domestic-drone/runs/preview.svrun",
       "placeholder_voice": false
@@ -982,7 +1011,10 @@
     "973cd5fd": "bld_20261204T002151942Z_90579D690E",
     "480cc9ce": "bld_20261204T004519175Z_C6713ECA37",
     "6cf3bd05": "bld_20261204T011354613Z_2DEAA316BA",
-    "8cc33f58": "bld_20261204T020114382Z_B6AF4688F0"
+    "8cc33f58": "bld_20261204T020114382Z_B6AF4688F0",
+    "a8867522": "bld_20261204T023016202Z_53ACB66500",
+    "1cf6070a": "bld_20261204T032400973Z_EF82CFF7E9",
+    "55a32774": "bld_20261204T032535612Z_80966E8034"
   },
   "timeline": {
     "key": "f5f409ba",
@@ -1002,5 +1034,7 @@
       "ch10": 34397,
       "ch11": 37003
     }
-  }
+  },
+  "final_raw": "productions/20261203-domestic-drone/build/final-parts.mkv",
+  "final_video": "productions/20261203-domestic-drone/output/20261203-domestic-drone.mp4"
 }

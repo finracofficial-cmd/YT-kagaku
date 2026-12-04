@@ -16,6 +16,7 @@
 | s046 | 写真 | ACSL | 公式サイトの画像 | — | https://www.acsl.co.jp/assets/img/company/b-mission.jpg |
 | s053 | 写真 | Prodrone | 公式サイトの画像 | — | https://r2.prodrone.com/2026-04-PD4B-MS-700x467.jpg |
 | s065 | 写真 | Prodrone | 公式サイトの画像 | — | https://www.prodrone.com/visions/3d-printer.jpg |
+| s069 | 写真 | トヨタ自動車 | 公式サイトの画像（社史『トヨタ自動車75年史』の「39年式織機」） | — | https://www.toyota.co.jp/jpn/company/history/75years/text/taking_on_the_automotive_business/chapter1/section2/images/l01_01_02_01_img01.jpg |
 | s077 | 写真 | Prodrone | 公式サイトの画像 | — | https://r2.prodrone.com/2026-02-PRODRONE-GT-M-700x467.jpg |
 | s090 | 写真 | ソニーマーケティング | 公式プレスリリース画像 | — | https://www.sony.jp/professional/News/newsrelease/images/20210917/img02.jpg |
 | s105 | 写真 | 国土交通省 | 官公庁の公開資料 | — | https://www.mlit.go.jp/koku/drone/assets/img/kv-1.png |
@@ -118,7 +119,6 @@
 | s038 | 映像 | Keysi Estrada（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/4k-aerial-view-of-urban-destruction-site-33421811/ |
 | s064 | 映像 | Stephnino（pixabay） | Pixabay Content License（無料・表記不要） | — | https://pixabay.com/videos/id-307855/ |
 | s067 | 映像 | Ivan Chumak（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/historic-industrial-building-with-tower-39695474/ |
-| s069 | 映像 | Magda Ehlers（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/weaving-alpaca-wool-on-traditional-loom-32655898/ |
 | s127 | 映像 | K（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/a-person-weaving-using-a-loom-3967195/ |
 | s132 | 映像 | Pilan Filmes（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/a-factory-worker-operating-a-laser-cutting-machine-15780166/ |
 | s139 | 映像 | Tom Fisk（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/lush-green-terraced-rice-fields-aerial-view-36030316/ |

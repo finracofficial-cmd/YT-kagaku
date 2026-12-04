@@ -86,7 +86,7 @@
 - s066: stock "electronics assembly" pexels pick 6
 - s067: stock "old factory building" pexels pick 7
 - s068: stock "weaving loom" pexels pick 1（章タイトル）
-- s069: stock "weaving loom" pexels pick 6
+- s069: 写真 トヨタ自動車「39年式織機」（75年史の公式画像）＋名前「豊田佐吉」（QAで差し替え：元の weaving loom pexels 6 は現代の人の腕が映り、名前の札がその人を佐吉に見せていた）
 - s070: stock "weaving loom" pexels pick 4
 - s072: stock "cnc machine" pexels pick 2
 - s073: stock "container port" pexels pick 5
