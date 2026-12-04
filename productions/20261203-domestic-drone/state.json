@@ -223,6 +223,16 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-04T03:25:37",
+      "status": "open",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": null
+    },
+    {
+      "id": "bld_20261204T033359332Z_E882D5D4CD",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T03:34:01",
       "status": "submitted",
       "run": "productions/20261203-domestic-drone/runs/preview.svrun",
       "placeholder_voice": false
@@ -1014,7 +1024,7 @@
     "8cc33f58": "bld_20261204T020114382Z_B6AF4688F0",
     "a8867522": "bld_20261204T023016202Z_53ACB66500",
     "1cf6070a": "bld_20261204T032400973Z_EF82CFF7E9",
-    "55a32774": "bld_20261204T032535612Z_80966E8034"
+    "55a32774": "bld_20261204T033359332Z_E882D5D4CD"
   },
   "timeline": {
     "key": "f5f409ba",

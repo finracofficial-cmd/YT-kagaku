@@ -23,7 +23,7 @@
     "html.local": {
       "use": "@hypit/provider-html-local",
       "config": {
-        "workers": "auto",
+        "workers": 1,
         "processTimeoutMs": 43200000,
         "initializationTimeoutMs": 300000,
         "frameTimeoutMs": 180000
