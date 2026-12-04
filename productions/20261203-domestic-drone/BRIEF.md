@@ -23,9 +23,10 @@
 - [x] タイトル・サムネ文字・概要欄（/yt-meta）— 3パターン（型A★★★1位・型C★★☆・型E★★☆）、サムネ「次は国産ドローン／愛知で年5万8千台」、タグ23、出典64件（youtube/sources-full.txt＝固定コメント用）
 - [x] 素材（/yt-footage）— 無料素材の実写104本・公式写真19枚を取得（research/footage.md）。Wikimedia は 429 のため差し替え
 - [x] ビデオコンテ（ep.py animatic）— 22分45秒・コマ一覧（review/frames.jpg）を確認。ブラジルの建物（s015）と同じ空撮の重複（s120）を差し替え
-- [ ] 音声（ep.py build voice）→ 試聴OK
-- [ ] 画像（ep.py build images）→ コンタクトシートOK
-- [ ] 本編レンダリング（ep.py build final）
-- [ ] サムネイル（ep.py thumbnail）
-- [ ] 概要欄確定（ep.py youtube）
-- [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
+- [x] 音声（ep.py gen voice --yes）— ElevenLabs Eleven v4・11章 8,242字（プランの範囲内）。試聴はオーナー
+- [x] 画像 — 本編のAI画像は0枚（公式写真19枚・無料素材の実写103本）
+- [x] 本編レンダリング（ep.py render）— 1080p30・21分31秒・字幕451枚（72px）。QAで3シーン（s015・s069・s120）を差し替え
+- [x] サムネイル（ep.py gen thumb --yes → thumbnail）— OpenAI 1枚
+- [x] 概要欄確定（ep.py youtube）— 4,136字・出典の全64件は固定コメント用
+- [x] QA（/yt-qa）— -14.0 LUFS・黒画面0・無音0。review/CHECKLIST.md をオーナーへ
+- [ ] オーナー最終確認 → 公開 → history.md に URL
