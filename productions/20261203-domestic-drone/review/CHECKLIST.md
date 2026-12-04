@@ -1,7 +1,7 @@
 # 公開前チェック: 国産ドローンが「中国製ばかりの空」を過去のものにするかもしれない…愛知・清須で年5万8千台を目指す量産工場
 
 - 完成動画: `output/20261203-domestic-drone.mp4`（1080p30・21分31秒）
-- アップロード用（400MB以内・HEVC）: `output/20261203-domestic-drone-1080p-send.mp4`
+- アップロード用（HEVC・360MB）: `output/20261203-domestic-drone-1080p-send.mp4`
 - サムネイル: `youtube/thumbnail.png`
 - 概要欄・タイトル・タグ: `youtube/description.txt`・`title.txt`・`tags.txt`（正本は `youtube/meta.yaml`）
 
