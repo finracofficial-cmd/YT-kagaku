@@ -154,6 +154,46 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-04T00:22:15",
+      "status": "complete",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-04T00:45:00.591Z"
+    },
+    {
+      "id": "bld_20261204T004519175Z_C6713ECA37",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T00:45:32",
+      "status": "complete",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-04T01:13:44.493Z"
+    },
+    {
+      "id": "bld_20261204T011354613Z_2DEAA316BA",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T01:14:14",
+      "status": "complete",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-04T01:52:10.409Z"
+    },
+    {
+      "id": "bld_20261204T015220636Z_854D1564D2",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T01:52:36",
+      "status": "open",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": null
+    },
+    {
+      "id": "bld_20261204T020114382Z_B6AF4688F0",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T02:01:15",
       "status": "submitted",
       "run": "productions/20261203-domestic-drone/runs/preview.svrun",
       "placeholder_voice": false
@@ -939,6 +979,28 @@
     }
   ],
   "parts": {
-    "973cd5fd": "bld_20261204T002151942Z_90579D690E"
+    "973cd5fd": "bld_20261204T002151942Z_90579D690E",
+    "480cc9ce": "bld_20261204T004519175Z_C6713ECA37",
+    "6cf3bd05": "bld_20261204T011354613Z_2DEAA316BA",
+    "8cc33f58": "bld_20261204T020114382Z_B6AF4688F0"
+  },
+  "timeline": {
+    "key": "f5f409ba",
+    "build": "bld_20261204T002151942Z_90579D690E",
+    "frames": 38749,
+    "fps": 30,
+    "starts": {
+      "ch01": 0,
+      "ch02": 3294,
+      "ch03": 6766,
+      "ch04": 10238,
+      "ch05": 14452,
+      "ch06": 18656,
+      "ch07": 22433,
+      "ch08": 26683,
+      "ch09": 30750,
+      "ch10": 34397,
+      "ch11": 37003
+    }
   }
 }
