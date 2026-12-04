@@ -148,6 +148,15 @@
       "run": "productions/20261203-domestic-drone/runs/animatic.svrun",
       "placeholder_voice": true,
       "finished": "2026-12-03T04:09:31.254Z"
+    },
+    {
+      "id": "bld_20261204T002151942Z_90579D690E",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-04T00:22:15",
+      "status": "submitted",
+      "run": "productions/20261203-domestic-drone/runs/preview.svrun",
+      "placeholder_voice": false
     }
   ],
   "durations": {
@@ -928,5 +937,8 @@
         "total_tokens": 5643
       }
     }
-  ]
+  ],
+  "parts": {
+    "973cd5fd": "bld_20261204T002151942Z_90579D690E"
+  }
 }
