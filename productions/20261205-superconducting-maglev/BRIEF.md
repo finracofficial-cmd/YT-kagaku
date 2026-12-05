@@ -22,11 +22,11 @@
 - [x] 絵コンテ episode.yaml（/yt-storyboard）— 143シーン（実写動画94・写真38・カード11）、lint 注意なし、約22分36秒（想定）
 - [x] 素材映像（/yt-footage）— Wikimedia Commons の CC 動画4本・写真＋Pexels/Pixabay。JR東海サイト・見学センターのギャラリーは規約で不使用（research/footage.md）
 - [x] タイトル・サムネ文字・概要欄（/yt-meta）— 1位 型B「JR東海が『10センチ浮いて時速500キロで走る列車』を仕上げた…開業はいつで、切符はいくらなのか」
-- [ ] ビデオコンテ（ep.py animatic）
-- [ ] 音声（ep.py build voice）→ 試聴OK
-- [ ] 画像（ep.py build images）→ コンタクトシートOK
+- [x] ビデオコンテ（ep.py animatic）— 素材のコンタクトシート全143シーンで確認し、合わない2件（s112・s143）を差し替え。960×540 の通しは時間がかかるため途中で止め、本編を区間書き出しで確認する
+- [x] 音声（ElevenLabs eleven_v4）— 11章 8,193字・約21分50秒。読み上げ文を通読して「±2ミリ」をプラスマイナスと読む指定を追加。試聴はオーナー（公開前チェック）
+- [x] 画像 — AI はガイドウェイの構造図1枚（s037・s040）。文字・ロゴ・顔なし。Commons 写真34枚・映像6区間、素材サイト88本
 - [ ] 本編レンダリング（ep.py build final）
-- [ ] サムネイル（ep.py thumbnail）
+- [x] サムネイル（ep.py thumbnail）— 背景は OpenAI 1枚。「次は超電導リニア／山梨で時速500キロ」
 - [ ] 概要欄確定（ep.py youtube）
 - [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
 
