@@ -16,9 +16,9 @@
 
 ## 進捗
 - [x] テーマ決定（/yt-theme）— 17点・予告の約束を優先（productions/_themes/20261205.md）
-- [ ] 事実シート（/yt-research）
-- [ ] 台本（/yt-script）
-- [ ] ファクトチェック（/yt-factcheck）
+- [x] 事実シート（/yt-research）— パートA/B/C を統合（research/facts.md）
+- [x] 台本（/yt-script）— 改稿2＋ファクトチェック反映、7,890字・約21.6分、scriptcheck 30/30
+- [x] ファクトチェック（/yt-factcheck）— 195件、修正43件を反映（research/factcheck.md）。残る要確認は古賀の読み（低）
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
 - [ ] ビデオコンテ（ep.py animatic）
@@ -28,3 +28,8 @@
 - [ ] サムネイル（ep.py thumbnail）
 - [ ] 概要欄確定（ep.py youtube）
 - [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
+
+
+## 有料生成の承認
+- 2026-12-05 オーナー「EP1,2けして次の動画つくって。テーマ選定から動画生成まで一気通貫でおねがい」。
+  この回の通常の有料生成（ElevenLabs の音声＝プランの残り文字数の範囲、OpenAI のサムネ背景1枚、本編のAI写真は0〜数枚）を承認と扱う。見積もりが異常なら止める。
