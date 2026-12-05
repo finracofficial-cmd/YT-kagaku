@@ -216,9 +216,10 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-05T09:48:38",
-      "status": "submitted",
+      "status": "complete",
       "run": "productions/20261205-superconducting-maglev/runs/preview.svrun",
-      "placeholder_voice": false
+      "placeholder_voice": false,
+      "finished": "2026-12-05T10:25:38.530Z"
     }
   ],
   "durations": {
