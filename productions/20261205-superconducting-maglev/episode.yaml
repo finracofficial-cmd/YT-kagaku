@@ -545,7 +545,7 @@ chapters:
       stock: river valley japan
       provider: pexels
       pick: 3
-      link: {left: 導水路トンネルで大井川へ, right: 上流のダムで取水を抑える}
+      link: {left: 導水路で 大井川へ戻す, right: 上流のダムで取水を抑える}
       prompt: A dam lake between forested mountains in Japan, daylight.
   - text: 静岡工区の工事契約は2017年11月。県と[[JR東海|ジェイアールとうかい]]は、水と生き物と残土の28の項目を話し合い、国も加わった県の専門部会は延べ44回開かれました。
     visual:
@@ -786,7 +786,7 @@ chapters:
       stock: tokyo station
       provider: pixabay
       pick: 2
-      link: {left: '「のぞみ」指定席 11,300円', right: '700円を足すと 約12,000円'}
+      link: {left: 'のぞみ指定席 11,300円', right: '700円を足すと 約12,000円'}
       prompt: A white Japanese high-speed train passing on an elevated track, daylight.
   - text: ただ、「のぞみ」自体も、2027年7月から11,880円に上がります。
     visual:
