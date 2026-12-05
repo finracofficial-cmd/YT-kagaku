@@ -1,0 +1,64 @@
+2026年9月、山梨リニア実験線で、JR東海の超電導リニアの新しい試験車が、試乗した記者たちを乗せて時速500キロで走りました。会社の幹部は「営業運転に関わる技術は完成済み」と説明し、3月には国の評価委員会が技術開発の終了を了承しています。それでも、品川・名古屋間の開業の時期は決まっていません。11月18日、社長は開業時期を示すのを年明け以降に延ばし、総工事費の見通しは11兆円です。そして南アルプストンネルは、山梨側から県境の61メートル手前で、今年4月から掘るのを止めています。10センチ浮いて走る仕組み、液体ヘリウムのいらない高温超電導磁石、静岡の大井川の水、工事費・電気・電磁波の疑問、運賃と一般の人が乗れる方法、中国・ドイツ・アメリカの動きまで、事実だけでまとめました。
+
+東京・大田区の町工場で四十五年、旋盤で金属を削ってきた松本健三です。この動画では、超電導リニアは本当に「東京・名古屋1時間半」を過去のものにするのか、そして60年以上かけて仕上げた試作が、毎日お客さんを運ぶ「量産」にどこまで近づいているのかをお話しします。町工場の目で見る 日本の新技術は、日本の会社が生んだ新しい技術を、作る現場の目でまっすぐ伝えるチャンネルです。
+
+▼出典（主なもの。全86件は固定コメントにまとめています）
+・国土交通省「第22回『超電導磁気浮上式鉄道実用技術評価委員会』の開催結果について」(2026-03-23) https://www.mlit.go.jp/report/press/tetsudo07_hh_000325.html
+・超電導磁気浮上式鉄道実用技術評価委員会「超電導磁気浮上式鉄道実用技術評価」(2009-07-28) https://www.mlit.go.jp/common/000046104.pdf
+・日経クロステック「JR東海、リニア『もう実験段階ではない』 山梨実験線30年」(2026-04-17) https://xtech.nikkei.com/atcl/nxt/mag/ne/18/00146/00001/
+・ダイヤモンド・オンライン「時速500キロなのに『普通すぎる』！リニア新型車両の試乗で分かった意外な弱点」(2026-09-28) https://diamond.jp/articles/-/399556
+・ニュースイッチ「リニア中央新幹線、液体ヘリウム不要に…JR東海が『高温超電導磁石』を実用段階に近づけた意義」(2023-11-27) https://newswitch.jp/p/39430
+・ニュースイッチ「ホルムズ封鎖で高騰の『ヘリウム』、産学連携で供給強靱化目指す」(2026-04-21) https://newswitch.jp/p/48897
+・共同通信「リニア開業時期、提示延期 ＪＲ東海社長、年明け以降に」(2026-11-18) https://kumanichi.com/articles/2059130
+・JR東海「中央新幹線品川・名古屋間の総工事費に関するお知らせ」(2025-10-29) https://jr-central.co.jp/news/release/_pdf/000044731.pdf
+・JR東海「中央新幹線」（工事の進捗 2026年9月末時点） https://company.jr-central.co.jp/chuoshinkansen/
+・JR東海「南アルプストンネル（山梨工区）の調査の状況」(2026-12-01) https://company.jr-central.co.jp/chuoshinkansen/_pdf/000046004.pdf
+・JR東海「大井川の水を守るために 南アルプストンネル工事における取組み 第３版」(2026-05) https://company.jr-central.co.jp/chuoshinkansen/efforts/shizuoka/environment/_pdf/ooigawa-pamphlet.pdf
+・静岡県「JR東海との対話」 https://www.pref.shizuoka.jp/kurashikankyo/kankyo/1040554/1002001/1083566/1083579.html
+・国土交通省関東地方整備局「建設業者に対する監督処分について」(2026-10-23) https://www.ktr.mlit.go.jp/kisha/kisha_03814.pdf
+・CGTN「China sets world record in maglev tech with 700 km/h in 2 seconds」(2025-12-25) https://news.cgtn.com/news/2025-12-25/China-sets-world-record-in-maglev-tech-with-700-km-h-in-2-seconds-1JoGe1RA7T2/share_amp.html
+・ドイツ連邦議会 Drucksache 16/8357（ミュンヘン空港トランスラピッドの資金）(2008-03-04) https://dserver.bundestag.de/btd/16/083/1608357.pdf
+・米国連邦鉄道局（FRA）ボルティモア・ワシントン超電導リニア計画の環境影響評価の手続き撤回（連邦官報 2025-08-04） https://public-inspection.federalregister.gov/2025-14732.pdf
+・WOTA「WOTA、秋田県と『水循環システムの自治体間広域互助プラットフォーム』強化に向けた協定を締結」(2026-11-16) https://wota.co.jp/news-261116/
+
+▼ご注意
+・松本健三はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像・写真は、ウィキメディア・コモンズのCCライセンスの素材（作者とライセンスは下の「映像・写真提供」）と、映像素材サイトの素材です。仕組みの図の1枚と、サムネイルの背景はAIで生成したイメージです。
+・内容は2026年12月5日時点の公開情報にもとづきます。開業の時期・工事費・運賃は決まっていないか、変わることがあります。「報道によれば」とした見通しは、会社の発表ではありません。
+
+#超電導リニア #リニア中央新幹線 #JR東海 #南アルプストンネル #町工場の目で見る日本の新技術
+
+地図データ: Map of Japan by Victor Cazanave (svg-maps), CC BY 4.0
+
+▼映像・写真提供
+・映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Maryland GovPics / CC BY 2.0（Wikimedia Commons）
+・写真：Benlisquare / CC BY-SA 4.0（Wikimedia Commons）
+・写真：nubobo / CC BY 2.0（Wikimedia Commons）
+・写真：ブルーノ・プラス / CC BY 4.0（Wikimedia Commons）
+・写真：Yosemite / CC BY-SA 3.0（Wikimedia Commons）
+・写真：Rsa / CC BY-SA 3.0（Wikimedia Commons）
+・写真：Hisagi / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Hisagi (氷鷺) / CC BY-SA 3.0（Wikimedia Commons）
+・写真：Dr.yellow / CC0（Wikimedia Commons）
+・写真：Alpsdake / CC0（Wikimedia Commons）
+・写真：Saigen Jiro / CC0（Wikimedia Commons）
+・写真：Saruno Hirobano / CC BY-SA 3.0（Wikimedia Commons）
+・写真：Adville / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Saruno Hirobano / CC BY-SA 4.0（Wikimedia Commons）
+・写真：tataquax from Japan / CC BY-SA 2.0（Wikimedia Commons）
+・映像：Kauko Helavuo / CC BY 3.0（Wikimedia Commons）
+・写真：Daylight9899 / CC BY-SA 3.0（Wikimedia Commons）
+・写真：ひろばのさるの / CC BY 4.0（Wikimedia Commons）
+・写真：Zairon / CC BY-SA 4.0（Wikimedia Commons）
+・写真：IXTA9839 / CC BY-SA 4.0（Wikimedia Commons）
+・写真：江戸村のとくぞう / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Morio / CC BY-SA 3.0（Wikimedia Commons）
+・映像：中国新闻网 / CC BY 4.0（Wikimedia Commons）
+・映像：Elgaard / CC BY-SA 3.0（Wikimedia Commons）
+・写真：A Chinese ID / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Bjoertvedt / CC BY-SA 4.0（Wikimedia Commons）
+・写真：電車(新幹線)でゴー！ / CC0（Wikimedia Commons）
+・写真：電車(新幹線)でゴー！ / CC BY-SA 4.0（Wikimedia Commons）
+
+▼音楽
+・"Deep Relaxation" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
