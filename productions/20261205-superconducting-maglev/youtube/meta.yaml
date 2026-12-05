@@ -1,0 +1,26 @@
+# /yt-meta が埋める。tools/ep.py youtube が title.txt / description.txt / tags.txt を書き出す。
+title: ""
+title_candidates: []        # 採点つきの候補（A/Bテスト用）
+intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
+thumbnail:
+  line1: ""                 # 黄色の行（5〜9字）例: 次はダイヤ半導体
+  line2: ""                 # 水色の行（5〜9字）例: 福島に世界初の工場
+  prompt: ""                # 背景画像のプロンプト（英語）。thumbnail-rules.md の型（日の丸・主役・現地）
+description: |
+  ここに要約段落（日付・地名・組織名・数字。最後は「〜まで、事実だけでまとめました。」）
+
+  ここに職人の段落（「〈経歴〉、〈名前〉です。この動画では、〜をお話しします。〈チャンネル名〉は、〜」）
+
+  {{CHAPTERS}}
+
+  ▼出典
+  ・
+
+  ▼ご注意
+  ・〈名前〉はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像は会社・機関の公式素材と映像素材サイトの素材が中心で、一部はAIで生成したイメージです。
+
+  #技術名 #会社名 #分野 #地名 #チャンネル名
+tags: []
+upload:
+  altered_content: true     # 実在の場所等をAIで写実的に描いた回は true
+  notes: ""
