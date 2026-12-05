@@ -56,7 +56,7 @@ def has_key(name: str) -> bool:
 
 def _request(method: str, url: str, headers: dict, payload=None, timeout=300, retries=4, raw=False):
     data = None
-    headers = dict({"User-Agent": "Mozilla/5.0 (compatible; yt-kagaku/1.0)"}, **headers)
+    headers = dict({"User-Agent": "Mozilla/5.0 (compatible; video-research-tool/1.0)"}, **headers)
     if payload is not None:
         data = json.dumps(payload).encode()
         headers = dict(headers, **{"Content-Type": "application/json"})

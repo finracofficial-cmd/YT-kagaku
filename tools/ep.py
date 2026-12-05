@@ -2568,6 +2568,31 @@ def cmd_pressphotos(args):
     print(f"{len(found)}枚 → {rel(sheet, ROOT)} / {rel(d / 'research' / 'press-photos.md', ROOT)}")
 
 
+COMMONS_STEPS = (960, 1280, 1920)
+
+
+def commons_use_url(url: str, width: int, height: int, mime: str = "") -> str:
+    """Wikimedia の原寸ファイルはこの環境から 429 になる（2026-12 時点）。Wikimedia の案内どおり、
+    標準サイズのサムネイル（https://www.mediawiki.org/wiki/Common_thumbnail_sizes）か、動画は変換済みの版を使う。"""
+    u = urllib.parse.urlparse(url)
+    path = u.path
+    m = re.match(r"(/wikipedia/commons)/([0-9a-f])/([0-9a-f]{2})/([^/]+)$", path)
+    if not m:
+        return url
+    base, a, ab, name = m.groups()
+    host = f"{u.scheme}://{u.netloc}"
+    if "video" in (mime or "") or name.lower().endswith((".webm", ".ogv", ".mpg", ".mpeg")):
+        h = int(height or 0)
+        p = next((q for q in (1080, 720, 480, 360) if h >= q), 240)
+        return f"{host}{base}/transcoded/{a}/{ab}/{name}/{name}.{p}p.vp9.webm"
+    w = int(width or 0)
+    step = next((s for s in reversed(COMMONS_STEPS) if w > s), None)
+    if not step:
+        return url
+    suffix = "" if name.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) else ".jpg"
+    return f"{host}{base}/thumb/{a}/{ab}/{name}/{step}px-{name}{suffix}"
+
+
 def cmd_commons(args):
     """Wikimedia Commons で自由に使える写真・映像を探す（キー不要）。ライセンスと作者を一覧にし、番号つきの一覧画像を作る。
     CC BY / CC BY-SA は作者とライセンスの表記が必須（credit に書く → 概要欄の「映像・写真提供」に出る）。"""
@@ -2575,7 +2600,7 @@ def cmd_commons(args):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
                                 "gsrsearch": f"{args.query} filetype:{kinds}", "gsrlimit": args.n, "prop": "imageinfo",
                                 "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 640})
-    data = gen._request("GET", f"https://commons.wikimedia.org/w/api.php?{q}", {"User-Agent": "yt-kagaku/1.0 (footage research tool)"}, timeout=60)
+    data = gen._request("GET", f"https://commons.wikimedia.org/w/api.php?{q}", {"User-Agent": "video-research-tool/1.0"}, timeout=60)
     pages = sorted((data.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
     out = ROOT / "footage" / "search"
     out.mkdir(parents=True, exist_ok=True)
@@ -2590,14 +2615,16 @@ def cmd_commons(args):
         artist = strip((meta.get("Artist") or {}).get("value"))[:60] or "不明"
         attrib = (meta.get("AttributionRequired") or {}).get("value", "")
         i = len(rows)
-        row = {"n": i, "title": pg.get("title"), "url": ii.get("url"), "page": ii.get("descriptionurl"), "mime": ii.get("mime"),
+        orig = (ii.get("url") or "").split("?")[0]
+        row = {"n": i, "title": pg.get("title"), "url": commons_use_url(orig, ii.get("width"), ii.get("height"), ii.get("mime")),
+               "original": orig, "page": ii.get("descriptionurl"), "mime": ii.get("mime"),
                "w": ii.get("width"), "h": ii.get("height"), "license": lic, "artist": artist,
                "attribution_required": attrib != "false",
                "credit": f"{'映像' if 'video' in (ii.get('mime') or '') else '写真'}：{artist} / {lic}（Wikimedia Commons）"}
         rows.append(row)
         th = out / f"_c{i}.jpg"
         try:
-            th.write_bytes(gen._request("GET", ii.get("thumburl") or ii.get("url"), {"User-Agent": "yt-kagaku/1.0"}, raw=True, timeout=60))
+            th.write_bytes(gen._request("GET", ii.get("thumburl") or ii.get("url"), {"User-Agent": "video-research-tool/1.0"}, raw=True, timeout=60))
         except Exception:  # noqa: BLE001
             th = None
         items.append((th, f"#{i} {row['w']}x{row['h']} {lic}"))

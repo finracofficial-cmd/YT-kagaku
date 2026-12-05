@@ -1,0 +1,1126 @@
+# 絵コンテ（映像と読み上げの正本）。書き方は channel/style/storyboard-guide.md、例は templates/episode.example.yaml
+# text は script.md の文そのまま（変えない）。素材の優先順: 公式写真 → Wikimedia Commons →
+# 無料の実写（Pexels / Pixabay の stock・provider・pick）→ AI写真（prompt。有料・承認制）。prompt は素材が無いときの代わり。
+# JR東海の公式サイト・リニア見学センターのギャラリーは私的利用のみ・無断転用禁止のため使わない（2026-12-05 確認）。
+# 権利台帳は ep.py youtube が youtube/sources.md に出す（公開前にオーナーが全件確認）。
+slug: 20261205-superconducting-maglev
+title: 超電導リニアは「東京・名古屋1時間半」を過去のものにするのか…技術は完成、11兆円の線路はどこまで来たか
+next: WOTA…断水した町で、水は何回まで使い回せるのか
+chapters:
+- title: null
+  scenes:
+  - text: 2026年9月、山梨県[[都留市|つるし]]。銀色の新しい車両が、山あいの線路を時速500キロで走りました。
+    visual:
+      type: video
+      source:
+        url: https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm.720p.vp9.webm
+        start: 8
+        end: 17
+        owner: Calvin411
+        basis: CC BY-SA 4.0（Wikimedia Commons）
+        credit: 映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）
+      label: 山梨リニア実験線（山梨県都留市）
+  - text: ただし、これは見慣れた新幹線ではありません。車輪は線路に触れず、磁石の力で10センチほど浮いて走っています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/SC_Maglev_Test_Ride_%2818277037338%29.jpg/1920px-SC_Maglev_Test_Ride_%2818277037338%29.jpg', owner: Maryland GovPics, basis: CC
+          BY 2.0（Wikimedia Commons）, credit: 写真：Maryland GovPics / CC BY 2.0（Wikimedia Commons）}
+      headline: {text: 磁石の力で10センチ浮く, style: marker}
+  - text: 試乗した記者たちに、[[JR東海|ジェイアールとうかい]]の幹部はこう説明しました。「営業運転に関わる技術は完成済み。いつでも営業運転できる状態だ」。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/SC_Maglev_Test_Ride_%2818464832625%29.jpg/1920px-SC_Maglev_Test_Ride_%2818464832625%29.jpg', owner: Maryland GovPics, basis: CC
+          BY 2.0（Wikimedia Commons）, credit: 写真：Maryland GovPics / CC BY 2.0（Wikimedia Commons）}
+      frame: blur
+  - text: けれど、お客さんを乗せて走る日は、まだ決まっていません。11月18日、社長は、開業の時期を示すのを年明け以降に延ばしました。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Chuo_Shinkansen_construction_at_Shinagawa_Station%2C_August_2024.jpg/1920px-Chuo_Shinkansen_construction_at_Shinagawa_Station%2C_August_2024.jpg',
+        owner: Benlisquare, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Benlisquare / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 品川駅の工事（2024年8月）
+  - text: 品川から名古屋まで、今の最速86分を40分に。工事費の見通しは11兆円で、着工したころの約2倍です。
+    visual:
+      type: video
+      stock: bullet train japan
+      provider: pexels
+      pick: 4
+      link: {left: 今の最速 86分, right: リニア 40分}
+      prompt: Tokyo city skyline seen from above, daylight.
+  - text: ここで不思議なのは、ある山の中のトンネルです。県の境まであと61メートルのところで、今年4月から、掘り進むのが止まっているのです。なぜ止まっているのか。その理由は後でお話しします。
+    transition: flash
+    visual:
+      type: video
+      stock: subway tunnel construction
+      provider: pexels
+      pick: 8
+      headline: {text: なぜ、止まっているのか, style: glitch}
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 動画の最後に、超電導リニアは本当に「東京・名古屋1時間半」を過去のものにするのか、私の答えをお話しします。
+    visual:
+      type: video
+      stock: bullet train japan
+      provider: pixabay
+      pick: 1
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 私は東京・大田区の町工場で四十五年、[[旋盤|せんばん]]で金属を削ってきました。工場では、こう教わりました。「試作は腕、量産は技術。」
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 4
+      headline: {text: 試作は腕、量産は技術, style: marker}
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+  - text: 今日は、60年以上かけて仕上げた試作が、毎日お客さんを運ぶ「量産」にたどり着けるのか、という話です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/%28%E3%83%AA%E3%83%8B%E3%82%A2%E3%83%BB%E9%89%84%E9%81%93%E9%A4%A8%29_MLX01-1.jpg/1920px-%28%E3%83%AA%E3%83%8B%E3%82%A2%E3%83%BB%E9%89%84%E9%81%93%E9%A4%A8%29_MLX01-1.jpg',
+        owner: nubobo, basis: CC BY 2.0（Wikimedia Commons）, credit: 写真：nubobo / CC BY 2.0（Wikimedia Commons）}
+      frame: blur
+      label: 試験車 MLX01（リニア・鉄道館）
+  - text: 会社の名前、作っている場所、今どこまで来ているか。この3つは必ずお伝えします。
+    visual:
+      type: video
+      stock: shinkansen
+      provider: pexels
+      pick: 5
+      panel:
+        title: 毎回お伝えすること
+        items:
+        - 会社の名前
+        - 作っている場所
+        - 今どこまで来ているか
+        side: right
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 始める前に、ひとつ聞かせてください。皆さんは、リニアが浮いて走るところを、自分の目で見たことがありますか。あるか、ないか、一言コメントで教えてください。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Yamanashi_Prefectural_Maglev_Exhibition_Center_aerial_shot.jpg/1920px-Yamanashi_Prefectural_Maglev_Exhibition_Center_aerial_shot.jpg',
+        owner: ブルーノ・プラス, basis: CC BY 4.0（Wikimedia Commons）, credit: 写真：ブルーノ・プラス / CC BY 4.0（Wikimedia Commons）}
+      label: 山梨県立リニア見学センター（都留市）
+- title: 「実験」が外れた線路
+  scenes:
+  - text: 「実験」が外れた線路。会社の名前は、[[JR東海|ジェイアールとうかい]]。東海道新幹線を走らせている会社です。
+    transition: flash
+    visual:
+      type: title
+      stock: shinkansen
+      provider: pixabay
+      pick: 1
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 舞台は山梨県。[[笛吹市|ふえふきし]]から[[上野原市|うえのはらし]]まで、42.8キロの線路が通っています。そのうち約35キロはトンネルです。
+    visual: {type: map, pref: 山梨県, name: 山梨リニア実験線, sub: 笛吹市〜上野原市・42.8キロ}
+  - text: 1997年に走行試験が始まり、ずっと「山梨リニア実験線」と呼ばれてきました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/JR-Maglev-MLX01-901_001.jpg/1280px-JR-Maglev-MLX01-901_001.jpg', owner: Yosemite, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Yosemite
+          / CC BY-SA 3.0（Wikimedia Commons）}
+      label: 試験車 MLX01（山梨リニア実験線）
+  - text: 2026年3月23日、国の評価委員会は、計画にもとづく技術開発の終了を了承しました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Yamanashi-Linear-Motor-Car-test-course1.JPG/1280px-Yamanashi-Linear-Motor-Car-test-course1.JPG', owner: Rsa, basis: CC BY-SA
+          3.0（Wikimedia Commons）, credit: 写真：Rsa / CC BY-SA 3.0（Wikimedia Commons）}
+      frame: grid
+      label: 山梨リニア実験線
+  - text: そして今年、線路の名前から「実験」の2文字が外れたと報じられています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/JR_Central_SCMaglev_L0_Series_Shinkansen_201408081002.jpg/1280px-JR_Central_SCMaglev_L0_Series_Shinkansen_201408081002.jpg',
+        owner: Hisagi, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Hisagi / CC BY-SA 4.0（Wikimedia Commons）}
+      headline: {text: 「実験」の2文字が外れた, style: glitch}
+  - text: 報道によれば、今年8月までの約30年で走った距離は561万キロあまり。試乗した人は35万人を超えます。
+    visual:
+      type: video
+      source:
+        url: https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm.720p.vp9.webm
+        start: 0
+        end: 9
+        owner: Calvin411
+        basis: CC BY-SA 4.0（Wikimedia Commons）
+        credit: 映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）
+      bignum: {value: 561万, unit: キロ, label: 約30年で走った距離（報道）}
+  - text: この線路は、改修を加えたうえで、品川と名古屋を結ぶ中央新幹線の一部になる予定です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ch%C5%AB%C5%8D_Shinkansen_map.png/960px-Ch%C5%AB%C5%8D_Shinkansen_map.png', owner: Hisagi (氷鷺), basis: CC BY-SA 3.0（Wikimedia
+          Commons）, credit: 写真：Hisagi (氷鷺) / CC BY-SA 3.0（Wikimedia Commons）}
+      frame: grid
+      label: 中央新幹線の計画路線
+  - text: 全長285.6キロ。そのうち86パーセントがトンネルです。途中に、神奈川、山梨、長野、岐阜の4つの駅ができます。
+    visual:
+      type: video
+      stock: train tunnel
+      provider: pexels
+      pick: 1
+      panel:
+        title: 中央新幹線（品川〜名古屋）
+        items:
+        - 全長 285.6キロ
+        - トンネル 86パーセント
+        - 中間駅 神奈川・山梨・長野・岐阜
+        side: left
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 2026年9月末の会社の数字では、工事の契約を済ませた区間が約9割、用地の取得が約85パーセントまで来ています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Construction_of_Chuo_Shinkansen_Gifu_Station_05.jpeg/1920px-Construction_of_Chuo_Shinkansen_Gifu_Station_05.jpeg', owner: Dr.yellow,
+        basis: CC0（Wikimedia Commons）, credit: 写真：Dr.yellow / CC0（Wikimedia Commons）}
+      label: 岐阜県駅の工事
+  - text: 総工事費の見通しは11兆円。線路の長さで単純に割ると、1キロあたりおよそ385億円。1メートルあたりでは、約3,850万円です。
+    visual:
+      type: video
+      stock: yen
+      provider: pexels
+      pick: 1
+      prompt: Japanese yen banknotes on a desk.
+  - text: 山梨リニアセンターの[[古賀|こが]]所長は、今年4月の取材にこう話しています。「リニア実験線と呼ぶが、もう実験の段階ではない」
+    visual:
+      type: quote
+      text: リニア実験線と呼ぶが、もう実験の段階ではない
+      who: 古賀俊作 所長
+      role: JR東海 山梨リニアセンター
+      note: 2026年4月の取材（日経クロステック）
+  - text: 町工場でも、試作品を何百回測っても、お客さんに納めるまでは「製品」とは呼びませんでした。30年走らせても、営業でお客さんを乗せるまでは、まだ試作です。
+    visual:
+      type: video
+      stock: caliper measuring
+      provider: pexels
+      pick: 6
+      prompt: A craftsman's hands measuring a part with a steel ruler on a workbench.
+  - text: 普通に考えれば、無謀な計画です。11兆円をかけて、線路の9割近くを、トンネルで山や地下をくぐるのですから。では、なぜそこまでして、車輪で走らない鉄道が必要なのでしょうか？
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Akaishi_Mountains_from_Mount_Kengyo.jpg/1920px-Akaishi_Mountains_from_Mount_Kengyo.jpg', owner: Alpsdake, basis: CC0（Wikimedia
+          Commons）, credit: 写真：Alpsdake / CC0（Wikimedia Commons）}
+      label: 南アルプス（赤石山脈）
+- title: 雨の日の300キロの壁
+  scenes:
+  - text: 雨の日の300キロの壁。今の新幹線は、鉄の車輪とレールの間の摩擦の力で進みます。最高速度は、東海道新幹線が時速285キロ、東北新幹線が時速320キロです。
+    transition: flash
+    visual:
+      type: title
+      stock: maglev train
+      provider: pexels
+      pick: 2
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 国の資料によれば、この摩擦で進む方式は、雨の日に高速で走るとき、時速300キロ台がおおむね限界とされています。
+    visual:
+      type: video
+      stock: rain window
+      provider: pexels
+      pick: 7
+      headline: {text: 時速300キロ台がおおむね限界, style: band, sub: 雨の日の高速走行（国の資料）}
+      prompt: Rain drops on a window with green trees behind, soft light.
+  - text: '[[JR東海|ジェイアールとうかい]]は、開業から60年以上たつ東海道新幹線の古さと、[[南海トラフ|なんかいトラフ]]巨大地震などの災害に備えて、'
+    visual:
+      type: video
+      stock: bullet train japan
+      provider: pixabay
+      pick: 2
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 東京・名古屋・大阪を結ぶ道を2本にする「[[二重系化|にじゅうけいか]]」を目的に挙げています。
+    visual:
+      type: video
+      stock: tokyo station
+      provider: pexels
+      pick: 2
+      link: {left: 東海道新幹線, right: 中央新幹線（リニア）}
+      prompt: Tokyo city skyline seen from above, daylight.
+  - text: この大動脈には、1日約50万人が乗っています。車輪の限界を超える研究は、1962年に、国鉄の鉄道技術研究所で始まっていました。
+    visual:
+      type: video
+      stock: japanese businessman station
+      provider: pexels
+      pick: 10
+      prompt: Travellers walking on a Japanese bullet train platform, seen from behind.
+  - text: 1972年、研究所の中の長さ480メートルの線路で、小さな実験車が時速60キロで浮いて走りました。
+    visual:
+      type: timeline
+      title: 浮いて走る鉄道の60年
+      items:
+      - {when: 1962年, text: 研究が始まる}
+      - {when: 1972年, text: 初めて浮いて走る}
+      - {when: 1979年, text: 宮崎で時速517キロ}
+      - {when: 1997年, text: 山梨で走行試験}
+      - {when: 2015年, text: 時速603キロ}
+      - {when: 2026年, text: 技術開発の終了を了承}
+      now: 1
+  - text: 1977年には宮崎県[[日向市|ひゅうがし]]に7キロの実験線ができ、1979年、無人の実験車が時速517キロを出します。当時の世界最高でした。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Miyazaki_test_track.JPG/1920px-Miyazaki_test_track.JPG', owner: Saigen Jiro, basis: CC0（Wikimedia Commons）, credit: 写真：Saigen
+          Jiro / CC0（Wikimedia Commons）}
+      label: 宮崎実験線の跡（宮崎県）
+  - text: そして2015年4月21日、人を乗せた[[L0系|エルゼロけい]]が時速603キロを出しました。ギネス世界記録に「最も速い磁気浮上式鉄道」として認められた記録です。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Series_L0.JPG/1920px-Series_L0.JPG', owner: Saruno Hirobano, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Saruno Hirobano
+          / CC BY-SA 3.0（Wikimedia Commons）}
+      bignum: {value: '603', unit: キロ, label: 人を乗せて出した速度（2015年）}
+  - text: 旋盤も、最後は摩擦の仕事です。チャックが材料をつかむ力が足りなければ、刃物を当てた瞬間に材料が滑ります。
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 3
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+  - text: 速く、強く回そうとするほど、つかむ力が足りなくなる。鉄の車輪にも、同じ壁があるのです。では、なぜ磁石なら、その壁を越えられるのでしょうか？
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 0
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+- title: 10センチ浮く仕組み
+  scenes:
+  - text: 10センチ浮く仕組み。リニアの車両には、[[超電導|ちょうでんどう]]磁石が積まれています。超電導とは、ある種の金属などをうんと冷やすと、電気の抵抗がゼロになる現象です。
+    transition: flash
+    visual:
+      type: title
+      stock: magnet
+      provider: pixabay
+      pick: 3
+      prompt: Magnetic field lines glowing in red and blue on a dark background.
+  - text: ニオブチタンという合金を、マイナス269度の液体ヘリウムに浸すと、この状態になります。一度流した電流は流れ続け、強い磁石であり続けます。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Liquid_helium_dewars.jpg/1920px-Liquid_helium_dewars.jpg', owner: Adville, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Adville
+          / CC BY-SA 4.0（Wikimedia Commons）}
+      frame: blur
+      label: 液体ヘリウムの容器
+      panel:
+        title: 超電導磁石
+        items:
+        - ニオブチタンの合金
+        - マイナス269度の液体ヘリウム
+        - 電流が流れ続ける
+        side: right
+  - text: 線路は、コの字の形をした壁です。ガイドウェイと呼びます。その壁の内側に、8の字の形をしたコイルが並んでいます。
+    visual: {type: photo, label: 仕組みのイメージ, prompt: 'Technical cutaway illustration of a superconducting maglev guideway seen from the front: a U-shaped concrete trough with two low side walls, rows of figure-eight
+        shaped copper coils mounted on the inner faces of both walls, and a sleek white train body floating inside the trough with a clear gap of about ten centimeters above the floor. Clean white background,
+        precise industrial drawing style with soft shading, no text, no labels, no logos.'}
+  - text: ここで、自転車のライトを思い出してください。タイヤの横の発電機は、速く走るほど明るく光ります。
+    visual:
+      type: video
+      stock: bicycle dynamo light
+      provider: pexels
+      pick: 1
+      prompt: A cyclist with a front light riding on a dark road at dusk.
+  - text: リニアも似ています。車両の磁石は、8の字の真ん中より数センチ下を通ります。
+    visual:
+      type: video
+      stock: bicycle dynamo light
+      provider: pexels
+      pick: 11
+      prompt: A spinning bicycle wheel with spokes, close-up, warm light.
+  - text: 速く通り過ぎると、コイルに電気が起こって、コイル自身が磁石になります。8の字の下の輪が車両を押し上げ、上の輪が引き上げるのです。
+    visual: {type: photo, reuse: s037, motion: push-in}
+  - text: だから、遅いうちは浮けません。国の資料によれば、おおむね時速160キロ以下では、ゴムのタイヤで走ります。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Series_L0%EF%BC%8820141108%EF%BC%89.JPG/1920px-Series_L0%EF%BC%8820141108%EF%BC%89.JPG', owner: Saruno Hirobano, basis: CC
+          BY-SA 4.0（Wikimedia Commons）, credit: 写真：Saruno Hirobano / CC BY-SA 4.0（Wikimedia Commons）}
+      label: L0系（山梨リニア実験線）
+  - text: 浮く高さは約10センチ。上海の空港線と同じ、電磁石で吸い付けて浮かせる方式は約1センチです。その約10倍です。
+    visual:
+      type: compare
+      title: 浮く高さ
+      left:
+        title: 超電導リニア
+        items:
+        - 約10センチ
+        - 速く走ると浮く
+      right:
+        title: 上海の空港線
+        items:
+        - 約1センチ
+        - 電磁石で吸い付けて浮かせる
+  - text: 進む力は、壁の別のコイルに地上の変電所から電気を流して生みます。磁石の並びが前へ前へと動くので、
+    visual:
+      type: video
+      stock: electric substation
+      provider: pexels
+      pick: 1
+      prompt: Steel structures of an electric substation against a blue sky.
+  - text: 車両の磁石が引っ張られ、押されて進みます。速さを決めるのも地上で、報道によれば運転士は乗りません。
+    visual:
+      type: video
+      stock: shinkansen
+      provider: pexels
+      pick: 9
+      prompt: The view from a train driver's cab on a straight railway track.
+  - text: 浮くのも進むのも摩擦に頼らないので、雨の日の300キロの壁はありません。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/L0-950.jpg/960px-L0-950.jpg', owner: Saruno Hirobano, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Saruno Hirobano /
+          CC BY-SA 4.0（Wikimedia Commons）}
+      label: L0系（山梨リニア実験線）
+  - text: 代わりに大きな課題になるのは、空気の抵抗と、そのぶん使う電気の量です。
+    visual:
+      type: video
+      stock: train tunnel
+      provider: pexels
+      pick: 3
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 私が驚いたのは、壁の精度です。2009年の国の報告書によれば、山梨の試験で、新しい形の壁を、
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/JR_Central_SCMaglev_L0_Series_Shinkansen_201408081006.jpg/1280px-JR_Central_SCMaglev_L0_Series_Shinkansen_201408081006.jpg',
+        owner: Hisagi, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Hisagi / CC BY-SA 4.0（Wikimedia Commons）}
+      label: ガイドウェイ（山梨リニア実験線）
+  - text: 計ったすべての点で目標の±2ミリ以内に据え付けられました。走ったときのたわみも約0.2ミリでした。
+    visual:
+      type: video
+      stock: caliper measuring
+      provider: pexels
+      pick: 1
+      headline: {text: ±2ミリ以内, style: box, sub: 新しい形の壁の据え付け（2009年の国の報告書）}
+      prompt: Measuring tools and a caliper laid out on a wooden workbench, top view.
+  - text: 私たちの世界で、2ミリは大きな誤差です。けれど、それを300キロ近い営業線でそろえ続けるのは、
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 6
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+  - text: 部品を1つ削るのとは、物差しの当て方から違う難しさです。では、この技術の、いちばんの弱みは何だったのでしょうか？
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pixabay
+      pick: 3
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+- title: ヘリウムのいらない磁石
+  scenes:
+  - text: ヘリウムのいらない磁石。弱みは、冷やすための液体ヘリウムでした。これまでの磁石は、車両に積んだ冷凍機でヘリウムを冷やしながら使いますが、検査のたびに液体ヘリウムの作業が要りました。
+    transition: flash
+    visual:
+      type: title
+      stock: liquid nitrogen
+      provider: pexels
+      pick: 1
+      prompt: White cold vapor flowing from a laboratory container, dark background.
+  - text: そして日本は、ヘリウムを全量、輸入に頼っています。2025年の輸入先は、アメリカが約6割、カタールが4割近くです。
+    visual:
+      type: bars
+      title: 日本のヘリウムの輸入先（2025年）
+      items:
+      - {label: アメリカ, value: 60, display: 約6割}
+      - {label: カタール, value: 38, display: 4割近く}
+      highlight: 1
+      note: 日本はヘリウムを全量、輸入に頼っている
+  - text: 今年4月には、ホルムズ海峡の事実上の封鎖が続き、カタール産のヘリウムが激減したと、共同通信が報じました。
+    visual:
+      type: video
+      stock: oil tanker ship
+      provider: pexels
+      pick: 7
+      headline: {text: カタール産のヘリウムが激減, style: band, sub: ホルムズ海峡の事実上の封鎖（2026年4月・共同通信）}
+      prompt: Many cargo ships and tankers anchored in a wide strait, hazy daylight.
+  - text: これまでの磁石で、設計の成否を分けたのは熱でした。地上のコイルの磁場の変化で、磁石の中に余計な電流が流れたり、磁石が揺れたりして熱が出ると、ヘリウムが蒸発してしまうのです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Maglev_Exhibition_Center_%2831420288322%29.jpg/1920px-Maglev_Exhibition_Center_%2831420288322%29.jpg', owner: tataquax from
+          Japan, basis: CC BY-SA 2.0（Wikimedia Commons）, credit: 写真：tataquax from Japan / CC BY-SA 2.0（Wikimedia Commons）}
+      frame: blur
+      label: 超電導磁石（山梨県立リニア見学センターの展示）
+  - text: コイルの一部を取り出した模型に、液体ヘリウムの中で、実際の5倍から10倍の力を10億回かけても、熱や傷みが出ないことを確かめたといいます。
+    visual:
+      type: video
+      stock: liquid nitrogen
+      provider: pexels
+      pick: 2
+      prompt: White cold vapor flowing from a laboratory container, dark background.
+  - text: 試作品なら、壊れるまで使えば寿命がわかります。けれど毎日走らせるものは、壊れる前に、どこまでもつかを知っておかなければなりません。
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 1
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+  - text: そこで[[JR東海|ジェイアールとうかい]]と[[鉄道総研|てつどうそうけん]]が、前から開発を続けてきた切り札が、高温超電導磁石です。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Maglev_Exhibition_Center_%2831420288132%29.jpg/1920px-Maglev_Exhibition_Center_%2831420288132%29.jpg', owner: tataquax from
+          Japan, basis: CC BY-SA 2.0（Wikimedia Commons）, credit: 写真：tataquax from Japan / CC BY-SA 2.0（Wikimedia Commons）}
+      frame: blur
+      label: 超電導磁石（見学センターの展示）
+  - text: ビスマス系の銅の酸化物でできた線材を使い、マイナス255度で使います。
+    visual:
+      type: video
+      stock: superconductor
+      provider: pexels
+      pick: 5
+      prompt: Abstract glowing hexagonal lattice on a dark background.
+  - text: これでも「高温」と呼ぶのは、これまでより高い温度で超電導を保てるからです。
+    visual:
+      type: video
+      source:
+        url: https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/MAGNETIC_LEVITATION_%28HD1080p%29.webm/MAGNETIC_LEVITATION_%28HD1080p%29.webm.1080p.vp9.webm
+        start: 63
+        end: 80
+        owner: Kauko Helavuo
+        basis: CC BY 3.0（Wikimedia Commons）
+        credit: 映像：Kauko Helavuo / CC BY 3.0（Wikimedia Commons）
+      label: 磁石を浮かせる超電導体（実験）
+  - text: マイナス269度より、14度高いだけ。それでも液体ヘリウムがいらず、[[冷凍機|れいとうき]]で直接冷やせるので、構造も簡単になると説明されています。
+    visual:
+      type: compare
+      title: 冷やし方
+      left:
+        title: これまでの磁石
+        items:
+        - マイナス269度
+        - 液体ヘリウムに浸す
+      right:
+        title: 高温超電導磁石
+        items:
+        - マイナス255度
+        - 冷凍機で直接冷やす
+  - text: 実はこの磁石、2005年に13日間、試しに走らせて、合計4,111キロ、最高時速553キロを記録していました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/JR_MLX01-1_001.jpg/1280px-JR_MLX01-1_001.jpg', owner: Daylight9899, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Daylight9899
+          / CC BY-SA 3.0（Wikimedia Commons）}
+      label: 試験車 MLX01
+  - text: それから20年。2025年7月、この磁石の専用に設計された新しい中間車「[[M10|エムじゅう]]」が走り始めました。では、技術が仕上がったのに、なぜお客さんを乗せられないのでしょうか？
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/L0-M10.jpg/1920px-L0-M10.jpg', owner: ひろばのさるの, basis: CC BY 4.0（Wikimedia Commons）, credit: 写真：ひろばのさるの / CC BY 4.0（Wikimedia
+          Commons）}
+      frame: blur
+      label: 新しい中間車 M10
+- title: 県境まで61メートル
+  scenes:
+  - text: 県境まで61メートル。答えの1つが、南アルプスです。山梨・静岡・長野にまたがる南アルプストンネルは、全長約25キロ。
+    transition: flash
+    visual:
+      type: title
+      stock: japanese alps
+      provider: pexels
+      pick: 0
+      prompt: Rugged Japanese mountain ridges under clouds, aerial view.
+  - text: 山の表面から最大で約1,400メートルの深さを通ります。国の資料は、この深さを、トンネル工事の中で日本最大としています。
+    visual:
+      type: video
+      stock: japanese alps
+      provider: pixabay
+      pick: 0
+      bignum: {value: '1,400', unit: メートル, label: 山の表面からの最大の深さ（約）}
+      prompt: Rugged Japanese mountain ridges under clouds, aerial view.
+  - text: このうち静岡工区は約8.9キロ。[[大井川|おおいがわ]]を河口から100キロ以上さかのぼった山の奥です。
+    visual: {type: map, pref: 静岡県, name: 静岡工区, sub: 南アルプストンネルのうち約8.9キロ}
+  - text: 静岡県によれば、大井川の水は、流域の約62万人の水道に使われています。2022年までの20年間で、取水が10回制限されました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Kawanehon_Oi_06.jpg/1920px-Kawanehon_Oi_06.jpg', owner: Zairon, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Zairon /
+          CC BY-SA 4.0（Wikimedia Commons）}
+      label: 大井川（静岡県）
+      panel:
+        title: 大井川の水
+        items:
+        - 流域 約62万人の水道
+        - 20年間で取水制限10回（2022年まで）
+        side: right
+  - text: トンネルを掘れば、水がしみ出します。この区間は静岡県内を頂点に両側へ下るので、何もしなければ、
+    visual:
+      type: video
+      stock: subway tunnel construction
+      provider: pexels
+      pick: 0
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 水はすべて県の外へ流れ出る、と県は説明しています。県は、出た水を全部大井川に戻すよう求めてきました。
+    visual:
+      type: video
+      stock: river valley japan
+      provider: pexels
+      pick: 1
+      prompt: A wide stony river valley between forested mountains in Japan, daylight.
+  - text: '[[JR東海|ジェイアールとうかい]]は、わき出た水を大井川へ戻す専用のトンネルを掘る計画と、県の外へ出てしまう分は、上流の発電用のダムで取水を抑えて補う案を示しました。'
+    visual:
+      type: video
+      stock: river valley japan
+      provider: pexels
+      pick: 3
+      link: {left: 導水路トンネルで大井川へ, right: 上流のダムで取水を抑える}
+      prompt: A dam lake between forested mountains in Japan, daylight.
+  - text: 静岡工区の工事契約は2017年11月。県と[[JR東海|ジェイアールとうかい]]は、水と生き物と残土の28の項目を話し合い、国も加わった県の専門部会は延べ44回開かれました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Oigawa_from_Kamio_Sta_200322.jpg/1920px-Oigawa_from_Kamio_Sta_200322.jpg', owner: IXTA9839, basis: CC BY-SA 4.0（Wikimedia Commons）,
+        credit: 写真：IXTA9839 / CC BY-SA 4.0（Wikimedia Commons）}
+      frame: blur
+      label: 大井川
+      panel:
+        title: 静岡工区の話し合い
+        items:
+        - 工事契約 2017年11月
+        - 話し合った項目 28
+        - 県の専門部会 延べ44回
+        side: left
+  - text: そして2026年7月18日、本体工事の自然環境保全協定が結ばれました。契約から8年8か月です。
+    visual:
+      type: video
+      stock: japanese alps
+      provider: pexels
+      pick: 9
+      prompt: Rugged Japanese mountain ridges under clouds, aerial view.
+  - text: ところが10月23日、静岡工区を担う大成建設が、品川駅と名古屋駅の工事をめぐる談合で、国から処分を受けました。
+    transition: flash
+    visual:
+      type: video
+      stock: construction site night
+      provider: pexels
+      pick: 5
+      prompt: A road construction site at night with work lights, no people visible.
+  - text: 民間の土木工事の営業を、11月7日から120日間止めるという内容です。
+    visual:
+      type: video
+      stock: construction site night
+      provider: pixabay
+      pick: 9
+      prompt: A road construction site at night with work lights, no people visible.
+  - text: 共同通信は、静岡工区の着工は来年3月以降になる見通しだと報じています。
+    visual:
+      type: video
+      stock: tunnel construction
+      provider: pexels
+      pick: 10
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 遅れは、静岡だけではありません。長野県のまとめでは、長野県駅の工事の完了予定は、当初の2026年3月から、2031年12月末に延びています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Construction_of_Chuo_Shinkansen_Nagano_Station_02.jpeg/1920px-Construction_of_Chuo_Shinkansen_Nagano_Station_02.jpeg', owner: Dr.yellow,
+        basis: CC0（Wikimedia Commons）, credit: 写真：Dr.yellow / CC0（Wikimedia Commons）}
+      label: 長野県駅の工事
+      link: {left: 当初 2026年3月, right: 今 2031年12月末}
+  - text: 削る前に、材料の中に何があるかは、本当のところわかりません。鋳物に「す」があれば、刃物が飛び込んで欠けます。
+    visual:
+      type: video
+      stock: metal casting
+      provider: pexels
+      pick: 0
+      prompt: Molten metal being poured in a foundry, sparks, dark background.
+  - text: だから私たちは、怪しい材料ほど、最初の[[一刀|いっとう]]を浅く入れました。山のトンネルは、その何万倍も大きな材料です。では、この計画に、ほかに弱点はないのでしょうか？
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pixabay
+      pick: 0
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+- title: 弱点と疑問
+  scenes:
+  - text: 弱点と疑問。ここからは厳しい話です。ネットでは「リニアの工事で道路が陥没した」という話を見かけます。
+    transition: flash
+    visual:
+      type: title
+      stock: construction site night
+      provider: pexels
+      pick: 2
+      prompt: A road construction site at night with work lights, no people visible.
+  - text: 2020年10月に東京で起きた陥没は、[[外環道|がいかんどう]]という別の道路のトンネル工事によるものでした。
+    visual:
+      type: video
+      stock: shinagawa
+      provider: pexels
+      pick: 8
+      prompt: Tokyo city skyline seen from above, daylight.
+  - text: 「リニアは税金で作っている」という声もあります。[[JR東海|ジェイアールとうかい]]は、自己負担を前提に進めているとしています。
+    visual:
+      type: video
+      stock: japanese flag
+      provider: pixabay
+      pick: 2
+      prompt: The Japanese national flag waving against a grey sky.
+  - text: ただ、国は[[財政投融資|ざいせいとうゆうし]]で3兆円を貸しています。補助金ではなく借金ですが、国のお金が関わっているのも事実です。
+    visual:
+      type: video
+      stock: shinagawa
+      provider: pexels
+      pick: 3
+      panel:
+        title: 国のお金
+        items:
+        - 財政投融資 3兆円
+        - 補助金ではなく借金
+        side: right
+      prompt: Tokyo skyline at night.
+  - text: 1つ目は、お金です。工事費の見通しは、5.52兆円、7.04兆円、11兆円と増えてきました。
+    visual:
+      type: bars
+      title: 総工事費の見通し
+      unit: 兆円
+      items:
+      - {label: 当初の見込み, value: 5.52, display: 5.52兆円}
+      - {label: 2021年4月, value: 7.04, display: 7.04兆円}
+      - {label: 今の見通し, value: 11.0, display: 11兆円}
+      highlight: 2
+      note: 品川・名古屋間。今の見通しには値上がりへの備え1兆円を含む
+  - text: 11兆円の中には、これからの値上がりへの備えが1兆円入っています。それでも11月、会社がさらに増やす方向で検討していると、共同通信が報じました。
+    visual:
+      type: video
+      stock: subway tunnel construction
+      provider: pexels
+      pick: 1
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 2つ目は、水と地盤です。岐阜県[[瑞浪市|みずなみし]][[大湫町|おおくてちょう]]では2024年、
+    visual: {type: map, pref: 岐阜県, name: 瑞浪市大湫町, sub: 2024年 井戸や水源の水が減る}
+  - text: トンネル工事のさなかに、井戸や水源の水が減ったり枯れたりし、その後、地盤が最大15.2センチ沈みました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Drouth_by_due_to_Chuo_Shinkansen_construction_work_in_Mizunami%2C_Gifu_01.jpg/1920px-Drouth_by_due_to_Chuo_Shinkansen_construction_work_in_Mizunami%2C_Gifu_01.jpg',
+        owner: Dr.yellow, basis: CC0（Wikimedia Commons）, credit: 写真：Dr.yellow / CC0（Wikimedia Commons）}
+      frame: blur
+      label: 瑞浪市大湫町（2024年）
+  - text: 東京の品川では2025年10月、地下深くを掘るマシンの上で、道路が最大13センチほど盛り上がりました。
+    visual:
+      type: video
+      stock: construction site night
+      provider: pexels
+      pick: 1
+      prompt: A road construction site at night with work lights, no people visible.
+  - text: 3つ目は、電気です。「リニアは新幹線の3倍の電気を食う」という話があります。「3倍」の出どころは、私が調べた範囲では確かめられませんでした。
+    visual:
+      type: video
+      stock: electric substation
+      provider: pexels
+      pick: 2
+      headline: {text: 「新幹線の3倍の電気」？, style: glitch, sub: 出どころは確かめられなかった}
+      prompt: Steel structures of an electric substation against a blue sky.
+  - text: 会社の試算では、東京から大阪まで1人が移動するときの[[CO2|シーオーツー]]は、リニアが29.3キログラム、のぞみが7.1キログラムで、約4倍です。そのかわり、飛行機の96.9キログラムと比べると約3分の1です。
+    visual:
+      type: bars
+      title: 東京から大阪まで 1人あたりのCO2
+      unit: キログラム
+      items:
+      - {label: のぞみ, value: 7.1, display: 7.1kg}
+      - {label: リニア, value: 29.3, display: 29.3kg}
+      - {label: 飛行機, value: 96.9, display: 96.9kg}
+      highlight: 1
+      note: 出典：JR東海の試算
+  - text: 「電磁波が体に悪い」という声もあります。2013年の公開測定では、車内の[[静磁界|せいじかい]]の最大は0.92ミリテスラ。国が使う国際的な指針の限度、400ミリテスラの約435分の1でした。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Yamanashi_Maglev_Test_Track6a.jpg/1920px-Yamanashi_Maglev_Test_Track6a.jpg', owner: 江戸村のとくぞう, basis: CC BY-SA 4.0（Wikimedia
+          Commons）, credit: 写真：江戸村のとくぞう / CC BY-SA 4.0（Wikimedia Commons）}
+      frame: blur
+      label: 試験車の車内（見学センターの展示）
+  - text: ただ、ペースメーカーの基準の1ミリテスラとは、それほど離れていません。会社は、この基準を満たすよう設計しているとしています。
+    visual:
+      type: video
+      stock: electric substation
+      provider: pexels
+      pick: 0
+      prompt: An electric substation seen from above, daylight.
+  - text: 4つ目は、景色です。品川から名古屋までの86パーセントはトンネル。新しい車両の窓は縦30センチ、横20センチほどに小さくなりました。
+    visual:
+      type: video
+      stock: train tunnel
+      provider: pexels
+      pick: 10
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 浮き上がるまで車体を支えるタイヤは、2009年の国の資料では約1,500回の着地で交換。営業で1日約25回着地すると、約60日の計算です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/MLX01-1_nose_SCMaglev_and_Railway_Park.jpg/1920px-MLX01-1_nose_SCMaglev_and_Railway_Park.jpg', owner: Morio, basis: CC BY-SA
+          3.0（Wikimedia Commons）, credit: 写真：Morio / CC BY-SA 3.0（Wikimedia Commons）}
+      frame: blur
+      label: 試験車 MLX01（リニア・鉄道館）
+  - text: 試作で1編成をきれいに走らせることと、毎日たくさん走らせ、タイヤやコイルを交換し続けることは、まったく別の仕事です。では、肝心の値段と時期はどうなのでしょうか？
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 8
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+- title: いつ買えて、いくらなのか
+  scenes:
+  - text: いつ買えて、いくらなのか。いつ買えて、いくらなのか。正直にお話しします。
+    transition: flash
+    visual:
+      type: title
+      stock: japanese businessman station
+      provider: pexels
+      pick: 5
+      prompt: Ticket gates at a Japanese train station, people walking, seen from behind.
+  - text: まず、これは皆さんがお店で買うものではありません。買うのは、切符です。
+    visual:
+      type: video
+      stock: tokyo station
+      provider: pexels
+      pick: 7
+      prompt: A Japanese bullet train platform, daylight.
+  - text: 時期から言います。開業の時期は、まだ決まっていません。共同通信は、品川・名古屋の開業は2037年以降になると報じました。ただし、これは記者の見通しで、会社の数字ではありません。
+    visual:
+      type: video
+      stock: bullet train japan
+      provider: pexels
+      pick: 11
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 値段です。運賃もまだ決まっていません。開業が近づいた時点で決める、としています。
+    visual:
+      type: video
+      stock: japanese businessman station
+      provider: pexels
+      pick: 4
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 手がかりはあります。2010年の国の試算も、2025年の会社の試算も、「のぞみ」の指定席に700円を足した額を、仮に置いています。
+    visual:
+      type: video
+      stock: shinkansen
+      provider: pexels
+      pick: 10
+      panel:
+        title: 運賃の手がかり
+        items:
+        - 「のぞみ」指定席に700円を足した額
+        - 国の試算（2010年）・会社の試算（2025年）
+        side: left
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 今の東京・名古屋の「のぞみ」指定席は11,300円。単純に足すと、12,000円ほどです。
+    visual:
+      type: video
+      stock: tokyo station
+      provider: pixabay
+      pick: 2
+      link: {left: '「のぞみ」指定席 11,300円', right: '700円を足すと 約12,000円'}
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: ただ、「のぞみ」自体も、2027年7月から11,880円に上がります。
+    visual:
+      type: video
+      stock: japanese businessman station
+      provider: pexels
+      pick: 8
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 一般の人が乗る方法は、今は1つだけです。山梨の体験乗車で、年に何回か、抽選で募集されます。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/SC_Maglev_Test_Ride_%2817844163173%29.jpg/1920px-SC_Maglev_Test_Ride_%2817844163173%29.jpg', owner: 'Maryland GovPics
+
+
+           This photo was taken with Canon EOS 6D', basis: CC BY 2.0（Wikimedia Commons）, credit: '写真：Maryland GovPics
+
+
+           This photo was taken with Canon EOS 6D / CC BY 2.0（Wikimedia Commons）'}
+      frame: blur
+      label: 山梨リニア実験線
+  - text: 今年7月には、改良型の試験車では過去最大の2,080席が、2席[[1区画|ひとくかく]]4,400円で募集されました。
+    visual:
+      type: video
+      stock: train window view
+      provider: pexels
+      pick: 1
+      prompt: A passenger silhouette by a train window with snowy mountains outside.
+  - text: 走るところを見るだけなら、[[都留市|つるし]]の県立リニア見学センターです。入館料は大人420円、2027年4月から480円になります。
+    visual: {type: photo, reuse: s011, label: 山梨県立リニア見学センター（都留市）}
+  - text: 私の考えです。最初の切符は、700円の上乗せでは済まないかもしれません。
+    visual:
+      type: video
+      stock: yen
+      provider: pexels
+      pick: 1
+      prompt: Japanese yen banknotes on a desk.
+  - text: それでも、計画どおり名古屋まで40分なら、払う人は多いはずです。時間を買う乗り物だからです。
+    visual:
+      type: video
+      stock: maglev train
+      provider: pixabay
+      pick: 7
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+  - text: 名古屋への出張が多い方に、リニアを待つべきかと聞かれたら、私は、待たずに「のぞみ」を使い続けてくださいと答えます。
+    visual:
+      type: video
+      stock: japanese businessman station
+      provider: pexels
+      pick: 1
+      prompt: A traveller waiting on a Japanese subway platform.
+  - text: 報道の見通しどおりでも、乗れるのは早くて10年あまり先だからです。では、世界の競争の中で、日本はどこにいるのでしょうか？
+    visual:
+      type: video
+      stock: shinkansen
+      provider: pixabay
+      pick: 2
+      prompt: A white Japanese high-speed train passing on an elevated track, daylight.
+- title: では世界は
+  scenes:
+  - text: では世界は。この速い乗り物の競争の中で、日本はどこにいるのでしょうか？
+    transition: flash
+    visual:
+      type: title
+      stock: high speed train china
+      provider: pixabay
+      pick: 0
+      prompt: A modern high-speed train crossing a wide plain, aerial view.
+  - text: ネットでは「中国はもう時速700キロのリニアを走らせた」という話を見かけます。
+    visual:
+      type: video
+      stock: smartphone typing
+      provider: pexels
+      pick: 0
+      headline: {text: 「中国はもう時速700キロ」？, style: glitch}
+      prompt: Hands typing a message on a smartphone, close-up, soft light.
+  - text: 中国の国営メディアは2025年12月、[[国防科技大学|こくぼうかぎだいがく]]のチームが、
+    visual:
+      type: video
+      stock: high speed train china
+      provider: pixabay
+      pick: 1
+      prompt: A modern high-speed train crossing a wide plain, aerial view.
+  - text: 長さ400メートルの試験線で、1トン級の試験車を2秒で時速700キロまで加速させたと伝えました。
+    visual:
+      type: video
+      stock: train tunnel
+      provider: pixabay
+      pick: 4
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 計算すると重力の約10倍の加速で、人が乗る列車ではありません。設計上の最高速度が時速600キロの車両も、2021年に工場から出てきました。
+    visual:
+      type: video
+      stock: high speed train china
+      provider: pexels
+      pick: 0
+      prompt: A modern high-speed train at a station platform.
+  - text: ただ、2025年7月に超電導の試作車の展示を伝えた国営メディアの記事自身が、「商業運行まではまだ長い時間が必要」と書いています。
+    visual:
+      type: video
+      source:
+        url: https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/%E4%B8%96%E7%95%8C%E9%A6%96%E5%8F%B0%E9%AB%98%E6%B8%A9%E8%B6%85%E5%AF%BC%E9%AB%98%E9%80%9F%E7%A3%81%E6%B5%AE%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%A0%B7%E8%BD%A6%E5%8F%8A%E8%AF%95%E9%AA%8C%E7%BA%BF%E5%9C%A8%E6%88%90%E9%83%BD%E5%90%AF%E7%94%A8.webm/%E4%B8%96%E7%95%8C%E9%A6%96%E5%8F%B0%E9%AB%98%E6%B8%A9%E8%B6%85%E5%AF%BC%E9%AB%98%E9%80%9F%E7%A3%81%E6%B5%AE%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%A0%B7%E8%BD%A6%E5%8F%8A%E8%AF%95%E9%AA%8C%E7%BA%BF%E5%9C%A8%E6%88%90%E9%83%BD%E5%90%AF%E7%94%A8.webm.480p.vp9.webm
+        start: 52.4
+        end: 66.2
+        owner: 中国新闻网
+        basis: CC BY 4.0（Wikimedia Commons）
+        credit: 映像：中国新闻网 / CC BY 4.0（Wikimedia Commons）
+      label: 高温超電導リニアの試作車（中国・成都、2021年）
+  - text: 中国でお客さんを乗せて走る高速リニアは、上海の空港線です。ドイツの技術で、2002年の大みそかに開通式を行い、
+    visual:
+      type: video
+      source:
+        url: https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/ShanghaiMaglevStart.ogv/ShanghaiMaglevStart.ogv.1080p.vp9.webm
+        start: 0
+        end: 14
+        owner: Elgaard
+        basis: CC BY-SA 3.0（Wikimedia Commons）
+        credit: 写真：Elgaard / CC BY-SA 3.0（Wikimedia Commons）
+      label: 上海の空港線
+  - text: それから20年以上走っています。2020年には、最高速度を時速300キロに下げました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Shanghai_Maglev_Train_near_Haitiansan_Road_Station%2C_Aug_11_2023.jpg/1920px-Shanghai_Maglev_Train_near_Haitiansan_Road_Station%2C_Aug_11_2023.jpg',
+        owner: A Chinese ID, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：A Chinese ID / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 上海の空港線（2023年）
+  - text: そのドイツは、国内の計画をやめました。ミュンヘンの空港線は2008年、建設費の見込みが18億5,000万ユーロから34億ユーロにふくらみ、中止になりました。
+    visual:
+      type: video
+      stock: munich
+      provider: pexels
+      pick: 3
+      prompt: Aerial view of Munich old town with church towers, daylight.
+  - text: その2年前には試験線で、試験車が作業車に衝突し、23人が亡くなる痛ましい事故も起きています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Transrapid_Emsland_IMG_7795_transrapid_transrapid.JPG/1920px-Transrapid_Emsland_IMG_7795_transrapid_transrapid.JPG', owner: Bjoertvedt,
+        basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Bjoertvedt / CC BY-SA 4.0（Wikimedia Commons）}
+      frame: blur
+      label: ドイツの試験線（エムスラント）
+  - text: アメリカでは、ワシントンとボルティモアの間に、日本の超電導リニアを走らせる計画がありました。
+    visual:
+      type: video
+      stock: washington dc
+      provider: pexels
+      pick: 8
+      prompt: The National Mall in Washington with the monument in the distance.
+  - text: 2025年8月、アメリカ政府は環境評価の手続きを撤回しました。国の重要な施設への影響が解決できないためです。
+    visual:
+      type: video
+      stock: washington dc
+      provider: pexels
+      pick: 11
+      prompt: The United States Capitol building under a cloudy sky.
+  - text: 告示は、この技術の持ち主を[[JR東海|ジェイアールとうかい]]と明記し、将来の導入を妨げるものではないとも書いています。日本の技術の輸出の話だったのです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Yamanashi-Linear-Motor-Car-test-course2.JPG/1280px-Yamanashi-Linear-Motor-Car-test-course2.JPG', owner: Rsa, basis: CC BY-SA
+          3.0（Wikimedia Commons）, credit: 写真：Rsa / CC BY-SA 3.0（Wikimedia Commons）}
+      frame: blur
+      label: 山梨リニア実験線
+  - text: 試し削りがうまくいっても、仕事が来ずに機械を眠らせた工場を、私はいくつも見てきました。
+    visual:
+      type: video
+      stock: empty factory
+      provider: pexels
+      pick: 0
+      prompt: The interior of an empty old factory hall with idle machines.
+  - text: まとめると、営業の上海線を持ち、新しい試験を重ねる中国。国内の計画をやめたドイツ。
+    visual:
+      type: video
+      stock: maglev train
+      provider: pexels
+      pick: 6
+      panel:
+        title: 世界の今
+        items:
+        - 中国 営業の上海線と新しい試験
+        - ドイツ 国内の計画をやめた
+        - 日本 技術は仕上げた・線路はまだ
+        side: right
+      prompt: A railway yard seen from above with many tracks.
+  - text: そして日本は、人が乗れる技術を仕上げたのに、線路がまだつながらない国です。
+    visual: {type: photo, reuse: s002, motion: pull-out}
+- title: null
+  scenes:
+  - text: ここで、最初にお約束した話の答えです。県の境の61メートル手前で、トンネルが止まっている理由。
+    transition: flash
+    visual:
+      type: video
+      stock: subway tunnel construction
+      provider: pexels
+      pick: 8
+      bignum: {value: '61', unit: メートル, label: 県境まで（山梨側から掘ったトンネル）}
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: 山梨側から掘ってきたこのトンネルは、今年4月に掘るのを止めました。県境の近くにあると見られる断層や、地下水の流れを確かめるためです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Akaishi_Mountains_over_Kiso_Mountains_from_Mount_Kengyo.jpg/1920px-Akaishi_Mountains_over_Kiso_Mountains_from_Mount_Kengyo.jpg',
+        owner: Alpsdake, basis: CC0（Wikimedia Commons）, credit: 写真：Alpsdake / CC0（Wikimedia Commons）}
+      label: 南アルプス（赤石山脈）
+  - text: 7月からは細い穴を先へ長く掘って調べ、11月末には、その穴が静岡県側へ約450メートル入ったと、
+    visual:
+      type: video
+      stock: drilling rig core
+      provider: pexels
+      pick: 3
+      prompt: A drilling rig working in a field, daylight.
+  - text: '[[JR東海|ジェイアールとうかい]]は発表しています。トンネルそのものは、今も61メートル手前です。'
+    visual:
+      type: video
+      stock: train tunnel
+      provider: pexels
+      pick: 2
+      prompt: A long concrete railway tunnel under construction, work lights, no people.
+  - text: お約束した3つもまとめます。会社は[[JR東海|ジェイアールとうかい]]。走っているのは山梨、つくっているのは品川から名古屋までの285.6キロ。
+    visual:
+      type: map
+      pref:
+      - 東京都
+      - 神奈川県
+      - 山梨県
+      - 長野県
+      - 岐阜県
+      - 愛知県
+      name: 中央新幹線
+      sub: 品川〜名古屋 285.6キロ
+  - text: 技術は国の委員会が開発の終了を了承し、工事は契約が約9割。開業の時期は、社長が年明け以降に示すとしています。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Construction_of_Ch%C5%AB%C5%8D_Shinkansen_Kanagawa_Station%2C_view_from_Sagamihara_Linear_Hiroba_01.jpeg/1920px-Construction_of_Ch%C5%AB%C5%8D_Shinkansen_Kanagawa_Station%2C_view_from_Sagamihara_Linear_Hiroba_01.jpeg',
+        owner: 電車(新幹線)でゴー！, basis: CC0（Wikimedia Commons）, credit: 写真：電車(新幹線)でゴー！ / CC0（Wikimedia Commons）}
+      label: 神奈川県駅の工事
+  - text: 試作は腕、量産は技術。64年かけて、日本は人を乗せて時速600キロを超えるリニアの試作を仕上げました。
+    visual:
+      type: video
+      stock: lathe
+      provider: pixabay
+      pick: 0
+      headline: {text: 試作は腕、量産は技術, style: marker}
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+  - text: これからの量産は、毎日、決まった時刻に、たくさんの人を安全に運ぶことです。
+    visual:
+      type: video
+      stock: tokyo station
+      provider: pixabay
+      pick: 1
+      prompt: Tokyo Station building at night.
+  - text: 品川から名古屋への移動は、当分「1時間半」の時代が続きます。けれど、静岡の山の中のトンネルが掘り進み、
+    visual:
+      type: video
+      stock: mount fuji train
+      provider: pexels
+      pick: 2
+      prompt: Mount Fuji with pampas grass in the foreground.
+  - text: 品川と名古屋の地下駅ができれば、「1時間半」は少しずつ過去のものになっていくはずです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Construction_of_Ch%C5%AB%C5%8D_Shinkansen_Shinagawa_Station_201909.jpg/1920px-Construction_of_Ch%C5%AB%C5%8D_Shinkansen_Shinagawa_Station_201909.jpg',
+        owner: 電車(新幹線)でゴー！, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：電車(新幹線)でゴー！ / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 品川駅の工事
+  - text: 年明け以降に示されるという開業の時期と、報道によれば11兆円からさらに増えるかもしれない工事費。
+    visual:
+      type: video
+      stock: tokyo station
+      provider: pixabay
+      pick: 0
+      prompt: Tokyo Station building at night.
+  - text: そこで計画がつまずけば、「1時間半」の時代は、もっと長く続くでしょう。
+    visual:
+      type: video
+      stock: rain window
+      provider: pexels
+      pick: 0
+      prompt: Rain drops on a window with green trees behind, soft light.
+  - text: '[[古賀|こが]]所長は「もう実験の段階ではない」と話しました。待っているのは、技術ではなく線路です。答えが出るのは、報道の見通しでも、早くて10年あまり先です。'
+    visual:
+      type: video
+      source:
+        url: https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm.720p.vp9.webm
+        start: 9
+        end: 18
+        owner: Calvin411
+        basis: CC BY-SA 4.0（Wikimedia Commons）
+        credit: 映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）
+      label: 山梨リニア実験線
+- title: null
+  scenes:
+  - text: さて、皆さんにお聞きします。この計画は、11兆円をかけても名古屋まで作り切るべきだと思いますか。
+    transition: flash
+    visual:
+      type: video
+      stock: smartphone typing
+      provider: pixabay
+      pick: 8
+      prompt: Hands typing a message on a smartphone, close-up, soft light.
+  - text: それとも、一度立ち止まって見直すべきだと思いますか。作り切るか、見直すか。一言でコメントに書いてください。
+    visual:
+      type: video
+      stock: smartphone typing
+      provider: pexels
+      pick: 9
+      prompt: Hands typing a message on a smartphone, close-up, soft light.
+  - text: 次回は、断水した避難所でシャワーを浴びられる、水を循環させる機械の会社、[[WOTA|ウォータ]]です。
+    transition: flash
+    visual:
+      type: video
+      stock: shower water
+      provider: pexels
+      pick: 1
+      prompt: Water running from shower heads in a clean shower room, no people.
+  - text: 会社の発表では、2026年7月の熊本地震で、全国45の自治体から機材が集まり、
+    visual:
+      type: video
+      stock: tap water
+      provider: pexels
+      pick: 8
+      prompt: Water running from a kitchen faucet into a sink.
+  - text: 避難所や医療・福祉施設など88か所に225台が置かれました。水道が止まった町で、水は何回まで使い回せるのでしょうか。
+    visual:
+      type: video
+      stock: tap water
+      provider: pexels
+      pick: 7
+      prompt: A drop of water falling from a faucet, close-up.
+  - text: 次に取り上げてほしい日本の技術があれば、それもコメントで教えてください。
+    visual:
+      type: video
+      stock: smartphone typing
+      provider: pixabay
+      pick: 9
+      prompt: Hands typing a message on a smartphone, close-up, soft light.
+  - text: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pixabay
+      pick: 7
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
