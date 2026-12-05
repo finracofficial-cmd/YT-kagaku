@@ -370,7 +370,7 @@ chapters:
       source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/JR_Central_SCMaglev_L0_Series_Shinkansen_201408081006.jpg/1280px-JR_Central_SCMaglev_L0_Series_Shinkansen_201408081006.jpg',
         owner: Hisagi, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Hisagi / CC BY-SA 4.0（Wikimedia Commons）}
       label: ガイドウェイ（山梨リニア実験線）
-  - text: 計ったすべての点で目標の±2ミリ以内に据え付けられました。走ったときのたわみも約0.2ミリでした。
+  - text: 計ったすべての点で目標の[[±2ミリ|プラスマイナス2ミリ]]以内に据え付けられました。走ったときのたわみも約0.2ミリでした。
     visual:
       type: video
       stock: caliper measuring
