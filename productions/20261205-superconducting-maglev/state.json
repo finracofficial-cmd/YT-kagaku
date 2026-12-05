@@ -176,9 +176,10 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-05T07:43:32",
-      "status": "submitted",
+      "status": "complete",
       "run": "productions/20261205-superconducting-maglev/runs/preview.svrun",
-      "placeholder_voice": false
+      "placeholder_voice": false,
+      "finished": "2026-12-05T08:26:15.238Z"
     }
   ],
   "durations": {
@@ -902,7 +903,10 @@
     "64984caa": "bld_20261205T055321023Z_41908AD386",
     "4aeeb601": "bld_20261205T063124332Z_25ED2FC868",
     "56c12335": "bld_20261205T070805323Z_E227778DD1",
-    "e830168f": "bld_20261205T074327717Z_6FF768E1BE"
+    "e830168f": "bld_20261205T074327717Z_6FF768E1BE",
+    "05a27edd": "bld_20261205T055321023Z_41908AD386",
+    "c96dd93b": "bld_20261205T063124332Z_25ED2FC868",
+    "63be4b34": "bld_20261205T074327717Z_6FF768E1BE"
   },
   "timeline": {
     "key": "542e9a6d",
