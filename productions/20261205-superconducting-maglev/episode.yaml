@@ -995,9 +995,9 @@ chapters:
   - text: '[[JR東海|ジェイアールとうかい]]は発表しています。トンネルそのものは、今も61メートル手前です。'
     visual:
       type: video
-      stock: train tunnel
+      stock: subway tunnel construction
       provider: pexels
-      pick: 2
+      pick: 0
       prompt: A long concrete railway tunnel under construction, work lights, no people.
   - text: お約束した3つもまとめます。会社は[[JR東海|ジェイアールとうかい]]。走っているのは山梨、つくっているのは品川から名古屋までの285.6キロ。
     visual:
