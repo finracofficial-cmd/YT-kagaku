@@ -1,26 +1,77 @@
 # /yt-meta が埋める。tools/ep.py youtube が title.txt / description.txt / tags.txt を書き出す。
-title: ""
-title_candidates: []        # 採点つきの候補（A/Bテスト用）
+# タイトルは3パターン（型B・型A・型E）で1案ずつ。オーナーの決まり（channel/style/title-formulas.md）。2026-12-05
+# 採点（各0〜2点：構図・地名/大企業名・数字/固有名詞・絵が浮かぶ・誇張なし）
+#   型B 10点（構図2・JR東海2・10センチ/500キロ2・浮いて走る列車2・「仕上げた」は国の評価委員会の了承と会社の説明の範囲2）
+#   型A  9点（構図2・山梨/JR東海2・500キロ/L0系2・絵2・誇張なし1＝開業は未定で、報道の見通しでも10年あまり先）
+#   型E  9点（構図1・南アルプス/JR東海2・61メートル/11兆円2・絵2・誇張なし2＝「止まった」は山梨側の先進坑のこと）
+# 前回（EP2）は型A、前々回（EP1）は型B。型Aを2回続けないよう、大企業名が強い型Bを1位にした。
+# 「61メートル手前で止まっている理由」はフックの謎の答えなので、タイトル・サムネ・概要欄の頭には理由を書かない（型Eも事実だけ）。
+title: "JR東海が「10センチ浮いて時速500キロで走る列車」を仕上げた…開業はいつで、切符はいくらなのか"   # 1位・型B・★★★・10点
+title_candidates:           # A/Bテスト候補
+  - "超電導リニアが「東京・名古屋1時間半」を過去のものにするかもしれない…山梨で時速500キロ、JR東海の『L0系』"   # 型A・★★☆・9点
+  - "県境まで61メートルで止まった南アルプスのトンネル…JR東海が11兆円で挑む\"超電導リニア\"の現在地"   # 型E・★★☆・9点
+  # 台本を書いたときの仮タイトル
+  - "超電導リニアは「東京・名古屋1時間半」を過去のものにするのか…技術は完成、11兆円の線路はどこまで来たか"
 intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
 thumbnail:
-  line1: ""                 # 黄色の行（5〜9字）例: 次はダイヤ半導体
-  line2: ""                 # 水色の行（5〜9字）例: 福島に世界初の工場
-  prompt: ""                # 背景画像のプロンプト（英語）。thumbnail-rules.md の型（日の丸・主役・現地）
+  line1: 次は超電導リニア        # 黄色の行（8字）
+  line2: 山梨で時速500キロ       # 水色の行（数字は半角で、見た目は8字ほど）。2026年9月の試乗会の速度
+  prompt: "Vivid cinematic key visual for a Japanese technology news thumbnail, 16:9, bright daylight with a clear blue sky. On the left, a large Japanese national flag waving. In the center, a sleek white high-speed maglev train with a very long pointed aerodynamic nose and a thin dark blue stripe, a generic original design with no markings, floating slightly above a U-shaped concrete guideway with a glowing cyan gap of light underneath, huge and glowing with a soft white rim light, sparkling with light, speed streaks behind it. In the background on the right, green forested mountains of Yamanashi, Japan, and a tall concrete viaduct under a clear sky. High contrast, saturated colors, sharp focus, the lower 40% of the frame is simpler for text. No text, no letters, no logos, no faces."
 description: |
-  ここに要約段落（日付・地名・組織名・数字。最後は「〜まで、事実だけでまとめました。」）
+  2026年9月、山梨リニア実験線で、JR東海の超電導リニアの新しい試験車が、試乗した記者たちを乗せて時速500キロで走りました。会社の幹部は「営業運転に関わる技術は完成済み」と説明し、3月には国の評価委員会が技術開発の終了を了承しています。それでも、品川・名古屋間の開業の時期は決まっていません。11月18日、社長は開業時期を示すのを年明け以降に延ばし、総工事費の見通しは11兆円です。そして南アルプストンネルは、山梨側から県境の61メートル手前で、今年4月から掘るのを止めています。10センチ浮いて走る仕組み、液体ヘリウムのいらない高温超電導磁石、静岡の大井川の水、工事費・電気・電磁波の疑問、運賃と一般の人が乗れる方法、中国・ドイツ・アメリカの動きまで、事実だけでまとめました。
 
-  ここに職人の段落（「〈経歴〉、〈名前〉です。この動画では、〜をお話しします。〈チャンネル名〉は、〜」）
+  東京・大田区の町工場で四十五年、旋盤で金属を削ってきた松本健三です。この動画では、超電導リニアは本当に「東京・名古屋1時間半」を過去のものにするのか、そして60年以上かけて仕上げた試作が、毎日お客さんを運ぶ「量産」にどこまで近づいているのかをお話しします。町工場の目で見る 日本の新技術は、日本の会社が生んだ新しい技術を、作る現場の目でまっすぐ伝えるチャンネルです。
 
   {{CHAPTERS}}
 
-  ▼出典
-  ・
+  ▼出典（主なもの。全86件は固定コメントにまとめています）
+  ・国土交通省「第22回『超電導磁気浮上式鉄道実用技術評価委員会』の開催結果について」(2026-03-23) https://www.mlit.go.jp/report/press/tetsudo07_hh_000325.html
+  ・超電導磁気浮上式鉄道実用技術評価委員会「超電導磁気浮上式鉄道実用技術評価」(2009-07-28) https://www.mlit.go.jp/common/000046104.pdf
+  ・日経クロステック「JR東海、リニア『もう実験段階ではない』 山梨実験線30年」(2026-04-17) https://xtech.nikkei.com/atcl/nxt/mag/ne/18/00146/00001/
+  ・ダイヤモンド・オンライン「時速500キロなのに『普通すぎる』！リニア新型車両の試乗で分かった意外な弱点」(2026-09-28) https://diamond.jp/articles/-/399556
+  ・ニュースイッチ「リニア中央新幹線、液体ヘリウム不要に…JR東海が『高温超電導磁石』を実用段階に近づけた意義」(2023-11-27) https://newswitch.jp/p/39430
+  ・ニュースイッチ「ホルムズ封鎖で高騰の『ヘリウム』、産学連携で供給強靱化目指す」(2026-04-21) https://newswitch.jp/p/48897
+  ・共同通信「リニア開業時期、提示延期 ＪＲ東海社長、年明け以降に」(2026-11-18) https://kumanichi.com/articles/2059130
+  ・JR東海「中央新幹線品川・名古屋間の総工事費に関するお知らせ」(2025-10-29) https://jr-central.co.jp/news/release/_pdf/000044731.pdf
+  ・JR東海「中央新幹線」（工事の進捗 2026年9月末時点） https://company.jr-central.co.jp/chuoshinkansen/
+  ・JR東海「南アルプストンネル（山梨工区）の調査の状況」(2026-12-01) https://company.jr-central.co.jp/chuoshinkansen/_pdf/000046004.pdf
+  ・JR東海「大井川の水を守るために 南アルプストンネル工事における取組み 第３版」(2026-05) https://company.jr-central.co.jp/chuoshinkansen/efforts/shizuoka/environment/_pdf/ooigawa-pamphlet.pdf
+  ・静岡県「JR東海との対話」 https://www.pref.shizuoka.jp/kurashikankyo/kankyo/1040554/1002001/1083566/1083579.html
+  ・国土交通省関東地方整備局「建設業者に対する監督処分について」(2026-10-23) https://www.ktr.mlit.go.jp/kisha/kisha_03814.pdf
+  ・CGTN「China sets world record in maglev tech with 700 km/h in 2 seconds」(2025-12-25) https://news.cgtn.com/news/2025-12-25/China-sets-world-record-in-maglev-tech-with-700-km-h-in-2-seconds-1JoGe1RA7T2/share_amp.html
+  ・ドイツ連邦議会 Drucksache 16/8357（ミュンヘン空港トランスラピッドの資金）(2008-03-04) https://dserver.bundestag.de/btd/16/083/1608357.pdf
+  ・米国連邦鉄道局（FRA）ボルティモア・ワシントン超電導リニア計画の環境影響評価の手続き撤回（連邦官報 2025-08-04） https://public-inspection.federalregister.gov/2025-14732.pdf
+  ・WOTA「WOTA、秋田県と『水循環システムの自治体間広域互助プラットフォーム』強化に向けた協定を締結」(2026-11-16) https://wota.co.jp/news-261116/
 
   ▼ご注意
-  ・〈名前〉はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像は会社・機関の公式素材と映像素材サイトの素材が中心で、一部はAIで生成したイメージです。
+  ・松本健三はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像・写真は、ウィキメディア・コモンズのCCライセンスの素材（作者とライセンスは下の「映像・写真提供」）と、映像素材サイトの素材です。仕組みの図の1枚と、サムネイルの背景はAIで生成したイメージです。
+  ・内容は2026年12月5日時点の公開情報にもとづきます。開業の時期・工事費・運賃は決まっていないか、変わることがあります。「報道によれば」とした見通しは、会社の発表ではありません。
 
-  #技術名 #会社名 #分野 #地名 #チャンネル名
-tags: []
+  #超電導リニア #リニア中央新幹線 #JR東海 #南アルプストンネル #町工場の目で見る日本の新技術
+tags:
+  - "超電導リニア"
+  - "リニア中央新幹線"
+  - "リニア"
+  - "JR東海"
+  - "中央新幹線"
+  - "L0系"
+  - "山梨リニア実験線"
+  - "時速500キロ"
+  - "品川"
+  - "名古屋"
+  - "南アルプストンネル"
+  - "静岡工区"
+  - "大井川"
+  - "高温超電導"
+  - "超電導磁石"
+  - "液体ヘリウム"
+  - "開業時期"
+  - "総工事費"
+  - "上海リニア"
+  - "磁気浮上"
+  - "日本の技術"
+  - "町工場"
+  - "町工場の目で見る日本の新技術"
 upload:
-  altered_content: true     # 実在の場所等をAIで写実的に描いた回は true
-  notes: ""
+  altered_content: true     # 仕組みの図1枚とサムネの背景がAI画像（実在の車両に似た写実的な列車）。語り手は架空の人物・合成音声。オーナーが最終判断
+  notes: "出典の全件は youtube/sources-full.txt（固定コメント用・86件・約9,950字）。語り手の名前は config で【仮】。JR東海の公式サイト・見学センターのギャラリーの画像は規約上使っていない（research/footage.md）"

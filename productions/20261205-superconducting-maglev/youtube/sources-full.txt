@@ -1,0 +1,86 @@
+▼出典（全件）
+・国土交通省 鉄道局「第22回『超電導磁気浮上式鉄道実用技術評価委員会』の開催結果について」2026-03-23 https://www.mlit.go.jp/report/press/tetsudo07_hh_000325.html
+・国土交通省「第21回『超電導磁気浮上式鉄道実用技術評価委員会』の開催結果について」2023-03-10 https://www.mlit.go.jp/tetudo/tetudo_tk7_000029.html
+・国土交通省 報道発表別添「超電導リニアに関する今後の技術開発の進め方について」（技術開発基本計画の変更）2023-03（PDF作成日 2023-03-20） https://www.mlit.go.jp/report/press/content/001595280.pdf
+・国土交通省「第20回『超電導磁気浮上式鉄道実用技術評価委員会』の開催結果について」2017-02-17 https://www.mlit.go.jp/tetudo/tetudo_fr7_000017.html
+・超電導磁気浮上式鉄道実用技術評価委員会「超電導磁気浮上式鉄道実用技術評価」（第18回の報告書）2009-07-28 https://www.mlit.go.jp/common/000046104.pdf
+・国土交通省「超電導リニアの概要」（PDF、更新 2013-11） https://www.mlit.go.jp/common/001019011.pdf
+・国土交通省 鉄道局「技術事項に関する検討について」（中央新幹線小委員会 資料1-1）2010-04-15 https://www.mlit.go.jp/common/000112485.pdf
+・交通政策審議会 中央新幹線小委員会「中間とりまとめ（案）」2010-12-15 https://www.mlit.go.jp/common/000131567.pdf
+・国土交通省 鉄道局「『中央新幹線小委員会答申（案）に関するパブリックコメント』結果報告」（参考5 消費電力の試算）2011-05-12 https://www.mlit.go.jp/common/000144239.pdf
+・国土交通省「中央新幹線（品川・名古屋間）工事実施計画（その1）の認可について」2014-10-17 https://www.mlit.go.jp/common/001057993.pdf
+・鉄道総合技術研究所「超電導リニア開発の歴史」（年表） https://www.rtri.or.jp/rd/maglev/history.html
+・鉄道総合技術研究所「超電導リニアの技術開発の経緯」 https://www.rtri.or.jp/rd/maglev/process1.html
+・鉄道総合技術研究所 実験車両・実験線ページ https://www.rtri.or.jp/rd/maglev/ml100.html
+・山梨県立リニア見学センター 公式サイト https://www.linear-museum.pref.yamanashi.jp/
+・日立評論 Vol.79 No.2（1997-02）渡邊洋之・辻本静夫・古川陽子・坂本茂「山梨リニア実験線用超電導磁石および地上コイル」 https://www.hitachihyoron.com/jp/pdf/1997/02/1997_02_10.pdf
+・Guinness World Records「Fastest maglev train」 https://www.guinnessworldrecords.com/world-records/fastest-maglev-train
+・乗りものニュース（恵知仁）「超電導リニア、鉄道史上初の600km/h突破 世界記録更新」2015-04-21 https://trafficnews.jp/post/39566
+・乗りものニュース「超電導リニア、603km/hでギネス世界記録認定」2015-06-26 https://trafficnews.jp/post/41161
+・乗りものニュース（恵知仁）「超電導リニアL0系 スマホ同様に電気を得る『誘導集電』全面対応の改良型試験車が登場」2020-03-25 https://trafficnews.jp/post/94844/2
+・Impress Watch「JR東海、リニア車両をブラッシュアップ ”サメ肌”で空気抵抗削減」2025-02-21 https://www.watch.impress.co.jp/docs/news/1664913.html
+・乗りものニュース（大塚圭一郎・共同通信）「これがリニアの『本番仕様』だ！ 金属むき出しの“新型車”に試乗」2025-11-06 https://trafficnews.jp/post/603082
+・鉄道チャンネル「時速500kmを体感！『超電導リニア体験乗車』は過去最大の1,920席【2026春3月開催】」2026-02-06 https://tetsudo-ch.com/13022312.html
+・日経クロステック（高橋拓也）「JR東海、リニア『もう実験段階ではない』 山梨実験線30年」2026-04-17 https://xtech.nikkei.com/atcl/nxt/mag/ne/18/00146/00001/
+・ダイヤモンド・オンライン（枝久保達也）「時速500キロなのに『普通すぎる』！リニア新型車両の試乗で分かった意外な弱点【試乗記】」2026-09-28 https://diamond.jp/articles/-/399556
+・鉄道コム（西中悠基）「超電導リニアの『銀色の新車』に乗車！ 車内は『天井投影』⁉ 新たな中間車『M10』を見る」2026-09-30 https://www.tetsudo.com/report/566/
+・TRAICY（佐藤正晃）「『品川〜名古屋40分』の未来、どこまで来た？ 最新型リニアに乗って見えた中央新幹線の現在地」2026-10-01 https://www.traicy.com/posts/20261001383439/
+・鉄道コム（西中悠基）「地上最速⁉ 開業前の『超電導リニア』に乗ってみた！」2026-10-04 https://www.tetsudo.com/report/567/
+・PRESIDENT Online（小林一哉）「時速500kmのリニアは｢明日にも走らせられる｣…」2026-10-06 https://president.jp/articles/-/119960
+・ニュースイッチ（日刊工業新聞 2023-11-24付）「リニア中央新幹線、液体ヘリウム不要に…JR東海が『高温超電導磁石』を実用段階に近づけた意義」2023-11-27 https://newswitch.jp/p/39430
+・トラベル Watch（白江ちなみ）「リニア中央新幹線で一番長い河川橋『釜無川橋りょう』を見てきた！」2025-08-05 https://travel.watch.impress.co.jp/docs/news/2037026.html
+・共同通信（熊本日日新聞サイト掲載）「リニア開業時期、提示延期 ＪＲ東海社長、年明け以降に」2026-11-18 16:52 https://kumanichi.com/articles/2059130
+・共同通信（熊本日日新聞サイト掲載）「リニア開業時期、年内提示困難に」2026-11-18 https://kumanichi.com/articles/2059119
+・共同通信（熊本日日新聞サイト掲載）「リニア開業時期「年内には示す」 JR東海社長」2026-07-24 https://kumanichi.com/articles/2017240
+・国土交通省「金子大臣会見要旨」2025-10-31 https://www.mlit.go.jp/report/interview/daijin251031.html
+・JR東海「中央新幹線品川・名古屋間の総工事費に関するお知らせ」2025-10-29 https://jr-central.co.jp/news/release/_pdf/000044731.pdf
+・JR東海「2026年３月期第２四半期（中間期）決算説明会 主なＱ＆Ａ」2025-10-31 https://company.jr-central.co.jp/ir/investor-meeting/2026/_pdf/settlement05.pdf
+・JR東海「2026年３月期第２四半期（中間期）決算説明会」資料（中央新幹線の部）2025-10-30 https://company.jr-central.co.jp/ir/investor-meeting/2026/_pdf/settlement03.pdf
+・JR東海「中央新幹線」トップページ（工事の進捗 2026年9月末時点） https://company.jr-central.co.jp/chuoshinkansen/
+・JR東海「Fact Sheets 2026」2026-10 https://global.jr-central.co.jp/en/company/ir/factsheets/_pdf/factsheets2026.pdf
+・JR東海「北品川工区 説明会資料」2026-02（2月1日・2日開催分） https://company.jr-central.co.jp/chuoshinkansen/urban_shield-tunnel/description/_pdf/kitashinagawa-around.pdf
+・JR東海「大井川の水を守るために 南アルプストンネル工事における取組み 第３版」2026-05 https://company.jr-central.co.jp/chuoshinkansen/efforts/shizuoka/environment/_pdf/ooigawa-pamphlet.pdf
+・JR東海「南アルプストンネル（山梨工区）先進坑の掘削の進捗状況」 https://company.jr-central.co.jp/chuoshinkansen/efforts/shizuoka/environment/_pdf/south-alps-tunnel-digging.pdf
+・JR東海・JR西日本「東海道・山陽新幹線における「のぞみ」・「みずほ」号の指定席特急料金及びグリーン料金の見直し等について」2026-10-16 https://jr-central.co.jp/news/release/_pdf/000046069.pdf
+・内閣官房「リニア開業に伴う新たな圏域形成に関する関係府省等会議（第3回）」2026-07-15 https://www.cas.go.jp/jp/seisaku/linear/dai3/gijisidai.html
+・国土交通省鉄道局「リニア中央新幹線の整備状況について」2024-01-30（内閣官房 同会議 第1回 資料2） https://www.cas.go.jp/jp/seisaku/linear/dai1/siryou2.pdf
+・国土交通省「令和6年版 国土交通白書」該当節 https://www.mlit.go.jp/hakusyo/mlit/r05/hakusho/r06/html/n2512000.html
+・国土交通省関東地方整備局「建設業者に対する監督処分について」2026-10-23 https://www.ktr.mlit.go.jp/kisha/kisha_03814.pdf
+・国土交通省 第2回リニア中央新幹線静岡工区モニタリング会議 資料1（JR東海）2024-03-29 https://www.mlit.go.jp/tetudo/content/001734872.pdf
+・同 第2回 議事録 2024-03-29 https://www.mlit.go.jp/tetudo/content/001747499.pdf
+・国土交通省 交通政策審議会 中央新幹線小委員会 第12回 資料1 2010-11-24 https://www.mlit.go.jp/common/000129292.pdf
+・静岡県「JR東海との対話」 https://www.pref.shizuoka.jp/kurashikankyo/kankyo/1040554/1002001/1083566/1083579.html
+・静岡県「知事説明要旨（全員協議会）」2026-07-07 https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/002/001/setumeiyoushi.pdf
+・静岡県「参考資料1 ＪＲ東海が実施することとなる自然環境保全措置」 https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/002/001/sankoushiryo1.pdf
+・静岡県「リニア中央新幹線 よくある質問」 https://www.pref.shizuoka.jp/kurashikankyo/kankyo/1040554/1002001/1002002/index.html
+・岐阜県 地盤委員会 資料1（大湫町の地下水位低下・地盤沈下） https://www.pref.gifu.lg.jp/uploaded/attachment/400812.pdf
+・長野県「リニア中央新幹線 長野県内事業概要図」2026-11-11 https://www.pref.nagano.lg.jp/linear-shin/kurashi/kotsu/linear/documents/20261111_jigyougaiyou.pdf
+・共同通信（神奈川新聞サイト掲載）「【独自】リニア工事費再び増額へ」2026-11-04 https://www.kanaloco.jp/news/social/article-1318062.html
+・CGTN（中国国営）「China sets world record in maglev tech with 700 km/h in 2 seconds」2025-12-25 https://news.cgtn.com/news/2025-12-25/China-sets-world-record-in-maglev-tech-with-700-km-h-in-2-seconds-1JoGe1RA7T2/share_amp.html
+・河南省政府英語サイト（China Daily 転載、CCTV 引用）国防科技大学700km/h試験の記事 2025-12-25 https://english.henan.gov.cn/2025/12-25/3278348.html
+・China Daily（Li Menghan, He Chun、長沙発）国防科技大学700km/h試験の記事 2025-12-30 https://www.chinadaily.com.cn/a/202512/30/WS695324daa310d6866eb311ca.html
+・China Daily（新華社配信）「World's first 600 km/h high-speed maglev train rolls off assembly line」2021-07-20 https://www.chinadaily.com.cn/a/202107/20/WS60f6969ba310efa1bd663287.html（2ページ目
+・人民網英語版（Du Yifei）600km/h高速リニアの記事 2021-07-22 https://en.people.cn/n3/2021/0722/c90000-9875319.html
+・人民日報アプリ（央視網・澎湃新聞の取材）「上海⇌北京将仅需2.5小时！超级交通工具亮相」2025-07-13 https://www.peopleapp.com/column/30049653789-500006374574
+・界面新聞「又一款高速磁悬浮列车试验，三条技术路线齐头并进」2023-04-01 https://www.jiemian.com/article/9173256.html
+・CGTN「China unveils railway sci-tech innovation plan for 2026-2030」2026-10-13 https://news.cgtn.com/news/2026-10-13/China-unveils-railway-sci-tech-innovation-plan-for-2026-2030-1Rd6mrFOWB2/p.html
+・ギネス世界記録「Fastest maglev train in regular public service」（閲覧 2026-12-05） https://www.guinnessworldrecords.com/world-records/fastest-maglev-train-in-regular-public-service
+・東洋経済オンライン（さかいもとみ）「世界最速から陥落､｢上海リニア｣無用の長物に? 一方で｢中国産｣高速リニアの開発は進行中」2020-05-27 https://toyokeizai.net/articles/-/352643?display=b
+・澎湃号（上海市長寧区政府新聞弁公室の公式アカウント）「真的快！仅需8分钟，到达浦东机场！手把手教你如何乘坐磁悬浮」2023-07-18 https://m.thepaper.cn/newsDetail_forward_23892376
+・IEEE Spectrum（Philip Holmer）「Faster Than A Speeding Bullet Train」2003-08-01 https://spectrum.ieee.org/faster-than-a-speeding-bullet-train
+・Scientific American（Julia Karow）「First Commercial Maglev Train in China」2001-01-23 https://www.scientificamerican.com/article/first-commercial-maglev-t/
+・ドイツ連邦議会 Drucksache 14/4135（交通委員会の決議勧告と報告、トランスラピッド関連3動議）2000-09-27 https://dserver.bundestag.de/btd/14/041/1404135.pdf
+・VerkehrsRundschau「Aus für deutsches Transrapid-Projekt: Kostenexplosion」2008-03-27 https://www.verkehrsrundschau.de/nachrichten/transport-logistik/aus-fuer-deutsches-transrapid-projekt-kostenexplosion-3024524
+・Tiroler Tageszeitung（APA/dpa）「Transrapid-Unglück mit 23 Toten vor zehn Jahren in Deutschland」2016-09-12 https://www.tt.com/artikel/12003903/transrapid-unglueck-mit-23-toten-vor-zehn-jahren-in-deutschland
+・米国運輸省 連邦鉄道局（FRA）「Rescinding the Notice of Intent to Prepare an Environmental Impact Statement: Baltimore to Washington Superconducting Magnetic Levitation Project」連邦官報 2025-08-04 掲載 https://public-inspection.federalregister.gov/2025-14732.pdf
+・ギネス世界記録「Fastest maglev train」（閲覧 2026-12-05） https://www.guinnessworldrecords.com/world-records/fastest-maglev-train
+・JR東海「中央新幹線（東京都・名古屋市間）環境影響評価書 資料編【神奈川県】15 磁界」2014年（PDF作成日 2014-04-15） https://company.jr-central.co.jp/chuoshinkansen/assessment/document/kanagawa/_pdf/eis1_kanagawas51-15.pdf
+・JR東海「中央新幹線（東京都・名古屋市間）環境影響評価書 資料編【神奈川県】24 温室効果ガス」2014年 https://company.jr-central.co.jp/chuoshinkansen/assessment/document/kanagawa/_pdf/eis1_kanagawas51-24.pdf
+・JR東海「統合報告書2025」社会編・超電導リニアによる中央新幹線計画 2025-10 https://company.jr-central.co.jp/ir/annualreport/_pdf/annualreport2025-12.pdf
+・共同通信（OANDA JAPAN 掲載）「ヘリウム調達に事業者不安」2026-04-04 https://www.oanda.jp/lab-education/market_news/kn_2026040401000867/
+・CISTEC 事務局「中国によるヘリウムの臨時輸出禁止措置について」2026-07-14 https://www.cistec.or.jp/service/keizai_anzenhosho/china/data/20260714.pdf
+・WOTA株式会社 ニュースリリース「WOTA、秋田県と『水循環システムの自治体間広域互助プラットフォーム』強化に向けた協定を締結」2026-11-16 https://wota.co.jp/news-261116/
+・国土交通省「瑞浪市大湫町における地下水位低下等の概要」 https://www.mlit.go.jp/tetudo/content/001748947.pdf
+・WOTA株式会社 ニュースリリース「WOTA、秋田県と『水循環システムの自治体間広域互助プラットフォーム』強化に向けた協定を締結」2026-11-16 https://wota.co.jp/news-261116/
+・JR東海 ニュースリリース（超電導リニア体験乗車 2026年7月） https://jr-central.co.jp/news/release/_pdf/000045615.pdf
+・JR東海「南アルプストンネル（山梨工区）の調査の状況」2026-12-01 https://company.jr-central.co.jp/chuoshinkansen/_pdf/000046004.pdf

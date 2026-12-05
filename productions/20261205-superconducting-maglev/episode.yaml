@@ -798,13 +798,8 @@ chapters:
   - text: 一般の人が乗る方法は、今は1つだけです。山梨の体験乗車で、年に何回か、抽選で募集されます。
     visual:
       type: photo
-      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/SC_Maglev_Test_Ride_%2817844163173%29.jpg/1920px-SC_Maglev_Test_Ride_%2817844163173%29.jpg', owner: 'Maryland GovPics
-
-
-           This photo was taken with Canon EOS 6D', basis: CC BY 2.0（Wikimedia Commons）, credit: '写真：Maryland GovPics
-
-
-           This photo was taken with Canon EOS 6D / CC BY 2.0（Wikimedia Commons）'}
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/SC_Maglev_Test_Ride_%2817844163173%29.jpg/1920px-SC_Maglev_Test_Ride_%2817844163173%29.jpg', owner: Maryland GovPics, basis: CC
+          BY 2.0（Wikimedia Commons）, credit: 写真：Maryland GovPics / CC BY 2.0（Wikimedia Commons）}
       frame: blur
       label: 山梨リニア実験線
   - text: 今年7月には、改良型の試験車では過去最大の2,080席が、2席[[1区画|ひとくかく]]4,400円で募集されました。
@@ -903,7 +898,7 @@ chapters:
         end: 14
         owner: Elgaard
         basis: CC BY-SA 3.0（Wikimedia Commons）
-        credit: 写真：Elgaard / CC BY-SA 3.0（Wikimedia Commons）
+        credit: 映像：Elgaard / CC BY-SA 3.0（Wikimedia Commons）
       label: 上海の空港線
   - text: それから20年以上走っています。2020年には、最高速度を時速300キロに下げました。
     visual:

@@ -19,8 +19,9 @@
 - [x] 事実シート（/yt-research）— パートA/B/C を統合（research/facts.md）
 - [x] 台本（/yt-script）— 改稿2＋ファクトチェック反映、7,890字・約21.6分、scriptcheck 30/30
 - [x] ファクトチェック（/yt-factcheck）— 195件、修正43件を反映（research/factcheck.md）。残る要確認は古賀の読み（低）
-- [ ] 絵コンテ episode.yaml（/yt-storyboard）
-- [ ] タイトル・サムネ文字・概要欄（/yt-meta）
+- [x] 絵コンテ episode.yaml（/yt-storyboard）— 143シーン（実写動画94・写真38・カード11）、lint 注意なし、約22分36秒（想定）
+- [x] 素材映像（/yt-footage）— Wikimedia Commons の CC 動画4本・写真＋Pexels/Pixabay。JR東海サイト・見学センターのギャラリーは規約で不使用（research/footage.md）
+- [x] タイトル・サムネ文字・概要欄（/yt-meta）— 1位 型B「JR東海が『10センチ浮いて時速500キロで走る列車』を仕上げた…開業はいつで、切符はいくらなのか」
 - [ ] ビデオコンテ（ep.py animatic）
 - [ ] 音声（ep.py build voice）→ 試聴OK
 - [ ] 画像（ep.py build images）→ コンタクトシートOK
