@@ -1,6 +1,30 @@
 {
-  "outputs": {},
+  "outputs": {
+    "vo-01fa3552.audio": "elevenlabs",
+    "vo-09bc7b54.audio": "elevenlabs",
+    "vo-98b0ebb2.audio": "elevenlabs",
+    "vo-5c638fec.audio": "elevenlabs",
+    "vo-8fae4564.audio": "elevenlabs",
+    "vo-d3abe064.audio": "elevenlabs",
+    "vo-93a52796.audio": "elevenlabs",
+    "vo-361b5fd7.audio": "elevenlabs",
+    "vo-712fc28b.audio": "elevenlabs",
+    "vo-cb087f70.audio": "elevenlabs",
+    "vo-5ff2455f.audio": "elevenlabs"
+  },
   "builds": [],
-  "durations": {},
+  "durations": {
+    "vo-01fa3552": 108.512653,
+    "vo-09bc7b54": 105.874286,
+    "vo-98b0ebb2": 125.962449,
+    "vo-5c638fec": 121.469388,
+    "vo-8fae4564": 132.754286,
+    "vo-d3abe064": 152.607347,
+    "vo-93a52796": 113.789388,
+    "vo-361b5fd7": 156.525714,
+    "vo-712fc28b": 125.962449,
+    "vo-cb087f70": 53.890612,
+    "vo-5ff2455f": 112.587755
+  },
   "placeholder_voice": false
 }
