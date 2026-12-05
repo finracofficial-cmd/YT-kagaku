@@ -1,30 +1,862 @@
 {
   "outputs": {
-    "vo-01fa3552.audio": "elevenlabs",
-    "vo-09bc7b54.audio": "elevenlabs",
-    "vo-98b0ebb2.audio": "elevenlabs",
-    "vo-5c638fec.audio": "elevenlabs",
-    "vo-8fae4564.audio": "elevenlabs",
-    "vo-d3abe064.audio": "elevenlabs",
-    "vo-93a52796.audio": "elevenlabs",
-    "vo-361b5fd7.audio": "elevenlabs",
-    "vo-712fc28b.audio": "elevenlabs",
-    "vo-cb087f70.audio": "elevenlabs",
-    "vo-5ff2455f.audio": "elevenlabs"
+    "img-49717203.image": "source",
+    "img-b1122052.image": "source",
+    "img-0ea1ccd4.image": "source",
+    "img-192e5105.image": "source",
+    "img-66988bfa.image": "source",
+    "img-eeb969b5.image": "source",
+    "img-3bdd39f3.image": "source",
+    "img-f161a217.image": "source",
+    "img-aa723dfd.image": "source",
+    "img-8d0e1c7d.image": "source",
+    "img-ce1b6ef0.image": "source",
+    "img-24394d8b.image": "source",
+    "img-dc6f2be8.image": "source",
+    "img-a085f980.image": "source",
+    "img-685677be.image": "source",
+    "img-8a0afa68.image": "source",
+    "img-2cb3688e.image": "source",
+    "img-e33603c8.image": "source",
+    "img-d85a1188.image": "source",
+    "img-709f54eb.image": "source",
+    "img-3e8c56c2.image": "source",
+    "img-6f0dc4ef.image": "source",
+    "img-083529e6.image": "source",
+    "img-4aab2086.image": "source",
+    "img-e74fafff.image": "source",
+    "img-d1f62135.image": "source",
+    "img-484182c4.image": "source",
+    "img-9e6ffb5d.image": "source",
+    "img-e716e442.image": "source",
+    "img-15917312.image": "source",
+    "img-bbfba3e3.image": "source",
+    "img-e5f72b04.image": "source",
+    "img-d2594872.image": "source",
+    "img-e4f1acbe.image": "source",
+    "vid-e30e4c9c.video": "stock",
+    "vid-d10b4217.video": "stock",
+    "vid-e7c6bb2d.video": "stock",
+    "vid-f9db03f7.video": "stock",
+    "vid-b1e4af22.video": "stock",
+    "vid-fc8857ac.video": "stock",
+    "vid-bda0a054.video": "stock",
+    "vid-554dc35e.video": "stock",
+    "vid-bc1aa779.video": "stock",
+    "vid-36a1bbbb.video": "stock",
+    "vid-1013e9ae.video": "stock",
+    "vid-089a1e04.video": "stock",
+    "vid-1642a5ce.video": "stock",
+    "vid-85b9f814.video": "stock",
+    "vid-fbeda2fc.video": "stock",
+    "vid-780e599e.video": "stock",
+    "vid-645c8583.video": "stock",
+    "vid-8ae70d69.video": "stock",
+    "vid-a4240ce7.video": "stock",
+    "vid-6398117a.video": "stock",
+    "vid-cb6cda22.video": "stock",
+    "vid-05961921.video": "stock",
+    "vid-6275d9bb.video": "stock",
+    "vid-267a8c5c.video": "stock",
+    "vid-8ffdbdc5.video": "stock",
+    "vid-0ec3ce86.video": "stock",
+    "vid-5e6e313d.video": "stock",
+    "vid-1090fe3b.video": "stock",
+    "vid-16bffd67.video": "stock",
+    "vid-9450f464.video": "stock",
+    "vid-03401d37.video": "stock",
+    "vid-f41cf567.video": "stock",
+    "vid-534dacde.video": "stock",
+    "vid-6963b40f.video": "stock",
+    "vid-8169f429.video": "stock",
+    "vid-0442191a.video": "stock",
+    "vid-f3a07830.video": "stock",
+    "vid-169fc673.video": "stock",
+    "vid-4b1a625b.video": "stock",
+    "vid-94398261.video": "stock",
+    "vid-d512fbf3.video": "stock",
+    "vid-70657dfa.video": "stock",
+    "vid-923fb693.video": "stock",
+    "vid-9e00dab7.video": "stock",
+    "vid-70841e70.video": "stock",
+    "vid-8795357e.video": "stock",
+    "vid-40cf1c63.video": "stock",
+    "vid-f93bd2a7.video": "stock",
+    "vid-9adfc36f.video": "stock",
+    "vid-382d96a6.video": "stock",
+    "vid-e75df2e1.video": "stock",
+    "vid-29ee8983.video": "stock",
+    "vid-0f9261a6.video": "stock",
+    "vid-c2e5590b.video": "stock",
+    "vid-dbb3cad9.video": "stock",
+    "vid-6736b62a.video": "stock",
+    "vid-fbc5d5e1.video": "stock",
+    "vid-2b68fe08.video": "stock",
+    "vid-d6672a95.video": "stock",
+    "vid-5e4fec70.video": "stock",
+    "vid-68e3ad17.video": "stock",
+    "vid-1889599f.video": "stock",
+    "vid-fa225092.video": "stock",
+    "vid-9691719a.video": "stock",
+    "vid-dfa65a10.video": "stock",
+    "vid-94338165.video": "stock",
+    "vid-b9f90974.video": "stock",
+    "vid-5b3614f5.video": "stock",
+    "vid-bf7dd821.video": "stock",
+    "vid-537801d0.video": "stock",
+    "vid-15e6ba03.video": "stock",
+    "vid-7d9823a3.video": "stock",
+    "vid-ba94240e.video": "stock",
+    "vid-07aad09e.video": "stock",
+    "vid-e4d1d0a8.video": "stock",
+    "vid-a3bc3f00.video": "stock",
+    "vid-4878daa6.video": "stock",
+    "vid-377cf8e1.video": "stock",
+    "vid-de37f545.video": "stock",
+    "vid-0f206937.video": "stock",
+    "vid-811d3da9.video": "stock",
+    "vid-5c8f8ecc.video": "stock",
+    "vid-5b5c17da.video": "stock",
+    "vid-336e9016.video": "stock",
+    "vid-8ad70eca.video": "stock",
+    "vid-4ccbe647.video": "stock",
+    "vid-aaea9f84.video": "stock",
+    "vid-e3796d1a.video": "stock",
+    "vid-08471c28.video": "stock",
+    "vid-ffdf0445.video": "stock",
+    "vid-49ea34c8.video": "stock",
+    "vid-561065d5.video": "stock",
+    "img-70cbc9fd.image": "openai",
+    "thumb-bg.image": "openai",
+    "vid-c1d24ed3.video": "stock",
+    "vid-f63c077f.video": "stock"
   },
-  "builds": [],
+  "builds": [
+    {
+      "id": "bld_20261205T052215179Z_897CB148E6",
+      "stage": "animatic",
+      "paid_requests": 0,
+      "submitted": "2026-12-05T05:22:22",
+      "status": "submitted",
+      "run": "productions/20261205-superconducting-maglev/runs/animatic.svrun",
+      "placeholder_voice": false
+    }
+  ],
   "durations": {
     "vo-01fa3552": 108.512653,
-    "vo-09bc7b54": 105.874286,
     "vo-98b0ebb2": 125.962449,
-    "vo-5c638fec": 121.469388,
+    "vo-09bc7b54": 105.874286,
     "vo-8fae4564": 132.754286,
+    "vo-5c638fec": 121.469388,
     "vo-d3abe064": 152.607347,
-    "vo-93a52796": 113.789388,
     "vo-361b5fd7": 156.525714,
+    "vo-93a52796": 113.789388,
     "vo-712fc28b": 125.962449,
-    "vo-cb087f70": 53.890612,
-    "vo-5ff2455f": 112.587755
+    "vo-5ff2455f": 112.587755,
+    "vo-cb087f70": 53.890612
   },
-  "placeholder_voice": false
+  "placeholder_voice": false,
+  "video_credits": {
+    "vid-e30e4c9c": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm.720p.vp9.webm",
+      "owner": "Calvin411",
+      "basis": "CC BY-SA 4.0（Wikimedia Commons）",
+      "credit": "映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）",
+      "start": 8,
+      "end": 17
+    },
+    "vid-d10b4217": {
+      "query": "bullet train japan",
+      "provider": "pexels",
+      "stock_id": 20162399,
+      "page_url": "https://www.pexels.com/video/20162399/",
+      "user": "Christina Peko"
+    },
+    "vid-e7c6bb2d": {
+      "query": "subway tunnel construction",
+      "provider": "pexels",
+      "stock_id": 31752065,
+      "page_url": "https://www.pexels.com/video/heavy-construction-equipment-in-underground-tunnel-31752065/",
+      "user": "Dominik Zítka"
+    },
+    "vid-f9db03f7": {
+      "query": "bullet train japan",
+      "provider": "pixabay",
+      "stock_id": "pb205346",
+      "page_url": "https://pixabay.com/videos/id-205346/",
+      "user": "Kanenori"
+    },
+    "vid-b1e4af22": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 7341418,
+      "page_url": "https://www.pexels.com/video/close-up-shot-of-a-machinery-7341418/",
+      "user": "Prakash Chavda"
+    },
+    "vid-fc8857ac": {
+      "query": "shinkansen",
+      "provider": "pexels",
+      "stock_id": 30355204,
+      "page_url": "https://www.pexels.com/video/high-speed-train-crossing-urban-overpass-30355204/",
+      "user": "Bobby Brown"
+    },
+    "vid-bda0a054": {
+      "query": "shinkansen",
+      "provider": "pixabay",
+      "stock_id": "pb66410",
+      "page_url": "https://pixabay.com/videos/id-66410/",
+      "user": "魔理沙のズボラ飯"
+    },
+    "vid-554dc35e": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm.720p.vp9.webm",
+      "owner": "Calvin411",
+      "basis": "CC BY-SA 4.0（Wikimedia Commons）",
+      "credit": "映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）",
+      "start": 0,
+      "end": 9
+    },
+    "vid-bc1aa779": {
+      "query": "train tunnel",
+      "provider": "pexels",
+      "stock_id": 12612761,
+      "page_url": "https://www.pexels.com/video/train-traveling-in-city-12612761/",
+      "user": "Ibrahim Bennett"
+    },
+    "vid-36a1bbbb": {
+      "query": "yen",
+      "provider": "pexels",
+      "stock_id": 8479054,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-person-computing-8479054/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-1013e9ae": {
+      "query": "caliper measuring",
+      "provider": "pexels",
+      "stock_id": 5972076,
+      "page_url": "https://www.pexels.com/video/a-person-measuring-wood-5972076/",
+      "user": "Ono  Kosuki"
+    },
+    "vid-089a1e04": {
+      "query": "maglev train",
+      "provider": "pexels",
+      "stock_id": 41119817,
+      "page_url": "https://www.pexels.com/video/high-speed-bullet-train-in-tokyo-station-41119817/",
+      "user": "なかむーちょ Nakamuhcho"
+    },
+    "vid-1642a5ce": {
+      "query": "rain window",
+      "provider": "pexels",
+      "stock_id": 5517026,
+      "page_url": "https://www.pexels.com/video/raindrops-on-glass-window-5517026/",
+      "user": "Jose Gabriel Ortega Castro"
+    },
+    "vid-85b9f814": {
+      "query": "bullet train japan",
+      "provider": "pixabay",
+      "stock_id": "pb202740",
+      "page_url": "https://pixabay.com/videos/id-202740/",
+      "user": "Kanenori"
+    },
+    "vid-fbeda2fc": {
+      "query": "tokyo station",
+      "provider": "pexels",
+      "stock_id": 18910159,
+      "page_url": "https://www.pexels.com/video/tokyo-station-18910159/",
+      "user": "Mossan Cat"
+    },
+    "vid-780e599e": {
+      "query": "japanese businessman station",
+      "provider": "pexels",
+      "stock_id": 38736255,
+      "page_url": "https://www.pexels.com/video/high-speed-shinkansen-departing-japanese-station-38736255/",
+      "user": "Arash K"
+    },
+    "vid-645c8583": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 9737962,
+      "page_url": "https://www.pexels.com/video/close-up-of-spinning-machinery-9737962/",
+      "user": "K"
+    },
+    "vid-8ae70d69": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 6263179,
+      "page_url": "https://www.pexels.com/video/close-up-of-a-machine-used-to-cut-metal-6263179/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-a4240ce7": {
+      "query": "magnet",
+      "provider": "pixabay",
+      "stock_id": "pb92666",
+      "page_url": "https://pixabay.com/videos/id-92666/",
+      "user": "ChristianBodhi"
+    },
+    "vid-6398117a": {
+      "query": "bicycle dynamo light",
+      "provider": "pexels",
+      "stock_id": 19725470,
+      "page_url": "https://www.pexels.com/video/rumeli-feneri-bisikletciler-19725470/",
+      "user": "Bilal Furkan KOŞAR"
+    },
+    "vid-cb6cda22": {
+      "query": "bicycle dynamo light",
+      "provider": "pexels",
+      "stock_id": 5228664,
+      "page_url": "https://www.pexels.com/video/close-up-of-a-bicycle-wheel-5228664/",
+      "user": "Samson Katt"
+    },
+    "vid-05961921": {
+      "query": "electric substation",
+      "provider": "pexels",
+      "stock_id": 27844418,
+      "page_url": "https://www.pexels.com/video/a-large-electrical-substation-with-several-power-lines-27844418/",
+      "user": "Videas Cl"
+    },
+    "vid-6275d9bb": {
+      "query": "shinkansen",
+      "provider": "pexels",
+      "stock_id": 37379310,
+      "page_url": "https://www.pexels.com/video/tokyo-train-front-view-journey-through-city-37379310/",
+      "user": "Gu Ko"
+    },
+    "vid-267a8c5c": {
+      "query": "train tunnel",
+      "provider": "pexels",
+      "stock_id": 31435017,
+      "page_url": "https://www.pexels.com/video/speedy-tunnel-vision-in-underground-train-ride-31435017/",
+      "user": "cxrl"
+    },
+    "vid-8ffdbdc5": {
+      "query": "caliper measuring",
+      "provider": "pexels",
+      "stock_id": 6789912,
+      "page_url": "https://www.pexels.com/video/carpentry-flatlay-6789912/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-0ec3ce86": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 6263173,
+      "page_url": "https://www.pexels.com/video/close-up-shot-of-a-machine-making-jewelry-6263173/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-5e6e313d": {
+      "query": "lathe machining",
+      "provider": "pixabay",
+      "stock_id": "pb109642",
+      "page_url": "https://pixabay.com/videos/id-109642/",
+      "user": "mickhenson"
+    },
+    "vid-1090fe3b": {
+      "query": "liquid nitrogen",
+      "provider": "pexels",
+      "stock_id": 8327180,
+      "page_url": "https://www.pexels.com/video/a-man-dropping-dry-ice-on-laboratory-glassware-with-chemical-8327180/",
+      "user": "Kindel Media"
+    },
+    "vid-16bffd67": {
+      "query": "oil tanker ship",
+      "provider": "pexels",
+      "stock_id": 37231590,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-cargo-ships-in-busy-sea-37231590/",
+      "user": "David Pickup |  Advertising & Marketing  🇬🇧"
+    },
+    "vid-9450f464": {
+      "query": "liquid nitrogen",
+      "provider": "pexels",
+      "stock_id": 8327171,
+      "page_url": "https://www.pexels.com/video/mixing-dry-ice-with-liquid-chemicals-8327171/",
+      "user": "Kindel Media"
+    },
+    "vid-03401d37": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 19791092,
+      "page_url": "https://www.pexels.com/video/turning-steel-on-a-cnc-machine-19791092/",
+      "user": "Daniel Smyth"
+    },
+    "vid-f41cf567": {
+      "query": "superconductor",
+      "provider": "pexels",
+      "stock_id": 34645035,
+      "page_url": "https://www.pexels.com/video/abstract-hexagonal-pattern-background-34645035/",
+      "user": "Chandresh Uike"
+    },
+    "vid-534dacde": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ee/MAGNETIC_LEVITATION_%28HD1080p%29.webm/MAGNETIC_LEVITATION_%28HD1080p%29.webm.1080p.vp9.webm",
+      "owner": "Kauko Helavuo",
+      "basis": "CC BY 3.0（Wikimedia Commons）",
+      "credit": "映像：Kauko Helavuo / CC BY 3.0（Wikimedia Commons）",
+      "start": 63,
+      "end": 80
+    },
+    "vid-6963b40f": {
+      "query": "japanese alps",
+      "provider": "pexels",
+      "stock_id": 38194442,
+      "page_url": "https://www.pexels.com/video/misty-autumn-mountains-in-japanese-alps-38194442/",
+      "user": "Marek Piwnicki"
+    },
+    "vid-8169f429": {
+      "query": "japanese alps",
+      "provider": "pixabay",
+      "stock_id": "pb231700",
+      "page_url": "https://pixabay.com/videos/id-231700/",
+      "user": "Kanenori"
+    },
+    "vid-0442191a": {
+      "query": "subway tunnel construction",
+      "provider": "pexels",
+      "stock_id": 31752064,
+      "page_url": "https://www.pexels.com/video/underground-tunnel-construction-with-heavy-machinery-31752064/",
+      "user": "Dominik Zítka"
+    },
+    "vid-f3a07830": {
+      "query": "river valley japan",
+      "provider": "pexels",
+      "stock_id": 19266692,
+      "page_url": "https://www.pexels.com/video/korankei-toyota-aichi-2023-19266692/",
+      "user": "Huu Huynh"
+    },
+    "vid-169fc673": {
+      "query": "river valley japan",
+      "provider": "pexels",
+      "stock_id": 40576418,
+      "page_url": "https://www.pexels.com/video/serene-dam-surrounded-by-mountains-40576418/",
+      "user": "Acres of Film"
+    },
+    "vid-4b1a625b": {
+      "query": "japanese alps",
+      "provider": "pexels",
+      "stock_id": 4763912,
+      "page_url": "https://www.pexels.com/video/person-standing-on-the-top-of-a-mountain-4763912/",
+      "user": "Yaroslav Shuraev"
+    },
+    "vid-94398261": {
+      "query": "construction site night",
+      "provider": "pexels",
+      "stock_id": 35039489,
+      "page_url": "https://www.pexels.com/video/nighttime-construction-scene-with-busy-road-35039489/",
+      "user": "SÀI GÒN CÔNG TY CP SẢN XUẤT - THƯƠNG MẠI"
+    },
+    "vid-d512fbf3": {
+      "query": "construction site night",
+      "provider": "pixabay",
+      "stock_id": "pb10877",
+      "page_url": "https://pixabay.com/videos/id-10877/",
+      "user": "Life-Of-Vids"
+    },
+    "vid-70657dfa": {
+      "query": "tunnel construction",
+      "provider": "pexels",
+      "stock_id": 16035622,
+      "page_url": "https://www.pexels.com/video/a-crane-is-lifting-a-large-metal-box-into-a-tunnel-16035622/",
+      "user": "Sururi Ballıdağ Director"
+    },
+    "vid-923fb693": {
+      "query": "metal casting",
+      "provider": "pexels",
+      "stock_id": 5121753,
+      "page_url": "https://www.pexels.com/video/flowing-molten-steel-5121753/",
+      "user": "ArtHouse Studio"
+    },
+    "vid-9e00dab7": {
+      "query": "lathe machining",
+      "provider": "pixabay",
+      "stock_id": "pb80356",
+      "page_url": "https://pixabay.com/videos/id-80356/",
+      "user": "PrakashChavda"
+    },
+    "vid-70841e70": {
+      "query": "construction site night",
+      "provider": "pexels",
+      "stock_id": 35379333,
+      "page_url": "https://www.pexels.com/video/nighttime-construction-site-with-concrete-mixer-35379333/",
+      "user": "SÀI GÒN CÔNG TY CP SẢN XUẤT - THƯƠNG MẠI"
+    },
+    "vid-8795357e": {
+      "query": "shinagawa",
+      "provider": "pexels",
+      "stock_id": 31044175,
+      "page_url": "https://www.pexels.com/video/stunning-night-skyline-of-tokyo-from-above-31044175/",
+      "user": "Nelemson G"
+    },
+    "vid-40cf1c63": {
+      "query": "japanese flag",
+      "provider": "pixabay",
+      "stock_id": "pb46571",
+      "page_url": "https://pixabay.com/videos/id-46571/",
+      "user": "yoschaen"
+    },
+    "vid-f93bd2a7": {
+      "query": "shinagawa",
+      "provider": "pexels",
+      "stock_id": 34160807,
+      "page_url": "https://www.pexels.com/video/tokyo-night-skyline-with-vibrant-city-lights-34160807/",
+      "user": "taro"
+    },
+    "vid-9adfc36f": {
+      "query": "subway tunnel construction",
+      "provider": "pexels",
+      "stock_id": 35440635,
+      "page_url": "https://www.pexels.com/video/underground-tunnel-journey-by-train-35440635/",
+      "user": "Anil  Sharma"
+    },
+    "vid-382d96a6": {
+      "query": "construction site night",
+      "provider": "pexels",
+      "stock_id": 35039490,
+      "page_url": "https://www.pexels.com/video/night-construction-site-with-busy-highway-35039490/",
+      "user": "SÀI GÒN CÔNG TY CP SẢN XUẤT - THƯƠNG MẠI"
+    },
+    "vid-e75df2e1": {
+      "query": "electric substation",
+      "provider": "pexels",
+      "stock_id": 27844417,
+      "page_url": "https://www.pexels.com/video/electric-substation-3d-model-electric-substation-by-3d-printer-27844417/",
+      "user": "Videas Cl"
+    },
+    "vid-29ee8983": {
+      "query": "electric substation",
+      "provider": "pexels",
+      "stock_id": 30915329,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-large-electrical-substation-30915329/",
+      "user": "Toàn BDS"
+    },
+    "vid-0f9261a6": {
+      "query": "train tunnel",
+      "provider": "pexels",
+      "stock_id": 31252506,
+      "page_url": "https://www.pexels.com/video/speeding-through-underground-train-tunnel-31252506/",
+      "user": "Earth Photart"
+    },
+    "vid-c2e5590b": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 8321907,
+      "page_url": "https://www.pexels.com/video/close-up-of-a-person-using-a-lathe-machine-8321907/",
+      "user": "Tima Miroshnichenko"
+    },
+    "vid-dbb3cad9": {
+      "query": "japanese businessman station",
+      "provider": "pexels",
+      "stock_id": 7251031,
+      "page_url": "https://www.pexels.com/video/man-entering-a-metro-station-7251031/",
+      "user": "MART  PRODUCTION"
+    },
+    "vid-6736b62a": {
+      "query": "tokyo station",
+      "provider": "pexels",
+      "stock_id": 41119816,
+      "page_url": "https://www.pexels.com/video/high-speed-train-at-modern-japanese-station-41119816/",
+      "user": "なかむーちょ Nakamuhcho"
+    },
+    "vid-fbc5d5e1": {
+      "query": "bullet train japan",
+      "provider": "pexels",
+      "stock_id": 13515916,
+      "page_url": "https://www.pexels.com/video/trains-on-railway-tracks-in-city-13515916/",
+      "user": "Mossan Cat"
+    },
+    "vid-2b68fe08": {
+      "query": "japanese businessman station",
+      "provider": "pexels",
+      "stock_id": 35204079,
+      "page_url": "https://www.pexels.com/video/high-speed-bullet-train-at-modern-station-35204079/",
+      "user": "Arash K"
+    },
+    "vid-d6672a95": {
+      "query": "shinkansen",
+      "provider": "pexels",
+      "stock_id": 31295806,
+      "page_url": "https://www.pexels.com/video/bullet-train-departing-from-modern-station-31295806/",
+      "user": "Arash K"
+    },
+    "vid-5e4fec70": {
+      "query": "tokyo station",
+      "provider": "pixabay",
+      "stock_id": "pb20767",
+      "page_url": "https://pixabay.com/videos/id-20767/",
+      "user": "mutomasataka"
+    },
+    "vid-68e3ad17": {
+      "query": "japanese businessman station",
+      "provider": "pexels",
+      "stock_id": 35204080,
+      "page_url": "https://www.pexels.com/video/high-speed-train-at-japanese-station-platform-35204080/",
+      "user": "Arash K"
+    },
+    "vid-1889599f": {
+      "query": "train window view",
+      "provider": "pexels",
+      "stock_id": 30537875,
+      "page_url": "https://www.pexels.com/video/scenic-train-ride-through-snowy-mountains-30537875/",
+      "user": "Dominik Gryzbon"
+    },
+    "vid-fa225092": {
+      "query": "maglev train",
+      "provider": "pixabay",
+      "stock_id": "pb269084",
+      "page_url": "https://pixabay.com/videos/id-269084/",
+      "user": "Kanenori"
+    },
+    "vid-9691719a": {
+      "query": "japanese businessman station",
+      "provider": "pexels",
+      "stock_id": 30364860,
+      "page_url": "https://www.pexels.com/video/tokyo-subway-train-arrival-at-platform-30364860/",
+      "user": "Bobby Brown"
+    },
+    "vid-dfa65a10": {
+      "query": "shinkansen",
+      "provider": "pixabay",
+      "stock_id": "pb188724",
+      "page_url": "https://pixabay.com/videos/id-188724/",
+      "user": "SterlingTeaches"
+    },
+    "vid-94338165": {
+      "query": "high speed train china",
+      "provider": "pixabay",
+      "stock_id": "pb15953",
+      "page_url": "https://pixabay.com/videos/id-15953/",
+      "user": "Train_Video"
+    },
+    "vid-b9f90974": {
+      "query": "smartphone typing",
+      "provider": "pexels",
+      "stock_id": 6186015,
+      "page_url": "https://www.pexels.com/video/close-up-of-hands-holding-a-smartphone-6186015/",
+      "user": "K"
+    },
+    "vid-5b3614f5": {
+      "query": "high speed train china",
+      "provider": "pixabay",
+      "stock_id": "pb15954",
+      "page_url": "https://pixabay.com/videos/id-15954/",
+      "user": "Train_Video"
+    },
+    "vid-bf7dd821": {
+      "query": "train tunnel",
+      "provider": "pixabay",
+      "stock_id": "pb25392",
+      "page_url": "https://pixabay.com/videos/id-25392/",
+      "user": "lawlaw91"
+    },
+    "vid-537801d0": {
+      "query": "high speed train china",
+      "provider": "pexels",
+      "stock_id": 17890926,
+      "page_url": "https://www.pexels.com/video/a-train-with-the-word-china-on-it-17890926/",
+      "user": "toter yau"
+    },
+    "vid-15e6ba03": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/%E4%B8%96%E7%95%8C%E9%A6%96%E5%8F%B0%E9%AB%98%E6%B8%A9%E8%B6%85%E5%AF%BC%E9%AB%98%E9%80%9F%E7%A3%81%E6%B5%AE%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%A0%B7%E8%BD%A6%E5%8F%8A%E8%AF%95%E9%AA%8C%E7%BA%BF%E5%9C%A8%E6%88%90%E9%83%BD%E5%90%AF%E7%94%A8.webm/%E4%B8%96%E7%95%8C%E9%A6%96%E5%8F%B0%E9%AB%98%E6%B8%A9%E8%B6%85%E5%AF%BC%E9%AB%98%E9%80%9F%E7%A3%81%E6%B5%AE%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%A0%B7%E8%BD%A6%E5%8F%8A%E8%AF%95%E9%AA%8C%E7%BA%BF%E5%9C%A8%E6%88%90%E9%83%BD%E5%90%AF%E7%94%A8.webm.480p.vp9.webm",
+      "owner": "中国新闻网",
+      "basis": "CC BY 4.0（Wikimedia Commons）",
+      "credit": "映像：中国新闻网 / CC BY 4.0（Wikimedia Commons）",
+      "start": 52.4,
+      "end": 66.2
+    },
+    "vid-7d9823a3": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/98/ShanghaiMaglevStart.ogv/ShanghaiMaglevStart.ogv.1080p.vp9.webm",
+      "owner": "Elgaard",
+      "basis": "CC BY-SA 3.0（Wikimedia Commons）",
+      "credit": "映像：Elgaard / CC BY-SA 3.0（Wikimedia Commons）",
+      "start": 0,
+      "end": 14
+    },
+    "vid-ba94240e": {
+      "query": "munich",
+      "provider": "pexels",
+      "stock_id": 32910706,
+      "page_url": "https://www.pexels.com/video/aerial-view-of-st-maximilian-church-munich-32910706/",
+      "user": "Fich View Studio"
+    },
+    "vid-07aad09e": {
+      "query": "washington dc",
+      "provider": "pexels",
+      "stock_id": 29188230,
+      "page_url": "https://www.pexels.com/video/scenic-view-of-washington-monument-in-dc-29188230/",
+      "user": "In Old News LLC"
+    },
+    "vid-e4d1d0a8": {
+      "query": "washington dc",
+      "provider": "pexels",
+      "stock_id": 29188237,
+      "page_url": "https://www.pexels.com/video/iconic-view-of-the-us-capitol-building-29188237/",
+      "user": "In Old News LLC"
+    },
+    "vid-a3bc3f00": {
+      "query": "empty factory",
+      "provider": "pexels",
+      "stock_id": 10095265,
+      "page_url": "https://www.pexels.com/video/video-of-a-abandoned-factory-10095265/",
+      "user": "Teo Doulke"
+    },
+    "vid-4878daa6": {
+      "query": "maglev train",
+      "provider": "pexels",
+      "stock_id": 4626412,
+      "page_url": "https://www.pexels.com/video/aerial-shot-of-rialways-4626412/",
+      "user": "Tom Fisk"
+    },
+    "vid-377cf8e1": {
+      "query": "drilling rig core",
+      "provider": "pexels",
+      "stock_id": 26935934,
+      "page_url": "https://www.pexels.com/video/drilling-rig-in-tanzania-26935934/",
+      "user": "Thirty Story"
+    },
+    "vid-de37f545": {
+      "query": "train tunnel",
+      "provider": "pexels",
+      "stock_id": 2642258,
+      "page_url": "https://www.pexels.com/video/low-angle-footage-of-a-locomotive-going-through-a-tunnel-surrounded-with-lush-vegetation-2642258/",
+      "user": "K"
+    },
+    "vid-0f206937": {
+      "query": "lathe",
+      "provider": "pixabay",
+      "stock_id": "pb94444",
+      "page_url": "https://pixabay.com/videos/id-94444/",
+      "user": "RoyBuri"
+    },
+    "vid-811d3da9": {
+      "query": "tokyo station",
+      "provider": "pixabay",
+      "stock_id": "pb20851",
+      "page_url": "https://pixabay.com/videos/id-20851/",
+      "user": "mutomasataka"
+    },
+    "vid-5c8f8ecc": {
+      "query": "mount fuji train",
+      "provider": "pexels",
+      "stock_id": 29469643,
+      "page_url": "https://www.pexels.com/video/serene-view-of-mount-fuji-with-pampas-grass-29469643/",
+      "user": "valverdesupport"
+    },
+    "vid-5b5c17da": {
+      "query": "tokyo station",
+      "provider": "pixabay",
+      "stock_id": "pb246618",
+      "page_url": "https://pixabay.com/videos/id-246618/",
+      "user": "Kanenori"
+    },
+    "vid-336e9016": {
+      "query": "rain window",
+      "provider": "pexels",
+      "stock_id": 5517022,
+      "page_url": "https://www.pexels.com/video/raindrops-on-a-glass-window-5517022/",
+      "user": "Jose Gabriel Ortega Castro"
+    },
+    "vid-8ad70eca": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/eb/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm/SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm.720p.vp9.webm",
+      "owner": "Calvin411",
+      "basis": "CC BY-SA 4.0（Wikimedia Commons）",
+      "credit": "映像：Calvin411 / CC BY-SA 4.0（Wikimedia Commons）",
+      "start": 9,
+      "end": 18
+    },
+    "vid-4ccbe647": {
+      "query": "smartphone typing",
+      "provider": "pixabay",
+      "stock_id": "pb142641",
+      "page_url": "https://pixabay.com/videos/id-142641/",
+      "user": "u_etjkkdz15b"
+    },
+    "vid-aaea9f84": {
+      "query": "smartphone typing",
+      "provider": "pexels",
+      "stock_id": 5743133,
+      "page_url": "https://www.pexels.com/video/woman-using-her-smartphone-5743133/",
+      "user": "kaboompics"
+    },
+    "vid-e3796d1a": {
+      "query": "shower water",
+      "provider": "pexels",
+      "stock_id": 9166291,
+      "page_url": "https://www.pexels.com/video/shower-heads-on-a-ceiling-9166291/",
+      "user": "Ron Lach"
+    },
+    "vid-08471c28": {
+      "query": "tap water",
+      "provider": "pexels",
+      "stock_id": 27045699,
+      "page_url": "https://www.pexels.com/video/a-person-is-holding-a-blue-water-pipe-27045699/",
+      "user": "Videas Cl"
+    },
+    "vid-ffdf0445": {
+      "query": "tap water",
+      "provider": "pexels",
+      "stock_id": 5698926,
+      "page_url": "https://www.pexels.com/video/dripping-from-a-bathtub-5698926/",
+      "user": "Taryn Elliott"
+    },
+    "vid-49ea34c8": {
+      "query": "smartphone typing",
+      "provider": "pixabay",
+      "stock_id": "pb736",
+      "page_url": "https://pixabay.com/videos/id-736/",
+      "user": "elchao"
+    },
+    "vid-561065d5": {
+      "query": "lathe machining",
+      "provider": "pixabay",
+      "stock_id": "pb46989",
+      "page_url": "https://pixabay.com/videos/id-46989/",
+      "user": "NickyPe"
+    },
+    "vid-c1d24ed3": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4f/%E4%B8%96%E7%95%8C%E9%A6%96%E5%8F%B0%E9%AB%98%E6%B8%A9%E8%B6%85%E5%AF%BC%E9%AB%98%E9%80%9F%E7%A3%81%E6%B5%AE%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%A0%B7%E8%BD%A6%E5%8F%8A%E8%AF%95%E9%AA%8C%E7%BA%BF%E5%9C%A8%E6%88%90%E9%83%BD%E5%90%AF%E7%94%A8.webm/%E4%B8%96%E7%95%8C%E9%A6%96%E5%8F%B0%E9%AB%98%E6%B8%A9%E8%B6%85%E5%AF%BC%E9%AB%98%E9%80%9F%E7%A3%81%E6%B5%AE%E5%B7%A5%E7%A8%8B%E5%8C%96%E6%A0%B7%E8%BD%A6%E5%8F%8A%E8%AF%95%E9%AA%8C%E7%BA%BF%E5%9C%A8%E6%88%90%E9%83%BD%E5%90%AF%E7%94%A8.webm.480p.vp9.webm",
+      "owner": "中国新闻网",
+      "basis": "CC BY 4.0（Wikimedia Commons）",
+      "credit": "映像：中国新闻网 / CC BY 4.0（Wikimedia Commons）",
+      "start": 25.73,
+      "end": 37.53
+    },
+    "vid-f63c077f": {
+      "query": "lathe machining",
+      "provider": "pexels",
+      "stock_id": 7341419,
+      "page_url": "https://www.pexels.com/video/close-up-video-of-a-machine-drilling-a-hole-7341419/",
+      "user": "Prakash Chavda"
+    }
+  },
+  "usage": [
+    {
+      "what": "img-70cbc9fd",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 179,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 179
+        },
+        "output_tokens": 1372,
+        "output_tokens_details": {
+          "image_tokens": 1372,
+          "text_tokens": 0
+        },
+        "total_tokens": 1551
+      }
+    },
+    {
+      "what": "thumb-bg",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 178,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 178
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 5666
+      }
+    }
+  ]
 }
