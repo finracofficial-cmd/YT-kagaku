@@ -15,7 +15,7 @@
 |---|---|---|---|---|---|---|---|
 | VID4 | L0系の試乗会、見学台から見た通過（山梨） | https://commons.wikimedia.org/wiki/File:SC_Maglev_L0_Series_Shinkansen_Test_Ride_Slow_Motion.webm | Calvin411 | CC BY-SA 4.0 | 0:21 | 0-9 トンネルから接近、8-17 通過、9-18 通過 | s001, s017, s136 |
 | VID1 | 超電導体の上で磁石が浮く実験 | https://commons.wikimedia.org/wiki/File:MAGNETIC_LEVITATION_(HD1080p).webm | Kauko Helavuo | CC BY 3.0 | 1:56 | 63-80 浮いた磁石（人は後ろでぼけている） | s059 |
-| VID0 | 高温超電導の高速リニア試作車と試験線（中国・成都、2021年1月） | https://commons.wikimedia.org/wiki/File:世界首台高温超导高速磁浮工程化样车及试验线在成都启用.webm | 中国新闻网 | CC BY 4.0 | 2:54 | 52.4-66.2 車両の先頭・台車・ガイドウェイ（CG と取材の顔は避けた） | s113 |
+| VID0 | 高温超電導の高速リニア試作車と試験線（中国・成都、2021年1月） | https://commons.wikimedia.org/wiki/File:世界首台高温超导高速磁浮工程化样车及试验线在成都启用.webm | 中国新闻网 | CC BY 4.0 | 2:54 | 25.7-37.5 車両の先頭・台車、52.4-66.2 車両の先頭・台車・ガイドウェイ（CG と取材の顔は避けた） | s112, s113 |
 | VID7 | 上海の空港線の発車（龍陽路駅） | https://commons.wikimedia.org/wiki/File:ShanghaiMaglevStart.ogv | Elgaard | CC BY-SA 3.0 | 0:28 | 0-14 ホームから発車 | s114 |
 | VID3 / VID9 / VID12 | 上海線の車内・中国の中低速リニア | （取得済み・未使用） | — | — | — | — | — |
 
@@ -39,6 +39,7 @@ episode.yaml の stock・provider・pick を参照（ep.py youtube が sources.m
 - 旋盤（lathe machining / lathe）、鋳造（metal casting）、測る道具（caliper measuring）
 - 南アルプス・川（japanese alps / river valley japan）、雨（rain window）
 - タンカー（oil tanker ship）、変電所（electric substation）、ミュンヘン・ワシントン（munich / washington dc）
+- 中国の高速鉄道の空撮（high speed train china：s108・s110。車輪の鉄道なので、600km/hのリニア車両の話（s112）には使わず成都の実写にした）
 - スマホ（smartphone typing）、シャワー・蛇口（shower water / tap water）、止まった工場（empty factory）
 
 ## AI 生成（有料・承認済みの範囲）
