@@ -55,6 +55,9 @@ slug は `YYYYMMDD-英小文字の短い名前`（例 `20261126-diamond-semicond
    API キー（ELEVENLABS_API_KEY / OPENAI_API_KEY / PEXELS_API_KEY）の値は表示しない。
 3. **再利用**：`media/` の素材と `state.json` に記録された成果物は自動で再利用される。消したり、同じ有料ビルドを理由なく再投入しない。
    `episode.yaml` の文や prompt を変えると、その部分だけが再生成（＝再課金）される。
+   **ディスクの片付け（オーナー 2026-12-05）**：書き出しの前に、前の回の動画と中間ファイルは消してよい
+   （`output/` の旧版・animatic、`build/parts`・`final-parts.mkv`、`.hypit/results/` のその回のビルド）。
+   残すのは `media/`・`state.json`・youtube/ とアップロード用の `*-1080p-send.mp4`。セッションのディスクは約45GB しかない。
 4. **TTP の線引き**：構造（順番・役割・言い回しの型・映像/サムネ/タイトル/概要欄の型）は忠実に再現する。
    参考チャンネルの台本の文・映像・画像そのもの、チャンネル名・語り手の名前と経歴・格言の文言は使わない。
    AI で実在の人物の顔・ロゴを生成しない。
