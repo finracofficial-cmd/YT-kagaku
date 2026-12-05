@@ -146,6 +146,16 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-05T05:53:23",
+      "status": "complete",
+      "run": "productions/20261205-superconducting-maglev/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-05T06:30:52.184Z"
+    },
+    {
+      "id": "bld_20261205T063124332Z_25ED2FC868",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-05T06:31:29",
       "status": "submitted",
       "run": "productions/20261205-superconducting-maglev/runs/preview.svrun",
       "placeholder_voice": false
@@ -869,6 +879,26 @@
     }
   ],
   "parts": {
-    "64984caa": "bld_20261205T055321023Z_41908AD386"
+    "64984caa": "bld_20261205T055321023Z_41908AD386",
+    "4aeeb601": "bld_20261205T063124332Z_25ED2FC868"
+  },
+  "timeline": {
+    "key": "542e9a6d",
+    "build": "bld_20261205T055321023Z_41908AD386",
+    "frames": 39726,
+    "fps": 30,
+    "starts": {
+      "ch01": 0,
+      "ch02": 3273,
+      "ch03": 7069,
+      "ch04": 10263,
+      "ch05": 14263,
+      "ch06": 17925,
+      "ch07": 22520,
+      "ch08": 27233,
+      "ch09": 30664,
+      "ch10": 34460,
+      "ch11": 37855
+    }
   }
 }
