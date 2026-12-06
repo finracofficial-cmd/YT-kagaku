@@ -1,7 +1,7 @@
 # 公開前チェック: 日本の新技術が「水道管」を過去のものにするかもしれない…100Lで約100人がシャワー、熊本に届いた『WOTA BOX』
 
 - 完成動画: `output/20261206-water-recycling.mp4`（1080p30・21分37秒）
-- アップロード用（400MB以内・HEVC）: `output/20261206-water-recycling-1080p-send.mp4`（{{SENDSIZE}}）
+- アップロード用（400MB以内・HEVC）: `output/20261206-water-recycling-1080p-send.mp4`（約398MB・HEVC 2.15Mbps・21分37秒）
 - サムネイル: `youtube/thumbnail.png`（「次は水を回す箱／熊本に234台」）
 - 概要欄・タイトル・タグ: `youtube/description.txt`・`title.txt`・`tags.txt`（正本は `youtube/meta.yaml`。A/Bテスト候補2案も meta.yaml）
 - 固定コメント用の出典全件: `youtube/sources-full.txt`（77件・8,707字。YouTube のコメントは1万字まで）

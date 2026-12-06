@@ -27,5 +27,5 @@
 - [x] 本編レンダリング（ep.py render・5区間）— 21分37秒・1080p30・字幕469枚（72px）焼き込み。有料0（ローカル処理のみ）
 - [x] サムネイル（ep.py gen thumb → thumbnail）— OpenAI 背景1枚。「次は水を回す箱／熊本に234台」
 - [x] 概要欄確定（ep.py youtube）— 3,196字・タグ24・権利台帳（WOTA 写真33枚・無料素材82件）・出典全件77件（sources-full.txt）
-- [x] QA（/yt-qa）— -14.0 LUFS・黒画面0・無音0・コマ一覧と章頭/エンディングを確認 → review/CHECKLIST.md
+- [x] QA（/yt-qa）— -14.0 LUFS・黒画面0・無音0・コマ一覧と章頭/エンディングを確認 → review/CHECKLIST.md。アップロード用 HEVC 約398MB
 - [ ] オーナー最終確認 → 公開
