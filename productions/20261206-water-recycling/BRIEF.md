@@ -16,9 +16,9 @@
 
 ## 進捗
 - [x] テーマ決定（/yt-theme）— 23点・予告の約束（productions/_themes/20261206.md）
-- [ ] 事実シート（/yt-research）
-- [ ] 台本（/yt-script）
-- [ ] ファクトチェック（/yt-factcheck）
+- [x] 事実シート（/yt-research）— パートA/B/C＋世界比較 W-F・計算 M-F
+- [x] 台本（/yt-script）— 7,882字・構造30/30・読者レビュー平均11.5→改稿1（research/script-review.md）
+- [x] ファクトチェック（/yt-factcheck）— 約95件・誤り1件（北九州の3L）を訂正・要確認0（research/factcheck.md）
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
 - [ ] ビデオコンテ（ep.py animatic）
