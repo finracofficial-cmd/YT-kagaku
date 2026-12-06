@@ -24,7 +24,8 @@
 - [x] ビデオコンテ（ep.py animatic）— 素材のコンタクトシート全140シーンで確認し、顔・別の場所・重複など10件を差し替え（research/footage.md）。通しの animatic は省略し、本編を区間書き出しで確認する
 - [x] 音声（ep.py gen voice）— ElevenLabs 10章・8,078字・約21分23秒（プランの枠内）
 - [x] 画像 — 本編の生成画像は0枚（写真は WOTA 公式・実写は無料素材）
-- [ ] 本編レンダリング（ep.py build final）
+- [x] 本編レンダリング（ep.py render・5区間）— 21分37秒・1080p30・字幕469枚（72px）焼き込み。有料0（ローカル処理のみ）
 - [x] サムネイル（ep.py gen thumb → thumbnail）— OpenAI 背景1枚。「次は水を回す箱／熊本に234台」
-- [ ] 概要欄確定（ep.py youtube）
-- [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
+- [x] 概要欄確定（ep.py youtube）— 3,196字・タグ24・権利台帳（WOTA 写真33枚・無料素材82件）・出典全件77件（sources-full.txt）
+- [x] QA（/yt-qa）— -14.0 LUFS・黒画面0・無音0・コマ一覧と章頭/エンディングを確認 → review/CHECKLIST.md
+- [ ] オーナー最終確認 → 公開

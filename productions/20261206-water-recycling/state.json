@@ -183,9 +183,20 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-06T08:01:52",
-      "status": "submitted",
+      "status": "complete",
       "run": "productions/20261206-water-recycling/runs/preview.svrun",
-      "placeholder_voice": false
+      "placeholder_voice": false,
+      "finished": "2026-12-06T08:41:27.275Z"
+    },
+    {
+      "id": "bld_20261206T084138014Z_53E542865D",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-06T08:41:39",
+      "status": "complete",
+      "run": "productions/20261206-water-recycling/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-06T08:59:22.553Z"
     }
   ],
   "durations": {
@@ -836,7 +847,8 @@
     "2dbcaa5e": "bld_20261206T063144755Z_C42D93DB66",
     "c564dc82": "bld_20261206T065659823Z_5C26E0A308",
     "25a13d61": "bld_20261206T072807521Z_150141ABB8",
-    "5ba323b7": "bld_20261206T080150462Z_47B49F1A7C"
+    "5ba323b7": "bld_20261206T080150462Z_47B49F1A7C",
+    "cf05c51d": "bld_20261206T084138014Z_53E542865D"
   },
   "timeline": {
     "key": "3644a31b",
@@ -855,5 +867,7 @@
       "ch09": 34518,
       "ch10": 37282
     }
-  }
+  },
+  "final_raw": "productions/20261206-water-recycling/build/final-parts.mkv",
+  "final_video": "productions/20261206-water-recycling/output/20261206-water-recycling.mp4"
 }
