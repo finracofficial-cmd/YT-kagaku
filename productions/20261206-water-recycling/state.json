@@ -153,6 +153,16 @@
       "stage": "part",
       "paid_requests": 0,
       "submitted": "2026-12-06T06:31:46",
+      "status": "complete",
+      "run": "productions/20261206-water-recycling/runs/preview.svrun",
+      "placeholder_voice": false,
+      "finished": "2026-12-06T06:56:40.921Z"
+    },
+    {
+      "id": "bld_20261206T065659823Z_5C26E0A308",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-06T06:57:01",
       "status": "submitted",
       "run": "productions/20261206-water-recycling/runs/preview.svrun",
       "placeholder_voice": false
@@ -803,6 +813,25 @@
   "placeholder_voice": false,
   "parts": {
     "2b3a477b": "bld_20261206T062913028Z_0AEDABEA6D",
-    "2dbcaa5e": "bld_20261206T063144755Z_C42D93DB66"
+    "2dbcaa5e": "bld_20261206T063144755Z_C42D93DB66",
+    "c564dc82": "bld_20261206T065659823Z_5C26E0A308"
+  },
+  "timeline": {
+    "key": "3644a31b",
+    "build": "bld_20261206T063144755Z_C42D93DB66",
+    "frames": 38905,
+    "fps": 30,
+    "starts": {
+      "ch01": 0,
+      "ch02": 3566,
+      "ch03": 7064,
+      "ch04": 11398,
+      "ch05": 16226,
+      "ch06": 20872,
+      "ch07": 25575,
+      "ch08": 30566,
+      "ch09": 34518,
+      "ch10": 37282
+    }
   }
 }
