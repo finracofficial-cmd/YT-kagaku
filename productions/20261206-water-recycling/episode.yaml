@@ -124,9 +124,9 @@ chapters:
       type: video
       stock: factory assembly line
       provider: pexels
-      pick: 4
+      pick: 0
       headline: {text: 量産の工場は公表されていない, style: band}
-      prompt: Close-up of machinery in a manufacturing process.
+      prompt: A high-tech automated manufacturing process.
   - text: 調達の求人によれば、樹脂の成形品や板金などの部品を、国内外から集めています。
     visual:
       type: photo
@@ -253,11 +253,10 @@ chapters:
   - text: そして、地震です。2024年の能登半島地震では、最大約13万6千[[戸|こ]]が断水し、一部の地域を除いて解消するまでに、約5か月かかりました。
     visual:
       type: video
-      stock: earthquake damage
+      stock: dripping faucet
       provider: pexels
-      pick: 2
-      label: イメージ
-      prompt: Aerial view of a town damaged by an earthquake, daylight.
+      pick: 6
+      prompt: Water dripping slowly from a metal faucet, close-up.
   - text: 今年7月28日の熊本の地震でも、最大約10万8千[[戸|こ]]が断水しました。
     visual: {type: map, pref: 熊本県, name: 熊本の地震（2026年7月28日）, sub: 最大約10万8千戸が断水}
   - text: 地元紙に寄せられた被災者の声、約200件を会社が集計すると、困りごとの2番目は「お風呂に入れない」でした。
@@ -511,8 +510,11 @@ chapters:
     visual: {type: photo, reuse: s008, motion: push-in}
   - text: 貼られた紙には、[[七尾市|ななおし]]を色で示した地図が描かれていました。2年半あまり前に水で苦しんだ町が、今度は自分たちの機械を送り出したのです。
     visual:
-      type: photo
-      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/12/8-1024x683.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
+      type: video
+      stock: truck loading
+      provider: pexels
+      pick: 0
+      prompt: A forklift loading a truck outdoors.
   - text: 会社のまとめでは、101日間で、のべ91か所に234台。避難所を使った人は、こう話しています。
     visual:
       type: photo
@@ -558,11 +560,11 @@ chapters:
   - text: 1つ目は、飲み水の壁です。災害用の箱の水は、体を洗うための水です。家庭用の装置も、水道の水質基準を満たすと会社は書きつつ、「飲用を推奨するものではありません」としています。
     visual:
       type: video
-      stock: glass of water
+      stock: water drop
       provider: pexels
-      pick: 2
+      pick: 5
       headline: {text: 飲用を推奨するものではありません, style: box, sub: 家庭用の装置の説明（会社）}
-      prompt: Glass items on a white surface, soft light.
+      prompt: Drops of liquid falling into water, close-up.
   - text: その家庭用で、国が[[珠洲市|すずし]]の実証に求めたのは、飲み水として、1年を通じて水道法の基準を満たす安全な水を出せるかどうかです。ここを越えられるかは、まだ確かめている途中です。
     visual: {type: map, pref: 石川県, name: 珠洲市, sub: 家庭用の装置の実証（国の委託）}
   - text: 2つ目は、電気と手入れです。[[WOTA BOX|ウォータ・ボックス]]は100ボルトの電源がなければ動きません。
@@ -585,7 +587,7 @@ chapters:
   - text: 能登の避難所の運営者は、「利用者が一定時間に集中すると装置内の水循環が間に合わなくなり、水を補給するということもありました」と話しています。
     visual:
       type: photo
-      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/11/5828ef49668d0e46dfc6b49a7468acd3.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
+      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/11/E05_toyomi.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
       frame: grid
   - text: そして、その消耗品を売っているのは、[[WOTA|ウォータ]]だけです。
     visual:
@@ -668,7 +670,7 @@ chapters:
   - text: 2024年の国のカタログに会社が載せた参考価格は、税抜きで498万円。
     visual:
       type: photo
-      source: {url: 'https://wota.co.jp/wp-content/themes/my-theme/images/wota-unit/er/mv-01-lg.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
+      source: {url: 'https://wota.co.jp/wp-content/themes/my-theme/images/wota-box/mv-02-lg.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
       bignum: {value: '498', unit: 万円, label: WOTA BOX の参考価格（税抜き・2024年）}
   - text: 消耗品だけで、シャワー1回あたり約740円から1,480円かかる計算です。本体や保守、灯油の代金は入っていません。
     visual:
@@ -806,9 +808,9 @@ chapters:
       type: video
       stock: empty office
       provider: pexels
-      pick: 1
+      pick: 5
       headline: {text: 2026年12月4日 破産を申し立て, style: band, sub: Hydraloop（会社のサイトによれば）}
-      prompt: A man walking alone in an empty office.
+      prompt: An empty office.
   - text: 家庭用で先を走った会社でも、作って売り続ける谷を越えるのは、簡単ではないのです。
     visual:
       type: video
@@ -862,8 +864,8 @@ chapters:
       type: video
       stock: laboratory water sample
       provider: pexels
-      pick: 1
-      prompt: A man holding a glass vial in a laboratory.
+      pick: 0
+      prompt: Drops of liquid on a sample tray, close-up.
   - text: '[[WOTA|ウォータ]]も海を渡りました。カリブ海の島国アンティグア・バーブーダで、3人家族の1つの家庭が1か月試したところ、新たに要る真水を73パーセント減らしたと、会社は説明しています。'
     visual:
       type: video
@@ -887,7 +889,7 @@ chapters:
   - text: 家ごとの装置では、ヨーロッパで先を走った会社が破産しました。日本の箱がその谷を越えられるかは、制度と量産の実績にかかっています。
     visual:
       type: photo
-      source: {url: 'https://wota.co.jp/wp-content/themes/my-theme/images/wota-unit/status-scroll-06.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
+      source: {url: 'https://wota.co.jp/wp-content/themes/my-theme/images/wota-unit/mv-03-lg.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
       frame: blur
 - title: null
   scenes:
@@ -905,7 +907,7 @@ chapters:
   - text: 今どこまで来ているか。災害用は全国150以上の自治体が持ち、熊本や能登の避難所で使われました。家庭用は、[[珠洲市|すずし]]や愛媛で試されている段階です。
     visual:
       type: photo
-      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/11/kumamoto_1-1024x683.jpeg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
+      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/11/kumamoto_2-1024x684.jpeg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
       panel:
         title: 今どこまで来ているか
         items:
