@@ -16,12 +16,10 @@
 | s041 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-unit/status-scroll-03.jpg |
 | s044 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-box/features-01-lg.jpg |
 | s045 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-box/features-02.jpg |
-| s047 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/12/10-1024x683.jpg |
 | s051 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-box/features-05.jpg |
 | s053 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-box/mv-01-lg.jpg |
 | s064 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/11/wosh_noto.jpg |
 | s065 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/10/JWAD-1024x683.png |
-| s067 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/11/05kumamoto-1.jpg |
 | s068 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/12/10-1.png |
 | s073 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/11/kumamoto_1-1024x683.jpeg |
 | s077 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/12/9-1024x683.jpg |
@@ -29,7 +27,6 @@
 | s082 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-unit/er/features-05.jpg |
 | s084 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/11/E05_toyomi.jpg |
 | s086 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wosh/features-01-lg.jpg |
-| s089 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/12/3-2-1024x683.jpg |
 | s095 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/uploads/2026/05/unit_er_top.jpg |
 | s096 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-box/mv-02-lg.jpg |
 | s103 | 写真 | WOTA株式会社 | 公式サイトの画像（WOTA株式会社） | — | https://wota.co.jp/wp-content/themes/my-theme/images/wota-unit/status-scroll-07.jpg |
@@ -118,3 +115,5 @@
 | s079 | 映像 | K（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/drops-of-liquids-2603664/ |
 | s115 | 映像 | Kampus Production（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/an-empty-office-8347240/ |
 | s122 | 映像 | Pressmaster（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/drops-of-liquid-on-a-tray-to-be-use-as-samples-3195394/ |
+| s047 | 映像 | Thirty Story（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/clean-water-in-jerry-can-in-tanzania-26776427/ |
+| s089 | 映像 | Tima Miroshnichenko（pexels） | Pexels License（無料・表記不要） | — | https://www.pexels.com/video/view-of-a-empty-hallway-9574129/ |
