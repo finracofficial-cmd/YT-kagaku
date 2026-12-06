@@ -1,26 +1,85 @@
 # /yt-meta が埋める。tools/ep.py youtube が title.txt / description.txt / tags.txt を書き出す。
-title: ""
-title_candidates: []        # 採点つきの候補（A/Bテスト用）
+# タイトルは3パターン（型A・型B・型E）で1案ずつ。オーナーの決まり（channel/style/title-formulas.md）。2026-12-06
+# 採点（各0〜2点：構図・地名/大企業名・数字/固有名詞・絵が浮かぶ・誇張なし）
+#   型A  9点（構図2＝水道管という誰でも知っている王者・熊本2・100リットル/約100人2・絵2・誇張1＝家庭用はまだ実証。「かもしれない」で可能性に留め、本編の答えは「山あいや島では」）
+#   型E  9点（構図1＝困りごと型・熊本2・101日/91か所2・絵2・誇張2＝会社の最終報告の数字そのもの）
+#   型B  8点（構図1＝「誰も不可能だと思った」は ISS など先行例があるので「水道につながないシャワー」に言い換え・熊本2・101日/234台2・絵2・誇張1＝WOTA BOX の発売は2019年で「作った」は新しくない）
+# 前回（EP3）は型B、前々回（EP2）は型A。王者（水道管）が誰でも知っているモノなので型A（最大ヒットの型）を1位にした。
+# 234台は WOTA BOX 156台＋WOSH 78台。「234台の WOTA BOX」と読める並べ方はしない（型Aは台数を使わず、100リットルで約100人の比較にした）。
+# 「能登から恩返し」の理由はフックの謎の答えなので、タイトル・サムネ・概要欄の頭には書かない。
+title: "日本の新技術が「水道管」を過去のものにするかもしれない…100Lで約100人がシャワー、熊本に届いた『WOTA BOX』"   # 1位・型A・★★★・9点
+title_candidates:           # A/Bテスト候補
+  - "断水した熊本の避難所に\"水道につながないシャワー\"…WOTAが101日で91か所に届けた『水を回す箱』"   # 型E・★★☆・9点
+  - "WOTAが「水道につながないシャワー」を作った…熊本で101日・234台、いつ買えて、いくらなのか"   # 型B・★☆☆・8点
+  # 台本を書いたときの仮タイトル
+  - "WOTA の水循環は「町じゅうに引いた水道管」を過去のものにするのか…熊本の避難所で234台、使った水を約98%回す箱"
 intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
 thumbnail:
-  line1: ""                 # 黄色の行（5〜9字）例: 次はダイヤ半導体
-  line2: ""                 # 水色の行（5〜9字）例: 福島に世界初の工場
-  prompt: ""                # 背景画像のプロンプト（英語）。thumbnail-rules.md の型（日の丸・主役・現地）
+  line1: 次は水を回す箱          # 黄色の行（7字）
+  line2: 熊本に234台             # 水色の行（数字は半角で、見た目は6字ほど）。WOTA BOX 156台＋WOSH 78台（会社の最終報告）
+  prompt: "Vivid cinematic key visual for a Japanese technology news thumbnail, 16:9, bright daylight with a clear blue sky. On the left, a large Japanese national flag waving. In the center, a compact waist-high white and light-blue water recycling machine, a plain box-shaped unit with a few hoses, a generic original design with no markings, huge and glowing with a soft white rim light, with a glowing loop of crystal-clear water arcing out of it and flowing back into it, sparkling water droplets in the air. Behind it, a light-blue shower tent of a disaster evacuation shelter. In the background on the right, green mountains and a small Japanese town under a clear sky. High contrast, saturated colors, sharp focus, the lower 40% of the frame is simpler for text. No text, no letters, no logos, no faces, no people."
 description: |
-  ここに要約段落（日付・地名・組織名・数字。最後は「〜まで、事実だけでまとめました。」）
+  2026年7月30日、令和8年熊本地震で断水した熊本県宇城市の避難所に、水道につながないシャワーが立ちました。東京のWOTA株式会社の「WOTA BOX」は、会社によれば、使った水の約98%をその場で再生し、100リットルの水で約100人がシャワーを浴びられます。会社のまとめでは、101日間で熊本の91か所に、手洗い台と合わせてのべ234台が置かれました。一方、日本の水道管は約75万キロあり、今のペースで全部を新しくするには単純計算で約164年かかります。箱の中の水処理の仕組み、熊本の倉庫に届いた「能登から恩返し」の箱、飲み水ではないことや電気・手入れの弱点、税抜き498万円の参考価格と家庭用の実証、アメリカ・中国・シンガポール・カリブの島国まで、事実だけでまとめました。
 
-  ここに職人の段落（「〈経歴〉、〈名前〉です。この動画では、〜をお話しします。〈チャンネル名〉は、〜」）
+  東京・大田区の町工場で四十五年、旋盤で金属を削ってきた松本健三です。この動画では、WOTAの水循環は本当に「町じゅうに引いた水道管」を過去のものにするのか、そして避難所で動いた災害用の箱と、珠洲や愛媛で試されている家庭用の装置が、どこまで来ていて、何が足りないのかをお話しします。町工場の目で見る 日本の新技術は、日本の会社が生んだ新しい技術を、作る現場の目でまっすぐ伝えるチャンネルです。
 
   {{CHAPTERS}}
 
-  ▼出典
-  ・
+  ▼出典（主なもの。全件は固定コメントにまとめています）
+  ・WOTA「WOTA BOX」製品ページ https://wota.co.jp/wota-box/
+  ・WOTA「WOTA BOX 取扱説明書 1.製品説明」ver.2.4 (2026-04) https://contents.wota.co.jp/hubfs/WOTABOX/manual/WOTABOX_product.pdf
+  ・WOTA「令和8年熊本地震における応急給水・生活用水支援を完了」(2026-12-04) https://wota.co.jp/news-261204/
+  ・気象庁「令和8年熊本地震」 https://www.jma.go.jp/jma/menu/20260728_kumamoto_jishin.html
+  ・国土交通省「令和８年熊本地震における上下水道の対応」 https://www.mlit.go.jp/mizukokudo/sewerage/mizukokudo_sewerage_tk_001115.html
+  ・国土技術政策総合研究所「国総研レポート2026」水道管路の老朽度評価 https://www.nilim.go.jp/lab/bcg/siryou/2026report/ar2026hp018.pdf
+  ・厚生労働省「公衆浴場における衛生等管理要領等の改正について」(2019-09-19) https://www.mhlw.go.jp/content/11130500/001402024.pdf
+  ・国土交通省「スマートアイランド推進カタログ」WOTA掲載ページ (2024-07) https://smartisland.mlit.go.jp/wp-data/wp-content/uploads/2024/07/87-89.pdf
+  ・内閣府「新しい地方経済・生活環境創生交付金 地域防災緊急整備型」概要 https://www.bousai.go.jp/taisaku/hinanjo/pdf/r7_0402_gaiyou.pdf
+  ・WOTA「WOTA Unit」製品ページ https://wota.co.jp/wota-unit/
+  ・国土交通省「令和6年版 国土交通白書」コラム「持続可能な水道インフラ」 https://www.mlit.go.jp/hakusyo/mlit/r05/hakusho/r06/html/n1211c08.html
+  ・国土技術政策総合研究所「住宅向け小規模分散型水循環システムの地域展開実証研究」随意契約の公表 https://www.nilim.go.jp/lab/adg/kekka/2025itaku012.pdf
+  ・国土交通省「令和６年度補正予算 評価委員会の結果について」 https://www.mlit.go.jp/mizukokudo/sewerage/content/001867749.pdf
+  ・前田瑶介「マスタープラン Part2」(2026-10-24) https://wota.co.jp/masterplan-20261024/
+  ・WOTA「Water 2040 Fund」エントリー結果 (2025-10-01) https://wota.co.jp/news-251001/
+  ・Hydraloop「H600」製品ページ（破産申し立ての告知） https://www.hydraloop.com/products/h600/
+  ・カリフォルニア州水資源管理委員会 プレスリリース (2024-10-02) https://waterboards.ca.gov/press_room/press_releases/2024/pr20241002.html
+  ・河南省政府（新華社）「China's 2025 urban recycled water utilization exceeds 22 billion cubic meters」(2026-05-14) https://english.henan.gov.cn/2026/05-14/3354087.html
+  ・MONOist「東レ、シンガポールの大規模下水再生施設向けにRO膜を受注」(2026-09-24) https://monoist.itmedia.co.jp/mn/articles/2609/24/news012.html
+  ・WOTA「Water Regeneration Technology Opens a New Path to Growth for Water-Scarce Caribbean Islands」(2026-11-02) https://wota.co.jp/en/news-20261103/
+  ・特許庁 IP BASE「WOTA株式会社」インタビュー https://ipbase.go.jp/news/img/WOTA.pdf
+  ・QPS研究所「QPS-SAR19号機『ヤマツミ-Ⅱ』が打ち上げられ、初交信に成功しました」(2026-11-14) https://i-qps.net/news/4163/
 
   ▼ご注意
-  ・〈名前〉はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像は会社・機関の公式素材と映像素材サイトの素材が中心で、一部はAIで生成したイメージです。
+  ・松本健三はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。写真の多くはWOTA株式会社の公式サイトの画像で、映像は映像素材サイトの素材です。サムネイルの背景はAIで生成したイメージです。
+  ・WOTA BOX・WOSHの水は、会社自身が「飲用ではない」としています。台数・再生率などの数字は、ことわりのない限り会社の発表です。
+  ・内容は2026年12月6日時点の公開情報にもとづきます。値段・目標・計画の数字は変わることがあります。
 
-  #技術名 #会社名 #分野 #地名 #チャンネル名
-tags: []
+  #WOTA #水循環 #熊本地震 #断水 #町工場の目で見る日本の新技術
+tags:
+  - "WOTA"
+  - "ウォータ"
+  - "WOTA BOX"
+  - "WOSH"
+  - "WOTA Unit"
+  - "水循環"
+  - "水循環システム"
+  - "水再生"
+  - "小規模分散型水循環"
+  - "分散型水道"
+  - "水道管"
+  - "水道管の老朽化"
+  - "断水"
+  - "熊本地震"
+  - "令和8年熊本地震"
+  - "能登半島地震"
+  - "避難所"
+  - "災害用シャワー"
+  - "珠洲市"
+  - "西予市"
+  - "防災"
+  - "日本の技術"
+  - "町工場"
+  - "町工場の目で見る日本の新技術"
 upload:
-  altered_content: true     # 実在の場所等をAIで写実的に描いた回は true
-  notes: ""
+  altered_content: true     # サムネの背景がAI画像（写実的な機械と避難所のテント）。語り手は架空の人物・合成音声。本編の生成画像は0枚。オーナーが最終判断
+  notes: "写真39件はWOTA公式サイトの画像（素材の利用規約・プレスキットは見つからず、PR TIMESの素材は報道目的限定のため不使用。research/footage.md）。公開前にオーナーが利用の可否を確認する"
