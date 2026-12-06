@@ -123,10 +123,32 @@
     "vid-ca2da064.video": "stock",
     "vid-1836dfbe.video": "stock",
     "vid-d0e3062d.video": "stock",
-    "vid-464efdad.video": "stock"
+    "vid-464efdad.video": "stock",
+    "vo-c0cd9c53.audio": "elevenlabs",
+    "vo-0b377ba0.audio": "elevenlabs",
+    "vo-a3616746.audio": "elevenlabs",
+    "vo-ec7d6d77.audio": "elevenlabs",
+    "vo-feb695f6.audio": "elevenlabs",
+    "vo-d9e0c348.audio": "elevenlabs",
+    "vo-feddfc7e.audio": "elevenlabs",
+    "vo-0c354496.audio": "elevenlabs",
+    "vo-68e87044.audio": "elevenlabs",
+    "vo-6465f6a4.audio": "elevenlabs",
+    "thumb-bg.image": "openai"
   },
   "builds": [],
-  "durations": {},
+  "durations": {
+    "vo-c0cd9c53": 118.282449,
+    "vo-0b377ba0": 116.035918,
+    "vo-a3616746": 143.882449,
+    "vo-ec7d6d77": 154.279184,
+    "vo-feb695f6": 160.365714,
+    "vo-d9e0c348": 156.186122,
+    "vo-feddfc7e": 91.559184,
+    "vo-0c354496": 131.160816,
+    "vo-68e87044": 165.799184,
+    "vo-6465f6a4": 45.635918
+  },
   "video_credits": {
     "vid-b8411805": {
       "query": "bathroom shower head",
@@ -723,5 +745,24 @@
       "page_url": "https://www.pexels.com/video/drops-of-liquid-on-a-tray-to-be-use-as-samples-3195394/",
       "user": "Pressmaster"
     }
-  }
+  },
+  "usage": [
+    {
+      "what": "thumb-bg",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 182,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 182
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 5670
+      }
+    }
+  ]
 }
