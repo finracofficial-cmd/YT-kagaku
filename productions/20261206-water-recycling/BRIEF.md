@@ -19,12 +19,12 @@
 - [x] 事実シート（/yt-research）— パートA/B/C＋世界比較 W-F・計算 M-F
 - [x] 台本（/yt-script）— 7,882字・構造30/30・読者レビュー平均11.5→改稿1（research/script-review.md）
 - [x] ファクトチェック（/yt-factcheck）— 約95件・誤り1件（北九州の3L）を訂正・要確認0（research/factcheck.md）
-- [x] 絵コンテ episode.yaml（/yt-storyboard）— 140シーン（実写82・写真39＝WOTA公式・図表19・フラッシュ16・生成画像0）・推定22:17。lint の注意2件（s085・s111 の字数）は許容
+- [x] 絵コンテ episode.yaml（/yt-storyboard）— 140シーン（実写84・写真37＝WOTA公式・図表19・フラッシュ16・生成画像0。レンダリング中に顔の写る3枚を差し替え）・推定22:17。lint の注意2件（s085・s111 の字数）は許容
 - [x] タイトル・サムネ文字・概要欄（/yt-meta）— 1位 型A（★★★）・型E・型B。サムネ「次は水を回す箱／熊本に234台」。概要欄3,196字・タグ24
 - [x] ビデオコンテ（ep.py animatic）— 素材のコンタクトシート全140シーンで確認し、顔・別の場所・重複など10件を差し替え（research/footage.md）。通しの animatic は省略し、本編を区間書き出しで確認する
-- [ ] 音声（ep.py build voice）→ 試聴OK
-- [ ] 画像（ep.py build images）→ コンタクトシートOK
+- [x] 音声（ep.py gen voice）— ElevenLabs 10章・8,078字・約21分23秒（プランの枠内）
+- [x] 画像 — 本編の生成画像は0枚（写真は WOTA 公式・実写は無料素材）
 - [ ] 本編レンダリング（ep.py build final）
-- [ ] サムネイル（ep.py thumbnail）
+- [x] サムネイル（ep.py gen thumb → thumbnail）— OpenAI 背景1枚。「次は水を回す箱／熊本に234台」
 - [ ] 概要欄確定（ep.py youtube）
 - [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
