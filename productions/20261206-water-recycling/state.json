@@ -134,9 +134,30 @@
     "vo-0c354496.audio": "elevenlabs",
     "vo-68e87044.audio": "elevenlabs",
     "vo-6465f6a4.audio": "elevenlabs",
-    "thumb-bg.image": "openai"
+    "thumb-bg.image": "openai",
+    "vid-77a69482.video": "stock",
+    "vid-591cf477.video": "stock"
   },
-  "builds": [],
+  "builds": [
+    {
+      "id": "bld_20261206T062913028Z_0AEDABEA6D",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-06T06:29:15",
+      "status": "submitted",
+      "run": "productions/20261206-water-recycling/runs/preview.svrun",
+      "placeholder_voice": false
+    },
+    {
+      "id": "bld_20261206T063144755Z_C42D93DB66",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-06T06:31:46",
+      "status": "submitted",
+      "run": "productions/20261206-water-recycling/runs/preview.svrun",
+      "placeholder_voice": false
+    }
+  ],
   "durations": {
     "vo-c0cd9c53": 118.282449,
     "vo-0b377ba0": 116.035918,
@@ -744,6 +765,20 @@
       "stock_id": 3195394,
       "page_url": "https://www.pexels.com/video/drops-of-liquid-on-a-tray-to-be-use-as-samples-3195394/",
       "user": "Pressmaster"
+    },
+    "vid-77a69482": {
+      "query": "filling water container from tap",
+      "provider": "pexels",
+      "stock_id": 26776427,
+      "page_url": "https://www.pexels.com/video/clean-water-in-jerry-can-in-tanzania-26776427/",
+      "user": "Thirty Story"
+    },
+    "vid-591cf477": {
+      "query": "empty hospital corridor",
+      "provider": "pexels",
+      "stock_id": 9574129,
+      "page_url": "https://www.pexels.com/video/view-of-a-empty-hallway-9574129/",
+      "user": "Tima Miroshnichenko"
     }
   },
   "usage": [
@@ -764,5 +799,10 @@
         "total_tokens": 5670
       }
     }
-  ]
+  ],
+  "placeholder_voice": false,
+  "parts": {
+    "2b3a477b": "bld_20261206T062913028Z_0AEDABEA6D",
+    "2dbcaa5e": "bld_20261206T063144755Z_C42D93DB66"
+  }
 }

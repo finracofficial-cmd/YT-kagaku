@@ -343,9 +343,11 @@ chapters:
       prompt: Water dripping slowly from a metal faucet, close-up.
   - text: ただし、何もないところから水が湧くわけではありません。最初に入れる水と、減った分を足す水には、水道水か、それに近いきれいな水が要ります。
     visual:
-      type: photo
-      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/12/10-1024x683.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
-      label: 貯水タンクと中間タンク（熊本・会社の写真）
+      type: video
+      stock: filling water container from tap
+      provider: pexels
+      pick: 0
+      prompt: Water filling a yellow plastic jerry can from a tap.
   - text: この会社が技術の要だと言うのは、膜そのものよりも、水の様子を見張って運転を決める仕組みです。
     visual:
       type: video
@@ -486,10 +488,7 @@ chapters:
       headline: {text: 協定から20日後に地震, style: band, sub: 熊本県と協定 2026年7月8日}
       prompt: Close-up of a handshake.
   - text: 7月30日、県から正式な要請を受け、その日のうちに、[[宇城市|うきし]]の避難所でシャワーを始めました。
-    visual:
-      type: photo
-      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/11/05kumamoto-1.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
-      label: 熊本県内（会社の写真）
+    visual: {type: photo, reuse: s001, motion: push-in, label: 熊本県内の避難所（会社の写真）}
   - text: 翌31日に最初に届いたのは、徳島県の6つの自治体が持っていた8台です。
     visual:
       type: photo
@@ -620,9 +619,11 @@ chapters:
       prompt: A person computing with a calculator, close-up.
   - text: けれど、医療や福祉の施設の分は、費用の決まりが制度になく、公費での支援には至らなかったと、会社は説明しています。
     visual:
-      type: photo
-      source: {url: 'https://wota.co.jp/wp-content/uploads/2026/12/3-2-1024x683.jpg', owner: WOTA株式会社, basis: 公式サイトの画像（WOTA株式会社）, credit: 写真：WOTA株式会社}
-      label: 手洗い台（熊本・会社の写真）
+      type: video
+      stock: empty hospital corridor
+      provider: pexels
+      pick: 0
+      prompt: An empty, clean white hospital corridor.
   - text: 8月24日の時点で、置かれていた225台のうち、全国の自治体から借りた機材は56台。
     visual:
       type: bars
