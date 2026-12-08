@@ -220,6 +220,15 @@
       "run": "productions/20261205-superconducting-maglev/runs/preview.svrun",
       "placeholder_voice": false,
       "finished": "2026-12-05T10:25:38.530Z"
+    },
+    {
+      "id": "bld_20261208T095524423Z_7A5766C1B0",
+      "stage": "short",
+      "paid_requests": 0,
+      "submitted": "2026-12-08T09:55:33",
+      "status": "submitted",
+      "run": "productions/20261205-superconducting-maglev/runs/preview.svrun",
+      "placeholder_voice": false
     }
   ],
   "durations": {
@@ -977,5 +986,8 @@
     }
   },
   "final_raw": "productions/20261205-superconducting-maglev/build/final-parts.mkv",
-  "final_video": "productions/20261205-superconducting-maglev/output/20261205-superconducting-maglev.mp4"
+  "final_video": "productions/20261205-superconducting-maglev/output/20261205-superconducting-maglev.mp4",
+  "shorts": {
+    "872506b4": "bld_20261208T095524423Z_7A5766C1B0"
+  }
 }
