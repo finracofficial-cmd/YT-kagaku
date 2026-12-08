@@ -197,6 +197,15 @@
       "run": "productions/20261206-water-recycling/runs/preview.svrun",
       "placeholder_voice": false,
       "finished": "2026-12-06T08:59:22.553Z"
+    },
+    {
+      "id": "bld_20261208T094907853Z_B6FE513F97",
+      "stage": "short",
+      "paid_requests": 0,
+      "submitted": "2026-12-08T09:49:31",
+      "status": "submitted",
+      "run": "productions/20261206-water-recycling/runs/preview.svrun",
+      "placeholder_voice": false
     }
   ],
   "durations": {
@@ -869,5 +878,8 @@
     }
   },
   "final_raw": "productions/20261206-water-recycling/build/final-parts.mkv",
-  "final_video": "productions/20261206-water-recycling/output/20261206-water-recycling.mp4"
+  "final_video": "productions/20261206-water-recycling/output/20261206-water-recycling.mp4",
+  "shorts": {
+    "07b07be9": "bld_20261208T094907853Z_B6FE513F97"
+  }
 }

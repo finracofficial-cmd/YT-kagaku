@@ -62,9 +62,19 @@ argument-hint: "<slug> [animatic|voice|images|videos|final|thumb|all]"
 ## 5. サムネイル・概要欄
 
 1. `python3 tools/ep.py thumbnail $0 --yes`（背景画像 1枚・OpenAI 高品質。承認後）→ `youtube/thumbnail.png` を見て確認。
-   文字が読みにくければ meta.yaml の line1/line2 を短くして再実行（背景は再利用）。
+   既定は「〇〇が消える!?」型（meta.yaml の thumbnail に style: kieru・top/main/bottom/badge）。`thumbnail_alt` の別案
+   （thumbnail-b.png・thumbnail-tsugi.png）も同じ背景で作られる（YouTube の「テストと比較」用・追加料金なし）。
+   文字が読みにくければ meta.yaml の文字を短くして再実行（背景は再利用）。
 2. `python3 tools/ep.py youtube $0` → title.txt / description.txt / tags.txt / transcript.txt。
    Pexels の素材を使った回は、クレジットは不要だが `state.json` の video_credits に出典が残っている。
+
+## 6. ショート（本編の入口・無料）
+
+本編を書き出したら、`youtube/shorts.yaml` に2本書く（書き方は既存の回の shorts.yaml）：
+- `hook`：冒頭のフック（字幕番号 1〜「なぜ〜のか」まで、約60秒以内）。帯はサムネと同じ「〇〇が／消える!?／数字」。
+- `world`：「では世界は」の中で、中国・アメリカなどとの対比が1つの話で完結する40〜60秒。
+`python3 tools/ep.py shorts $0`（1本あたり区間の書き出しに約8分。素材は再利用で有料0）→ `output/shorts/<slug>-<id>.mp4`・
+`youtube/shorts.md`（投稿用のタイトルと説明）。コマを数枚切り出して、帯・字幕・最後の「続きは本編で」を確認する。
 
 ## HypiHub を使う場合（config の provider: hypihub）
 

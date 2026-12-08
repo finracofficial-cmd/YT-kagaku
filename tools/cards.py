@@ -10,6 +10,7 @@ episode.yaml の visual を 1920x1080 の HTML にし、tools/capture-cards.mjs 
 from __future__ import annotations
 
 import html
+import re
 import json
 import os
 from functools import lru_cache
@@ -571,3 +572,132 @@ body{background:#000 url('%s') center/cover no-repeat}
     inner = (line(line1, "l1", "linear-gradient(180deg,#fff7a8 0%,#ffd400 45%,#ff9500 100%)")
              + line(line2, "l2", "linear-gradient(180deg,#e9ffff 0%,#3fe0ff 45%,#0a8cff 100%)"))
     return _doc("", inner, dict(ctx, channel=""), css)
+
+
+# ---------------------------------------------------------------- 「〇〇が消える!?」型（オーナーの公開版サムネで伸びた型）
+
+GRAD_YELLOW = "linear-gradient(180deg,#fff7a8 0%,#ffd400 45%,#ff9500 100%)"
+GRAD_CYAN = "linear-gradient(180deg,#ffffff 0%,#8ff3ff 40%,#19b6ff 100%)"
+GRAD_WHITE = "linear-gradient(180deg,#ffffff 0%,#ffffff 60%,#dfe8f5 100%)"
+
+_STACK_CSS = """
+.ln{position:relative;font-family:'Dela Gothic One',sans-serif;line-height:1.08;letter-spacing:.01em;white-space:nowrap}
+.ln span{display:block}
+.ln .s1{color:#000;-webkit-text-stroke:var(--k1) #000;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.ln .s2{position:absolute;inset:0;color:transparent;-webkit-text-stroke:var(--k2) var(--rim)}
+.ln .f{position:absolute;inset:0;color:transparent;-webkit-background-clip:text;background-clip:text}
+"""
+
+
+def _fit_dela(text, width_px: int, max_px: int, min_px: int) -> int:
+    """Dela Gothic One で1行に収まる大きさ。英数字も幅が広い（全角の約0.8）ので、_fit_px より控えめに見積もる。"""
+    em = sum(0.8 if ord(c) < 0x2000 else 1.0 for c in str(text or "")) or 1
+    return max(min_px, min(max_px, int(width_px / (em + 0.25))))
+
+
+def _stack_line(text, px, grad, rim="#000", k1=None, k2=0, extra=""):
+    """太い黒フチ（＋色のフチ）とグラデーションの塗りを重ねた1行。"""
+    k1 = k1 or max(10, int(px * 0.16))
+    return (f'<div class="ln" style="font-size:{px}px;--k1:{k1}px;--k2:{k2}px;--rim:{rim};{extra}">'
+            f'<span class="s1">{esc(text)}</span><span class="s2">{esc(text)}</span>'
+            f'<span class="f" style="background-image:{grad}">{esc(text)}</span></div>')
+
+
+def thumbnail_kieru_html(bg_rel: str, th: dict, ctx: dict) -> str:
+    """オーナーの公開版の型：左上に主語（白）、大きく「消える!?」（黄・赤フチ）、下に帯（場所/数字・水色）、右上に赤い札。
+    th: {top, main, bottom, badge}"""
+    ctx = dict(ctx, size=(1280, 720))
+    top, main, bottom, badge = (th.get(k) or "" for k in ("top", "main", "bottom", "badge"))
+    css = _STACK_CSS + """
+body{background:#000 url('%s') center/cover no-repeat}
+.frame{padding:0}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42) 0%%,rgba(0,0,0,.12) 48%%,transparent 70%%)}
+.tl{position:absolute;left:34px;top:26px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.bot{position:absolute;left:0;right:0;bottom:0;height:150px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(4,24,64,.0) 0%%,rgba(4,24,64,.82) 28%%,rgba(4,24,64,.92) 100%%)}
+.badge{position:absolute;right:26px;top:24px;transform:rotate(-4deg);background:#e60012;color:#fff;
+  font-family:'Dela Gothic One',sans-serif;padding:10px 26px 14px;border:5px solid #fff;border-radius:10px;
+  box-shadow:0 8px 14px rgba(0,0,0,.45);white-space:nowrap}
+""" % bg_rel
+    parts = ['<div class="shade"></div><div class="tl">']
+    if top:
+        parts.append(_stack_line(top, _fit_dela(top, 700 if badge else 1080, 112, 60), GRAD_WHITE))
+    if main:
+        parts.append(_stack_line(main, _fit_dela(main, 1000, 236, 110), GRAD_YELLOW, rim="#d4001a",
+                                 k1=44, k2=18, extra="margin-top:-6px"))
+    parts.append("</div>")
+    if bottom:
+        parts.append(f'<div class="bot">{_stack_line(bottom, _fit_dela(bottom, 1180, 104, 52), GRAD_CYAN, rim="#0b2a66", k1=20, k2=8)}</div>')
+    if badge:
+        parts.append(f'<div class="badge" style="font-size:{_fit_dela(badge, 400, 60, 36)}px">{esc(badge)}</div>')
+    return _doc("", "".join(parts), dict(ctx, channel=""), css)
+
+
+# ---------------------------------------------------------------- ショート（縦 1080×1920）
+
+SHORT_SIZE = (1080, 1920)
+SHORT_VIDEO_Y = 660          # 横長の本編（1080×608）を置く位置
+SHORT_CAPTION_Y = 1300       # 字幕の上端。右側の「高評価・コメント」ボタンを避けて少し左寄せ
+
+
+def short_band_html(band: list, ctx: dict) -> str:
+    """上の帯（3行：主語 白 / 主役 黄 / 場所・数字 水色）と、本編の枠の金の線。背景は透明。"""
+    ctx = dict(ctx, size=SHORT_SIZE)
+    band = (list(band) + ["", "", ""])[:3]
+    vy, vh = SHORT_VIDEO_Y, 608
+    css = _STACK_CSS + f"""
+.frame{{padding:0}}
+.shade{{position:absolute;left:0;right:0;top:0;height:{vy}px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.25) 85%,transparent)}}
+.band{{position:absolute;left:0;right:0;top:150px;height:{vy - 170}px;display:flex;flex-direction:column;align-items:center;justify-content:center}}
+.rule{{position:absolute;left:0;right:0;height:6px;background:{THEME['gold']}}}
+"""
+    rows = []
+    if band[0]:
+        rows.append(_stack_line(band[0], _fit_dela(band[0], 980, 104, 56), GRAD_WHITE))
+    if band[1]:
+        rows.append(_stack_line(band[1], _fit_dela(band[1], 1000, 200, 90), GRAD_YELLOW, rim="#d4001a", k1=38, k2=15))
+    if band[2]:
+        rows.append(_stack_line(band[2], _fit_dela(band[2], 980, 88, 46), GRAD_CYAN, rim="#0b2a66", k1=18, k2=7))
+    inner = (f'<div class="shade"></div><div class="band">{"".join(rows)}</div>'
+             f'<div class="rule" style="top:{vy - 6}px"></div><div class="rule" style="top:{vy + vh}px"></div>')
+    return _doc("", inner, ctx, css, transparent=True)
+
+
+_NUM_RE = re.compile(r"(約?[0-9０-９][0-9０-９,，.．]*(?:万|億|兆)?(?:パーセント|%|キロ|トン|メートル|センチ|リットル|立方メートル|倍|台|人|年|か月|日|時間|分|秒|円|ドル|ユーロ|件|か所|号機)?)")
+
+
+def short_caption_html(text: str, ctx: dict) -> str:
+    """字幕1枚（白・太い黒フチ、数字は黄色）。背景は透明。"""
+    ctx = dict(ctx, size=SHORT_SIZE)
+    t = esc(text)
+    t = _NUM_RE.sub(lambda m: f'<b class="n">{m.group(1)}</b>', t)
+    css = f"""
+.frame{{padding:0}}
+.cap{{position:absolute;left:80px;width:860px;top:{SHORT_CAPTION_Y}px;text-align:center;font-weight:900;font-size:66px;
+  line-height:1.34;letter-spacing:.02em;text-wrap:balance;line-break:strict;word-break:auto-phrase}}
+.cap .k{{color:#000;-webkit-text-stroke:16px #000;filter:drop-shadow(0 5px 4px rgba(0,0,0,.6))}}
+.cap .w{{position:absolute;inset:0;color:#fff}}
+.cap .w .n{{color:#ffd400}}
+.cap b{{font-weight:900}}
+"""
+    plain = esc(text)
+    inner = f'<div class="cap"><div class="k">{plain}</div><div class="w">{t}</div></div>'
+    return _doc("", inner, ctx, css, transparent=True)
+
+
+def short_end_html(question: str, ctx: dict) -> str:
+    """最後の1〜2秒に出す「続きは本編で」。背景は透明（字幕の位置に重ねる）。"""
+    ctx = dict(ctx, size=SHORT_SIZE)
+    css = _STACK_CSS + f"""
+.frame{{padding:0}}
+.dim{{position:absolute;left:0;right:0;top:{SHORT_CAPTION_Y - 40}px;height:420px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 20%,rgba(0,0,0,.55) 80%,transparent)}}
+.end{{position:absolute;left:60px;width:900px;top:{SHORT_CAPTION_Y - 10}px;display:flex;flex-direction:column;align-items:center;gap:14px}}
+.sub{{font-weight:900;font-size:50px;color:#fff;-webkit-text-stroke:0;text-shadow:0 0 10px #000,0 4px 6px #000}}
+"""
+    rows = []
+    if question:
+        rows.append(_stack_line(question, _fit_dela(question, 880, 92, 52), GRAD_WHITE))
+    rows.append(_stack_line("続きは本編で", 104, GRAD_YELLOW, rim="#d4001a", k1=26, k2=10))
+    rows.append('<div class="sub">▼ 下の動画リンクから</div>')
+    inner = f'<div class="dim"></div><div class="end">{"".join(rows)}</div>'
+    return _doc("", inner, ctx, css, transparent=True)

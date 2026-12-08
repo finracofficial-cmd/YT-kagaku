@@ -22,6 +22,7 @@
     python3 tools/ep.py contact <slug>               生成画像のコンタクトシート（review/contact-*.jpg）
     python3 tools/ep.py thumbnail <slug>             サムネイル（youtube/thumbnail.png）を合成
     python3 tools/ep.py youtube <slug>               概要欄（チャプター入り）・タグ・字幕用テキストを書き出す
+    python3 tools/ep.py shorts <slug> [--only ID]    youtube/shorts.yaml の区間から縦のショート（output/shorts/）と投稿文
     python3 tools/ep.py qa <slug>                    完成動画の検査（尺・音量・黒画面・コマ一覧）
     python3 tools/ep.py render <slug> [--minutes 4]   本編を章の切れ目で区切って書き出し→つなぐ→字幕・音量（止まっても続きから）
     python3 tools/ep.py subs <slug> [--burn]         字幕（ASS・SRT）を作る。--burn で書き出し済みの本編に焼き込み直す（再レンダリング不要）
@@ -1865,11 +1866,23 @@ def compose_thumbnail(slug: str):
     tdir = d / "build" / "thumb"
     tdir.mkdir(parents=True, exist_ok=True)
     ctx = {"node_modules_rel": cards.node_modules_rel(str(tdir), str(ROOT)), "channel": ""}
-    html_text = cards.thumbnail_html(rel(bg, tdir), th.get("line1", ""), th.get("line2", ""), ctx)
-    (tdir / "thumbnail.html").write_text(html_text, encoding="utf-8")
+    for old in tdir.glob("thumbnail*.html"):
+        old.unlink()
+
+    def page(t):
+        if t.get("style") == "kieru":           # 「〇〇が消える!?」型（オーナーの公開版で伸びた型）
+            return cards.thumbnail_kieru_html(rel(bg, tdir), t, ctx)
+        return cards.thumbnail_html(rel(bg, tdir), t.get("line1", ""), t.get("line2", ""), ctx)
+
+    pages = {"thumbnail": th}
+    for alt in meta.get("thumbnail_alt") or []:      # YouTube の「テストと比較」用の別案（背景は同じ・無料）
+        pages[f"thumbnail-{alt.get('name', len(pages))}"] = alt
+    for name, t in pages.items():
+        (tdir / f"{name}.html").write_text(page(t), encoding="utf-8")
     run(HYPIT + ["capture", "run", "tools/capture-cards.mjs", "--", rel(tdir, ROOT), "--force"])
-    shutil.copy(tdir / "thumbnail.png", d / "youtube" / "thumbnail.png")
-    print(f"サムネイル: {rel(d / 'youtube/thumbnail.png', ROOT)}")
+    for name in pages:
+        shutil.copy(tdir / f"{name}.png", d / "youtube" / f"{name}.png")
+        print(f"サムネイル: {rel(d / f'youtube/{name}.png', ROOT)}")
 
 
 def cmd_thumbnail(args):
@@ -2068,6 +2081,193 @@ def cmd_qa(args):
     report.append(f"コマ一覧（{every}秒ごと）: {rel(grid, ROOT)}")
     (rdir / "qa.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(report))
+
+
+SHORTS_TAIL = 1.6        # 最後に止め絵で「続きは本編で」を出す秒数
+
+
+def caption_cues(slug: str) -> list:
+    """youtube/captions.srt の字幕（番号, 開始秒, 終了秒, 文）。"""
+    f = ep_dir(slug) / "youtube" / "captions.srt"
+    if not f.exists():
+        raise EpError(f"{rel(f, ROOT)} がありません（本編を書き出すと作られます。ep.py subs {slug} でも作れます）")
+
+    def sec(x):
+        h, m, r = x.strip().split(":")
+        s, ms = r.split(",")
+        return int(h) * 3600 + int(m) * 60 + int(s) + int(ms) / 1000
+    out = []
+    for blk in f.read_text(encoding="utf-8").strip().split("\n\n"):
+        ln = blk.split("\n")
+        a, b = ln[1].split(" --> ")
+        out.append([int(ln[0]), sec(a), sec(b), "".join(ln[2:])])
+    return out
+
+
+def mend_split_words(cues: list) -> list:
+    """「約98パーセ／ント」「10セン／チ」のように字幕の切れ目で割れたカタカナ語を、表示用につなぎ直す。"""
+    kata = re.compile(r"^[゠-ヿー]+")
+    out = [list(c) for c in cues]
+    for i in range(len(out) - 1):
+        a, b = out[i][3], out[i + 1][3]
+        if a and re.match(r"[゠-ヿー]", a[-1]):
+            m = kata.match(b)
+            if m and len(m.group(0)) < len(b):
+                out[i][3], out[i + 1][3] = a + m.group(0), b[len(m.group(0)):]
+    return out
+
+
+def _plain(s: str) -> str:
+    s = re.sub(r"\[\[([^|\]]+)\|[^\]]*\]\]", r"\1", s or "")
+    return re.sub(r"[\s、。，．・「」『』（）()！？!?…“”\"'-]", "", s)
+
+
+def short_credits(slug: str, text: str) -> list:
+    """ショートの区間に入るシーンの素材クレジット（CC BY など表記が要るもの）と地図データ。"""
+    cfg = load_config()
+    ep = Episode(slug, cfg)
+    r = _plain(text)
+    ids = set()
+    for sc in ep.scenes:
+        t = _plain(sc["text"])
+        if t and (t[:10] in r or (len(t) >= 8 and t[-8:] in r)):
+            ids.add(sc["id"])
+    credits = []
+    for src in (ep.sources or {}).values():
+        if ids & set(src.get("scenes") or []) and src.get("credit") and src["credit"] not in credits:
+            credits.append(src["credit"])
+    if any((sc.get("visual") or {}).get("type") == "map" for sc in ep.scenes if sc["id"] in ids):
+        credits.append(cards.MAP_CREDIT)
+    return credits
+
+
+def short_raw(slug: str, sid: str, a: float, b: float) -> Path:
+    """本編の a〜b 秒を、字幕なしの横長（1920×1080）で書き出す（Hypit の区間書き出し。素材は再利用で有料0の想定）。"""
+    d = ep_dir(slug)
+    sdir = d / "build" / "shorts"
+    sdir.mkdir(parents=True, exist_ok=True)
+    rng = (a, b)
+    comp = compile_episode(slug, "preview", preview=rng)
+    body = re.sub(r'\n  <html:Video id="preview"[^\n]*', "", comp["author"].read_text(encoding="utf-8"))
+    key = h8(body, round(a, 3), round(b, 3), "short")
+    out = sdir / f"{sid}-{key}.mp4"
+    if out.exists():
+        return out
+    state = load_state(slug)
+    bid = (state.get("shorts") or {}).get(key)
+    if bid:
+        info, _ = hypit_json(["inspect", bid], check=False)
+        if not info or ((info or {}).get("build") or {}).get("outcome") in ("failed", "cancelled"):
+            bid = None
+    if not bid:
+        comp = compile_episode(slug, "preview", preview=rng, keep=rng)
+        bid = submit(slug, comp, "short", yes=False)
+        state = load_state(slug)
+        state.setdefault("shorts", {})[key] = bid
+        save_state(slug, state)
+    print(f"ショート {sid}: Build {bid} を待っています…")
+    run(HYPIT + ["status", bid, "--watch"], check=False)
+    rec = record_build(slug, bid)
+    if rec.get("outcome") != "complete":
+        raise EpError(f"ショート {sid} の Build が {rec.get('outcome')} で終わりました（npm exec --no -- hypit logs {bid} --lines 80）")
+    tmp = out.with_suffix(".tmp.mp4")
+    run(HYPIT + ["get", bid, "--output", "preview.video", "--to", rel(tmp, ROOT)])
+    tmp.rename(out)
+    return out
+
+
+def compose_short(slug: str, sp: dict, cues: list, raw: Path, a: float) -> Path:
+    """縦 1080×1920：ぼかした本編を背景に、上に3行の帯、中央に本編、下に大きな字幕、最後に「続きは本編で」。"""
+    d = ep_dir(slug)
+    sid = sp["id"]
+    tdir = d / "build" / "shorts" / sid
+    if tdir.exists():
+        shutil.rmtree(tdir)
+    tdir.mkdir(parents=True)
+    ctx = {"node_modules_rel": cards.node_modules_rel(str(tdir), str(ROOT)), "channel": ""}
+    (tdir / "band.html").write_text(cards.short_band_html(sp.get("band") or [], ctx), encoding="utf-8")
+    (tdir / "end.html").write_text(cards.short_end_html(sp.get("end", ""), ctx), encoding="utf-8")
+    for i, c in enumerate(cues, 1):
+        (tdir / f"c{i:03d}.html").write_text(cards.short_caption_html(c[3], ctx), encoding="utf-8")
+    run(HYPIT + ["capture", "run", "tools/capture-cards.mjs", "--", rel(tdir, ROOT), "--force"])
+    run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=black@0.0:s=1080x1920,format=rgba",
+         "-frames:v", "1", str(tdir / "blank.png")])
+    dur = probe_duration(raw)
+    lines, t = ["ffconcat version 1.0"], 0.0
+    for i, c in enumerate(cues, 1):
+        s, e = c[1] - a, c[2] - a
+        if s - t > 0.02:
+            lines += ["file 'blank.png'", f"duration {s - t:.3f}"]
+            t = s
+        nxt = cues[i][1] - a if i < len(cues) else e
+        e2 = nxt if 0 <= nxt - e < 0.35 else e          # 次の字幕までの短い隙間は詰める（ちらつかないように）
+        lines += [f"file 'c{i:03d}.png'", f"duration {max(e2 - t, 0.05):.3f}"]
+        t = e2
+    total = dur + SHORTS_TAIL
+    lines += ["file 'blank.png'", f"duration {max(total - t, 0.1):.3f}", "file 'blank.png'"]
+    (tdir / "caps.ffconcat").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    vy = cards.SHORT_VIDEO_Y
+    te = max(dur - 0.15, 0)
+    fc = (f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration={SHORTS_TAIL},split[a][b];"
+          f"[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.22:saturation=0.85[bg];"
+          f"[b]scale=1080:608:flags=lanczos[v];[bg][v]overlay=0:{vy}[m1];"
+          f"[1:v]format=rgba[band];[m1][band]overlay=0:0[m2];"
+          f"[2:v]fps=30,format=rgba[cp];[m2][cp]overlay=0:0:eof_action=pass[m3];"
+          f"[3:v]format=rgba[end];[m3][end]overlay=0:0:enable='gte(t,{te:.3f})'[vout];"
+          f"[0:a]afade=t=in:d=0.08,afade=t=out:st={max(dur - 0.45, 0):.3f}:d=0.45,apad=pad_dur={SHORTS_TAIL},"
+          f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aout]")
+    out = d / "output" / "shorts" / f"{slug}-{sid}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(raw),
+         "-loop", "1", "-framerate", "30", "-i", str(tdir / "band.png"),
+         "-f", "concat", "-safe", "0", "-i", str(tdir / "caps.ffconcat"),
+         "-loop", "1", "-framerate", "30", "-i", str(tdir / "end.png"),
+         "-filter_complex", fc, "-map", "[vout]", "-map", "[aout]", "-t", f"{total:.3f}", "-r", "30",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)])
+    return out
+
+
+def cmd_shorts(args):
+    """youtube/shorts.yaml のショート（本編の字幕番号の区間）を、縦 1080×1920 の動画にする。
+    書き出し: output/shorts/<slug>-<id>.mp4、投稿用の文: youtube/shorts.md"""
+    slug = args.slug
+    d = ep_dir(slug)
+    spec_f = d / "youtube" / "shorts.yaml"
+    spec = yaml.safe_load(spec_f.read_text(encoding="utf-8")) or {}
+    allc = mend_split_words(caption_cues(slug))
+    byn = {c[0]: c for c in allc}
+    meta = load_meta(slug)
+    desc_full = (d / "youtube" / "description.txt").read_text(encoding="utf-8") if (d / "youtube/description.txt").exists() else ""
+    music = re.search(r"▼音楽\n(.+?)(?:\n\n|\Z)", desc_full, re.S)
+    md = [f"# ショート（{meta.get('title', slug)}）", "",
+          "縦 1080×1920。アップロード後、各ショートの「関連動画」に本編を設定する（本編を公開してから）。", ""]
+    for sp in spec.get("shorts") or []:
+        if args.only and sp["id"] != args.only:
+            continue
+        n0, n1 = sp["cues"]
+        cues = [byn[n] for n in range(n0, n1 + 1)]
+        a = max(cues[0][1] - 0.05, 0.0)
+        b = cues[-1][2] + 0.3
+        raw = short_raw(slug, sp["id"], a, b)
+        out = compose_short(slug, sp, cues, raw, a)
+        secs = probe_duration(out)
+        print(f"ショート {sp['id']}: {rel(out, ROOT)}（{secs:.1f}秒）" + ("  ※60秒を超えています" if secs > 60.5 else ""))
+        text = "".join(c[3] for c in cues)
+        credits = short_credits(slug, text)
+        body = [sp.get("description", "").strip(), "",
+                "▶ 本編（約22分）は、画面下の動画リンク（関連動画）から。",
+                "", "※語り手は架空の人物で、音声は合成音声です。数字や発言の出典は本編の概要欄にまとめています。"]
+        if credits:
+            body += ["", "▼映像・写真提供"] + [f"・{c}" for c in credits]
+        if music:
+            body += ["", "▼音楽", music.group(1).strip()]
+        body += ["", " ".join(sp.get("hashtags") or ["#Shorts", "#日本の新技術"])]
+        md += [f"## {sp['id']}（{secs:.0f}秒）`output/shorts/{slug}-{sp['id']}.mp4`", "",
+               f"**タイトル**：{sp.get('title', '')}", "", "**説明**：", "", "```", "\n".join(body).strip(), "```", ""]
+    if not args.only:
+        (d / "youtube" / "shorts.md").write_text("\n".join(md), encoding="utf-8")
+        print(f"投稿用の文: {rel(d / 'youtube/shorts.md', ROOT)}")
 
 
 def cmd_status(args):
@@ -2774,6 +2974,7 @@ def main():
     p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)
     p = sub.add_parser("thumbnail"); p.add_argument("slug"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_thumbnail)
     p = sub.add_parser("youtube"); p.add_argument("slug"); p.set_defaults(f=cmd_youtube)
+    p = sub.add_parser("shorts"); p.add_argument("slug"); p.add_argument("--only"); p.set_defaults(f=cmd_shorts)
     p = sub.add_parser("qa"); p.add_argument("slug"); p.add_argument("--video"); p.set_defaults(f=cmd_qa)
     p = sub.add_parser("render"); p.add_argument("slug"); p.add_argument("--minutes", type=float, default=4.0)
     p.set_defaults(f=cmd_render)

@@ -15,9 +15,17 @@ title_candidates:           # A/Bテスト候補
   - "WOTA の水循環は「町じゅうに引いた水道管」を過去のものにするのか…熊本の避難所で234台、使った水を約98%回す箱"
 intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
 thumbnail:
+  style: kieru                   # 「〇〇が消える!?」型（オーナーの公開版で EP1・EP2 が伸びた型。channel/topics/performance.md）
+  top: "水道管が"
+  main: "消える!?"               # 本編の答えは「山あいや島では管を引き直さない選択肢が現実になるかもしれない」。タイトルも「かもしれない」
+  bottom: "100Lで約100人がシャワー"   # 会社の発表（本編で「会社によれば」）
+  badge: "熊本に234台"           # WOTA BOX 156台＋WOSH 78台（会社の最終報告）
   line1: 次は水を回す箱          # 黄色の行（7字）
   line2: 熊本に234台             # 水色の行（数字は半角で、見た目は6字ほど）。WOTA BOX 156台＋WOSH 78台（会社の最終報告）
   prompt: "Vivid cinematic key visual for a Japanese technology news thumbnail, 16:9, bright daylight with a clear blue sky. On the left, a large Japanese national flag waving. In the center, a compact waist-high white and light-blue water recycling machine, a plain box-shaped unit with a few hoses, a generic original design with no markings, huge and glowing with a soft white rim light, with a glowing loop of crystal-clear water arcing out of it and flowing back into it, sparkling water droplets in the air. Behind it, a light-blue shower tent of a disaster evacuation shelter. In the background on the right, green mountains and a small Japanese town under a clear sky. High contrast, saturated colors, sharp focus, the lower 40% of the frame is simpler for text. No text, no letters, no logos, no faces, no people."
+thumbnail_alt:                   # YouTube Studio の「テストと比較」用（背景は同じ・無料）
+  - {name: b, style: kieru, top: "断水の避難所に", main: "水を回す箱", bottom: "100Lで約100人がシャワー", badge: "熊本に234台"}
+  - {name: tsugi, line1: "次は水を回す箱", line2: "熊本に234台"}   # 前の型（「次は〇〇」2行）
 description: |
   2026年7月30日、令和8年熊本地震で断水した熊本県宇城市の避難所に、水道につながないシャワーが立ちました。東京のWOTA株式会社の「WOTA BOX」は、会社によれば、使った水の約98%をその場で再生し、100リットルの水で約100人がシャワーを浴びられます。会社のまとめでは、101日間で熊本の91か所に、手洗い台と合わせてのべ234台が置かれました。一方、日本の水道管は約75万キロあり、今のペースで全部を新しくするには単純計算で約164年かかります。箱の中の水処理の仕組み、熊本の倉庫に届いた「能登から恩返し」の箱、飲み水ではないことや電気・手入れの弱点、税抜き498万円の参考価格と家庭用の実証、アメリカ・中国・シンガポール・カリブの島国まで、事実だけでまとめました。
 

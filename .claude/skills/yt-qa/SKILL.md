@@ -35,7 +35,12 @@ argument-hint: "<slug>"
   - 子ども向けではない / カテゴリ: 科学と技術 / 言語: 日本語
   - 字幕：youtube/transcript.txt を「文字起こしの自動同期」で追加
   - 終了画面：次回作または関連動画、チャンネル登録
-- [ ] 公開後、channel/topics/history.md に追記する
+  - サムネ：「テストと比較」に thumbnail.png・thumbnail-b.png・thumbnail-tsugi.png の3枚
+  - 再生リスト「町工場の目で見る 日本の新技術」に追加
+  - 公開時刻：アナリティクスの「視聴者」→「視聴者が YouTube にアクセスしている時間帯」の山の1〜2時間前
+- [ ] ショート2本（output/shorts/・youtube/shorts.md）：本編の前後の日に1本ずつ公開し、それぞれ「関連動画」に本編を設定
+- [ ] 公開後、channel/topics/history.md に追記し、5日後の数字（インプレッション・クリック率・平均視聴時間・視聴回数）を
+      channel/topics/performance.md に書く
 ```
 
 機械チェックで見つけた問題は、直せるものは直して（episode.yaml → `ep.py build $0 final` → `wait`）再チェックする。

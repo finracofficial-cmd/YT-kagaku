@@ -13,10 +13,19 @@ title_candidates:           # A/Bテスト候補
   # 台本を書いたときの仮タイトル
   - "超電導リニアは「東京・名古屋1時間半」を過去のものにするのか…技術は完成、11兆円の線路はどこまで来たか"
 intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
+title_repackage: "日本の新技術が「東京〜名古屋1時間半」を過去のものにするかもしれない…10センチ浮いて時速500キロ、JR東海の超電導リニア"   # 2026-12-08 公開後の差し替え案（型A。EP1・EP2 で伸びた型。channel/topics/performance.md）
 thumbnail:
+  style: kieru                   # 差し替え案（2026-12-08）。公開中のサムネはオーナー自作（文字が多く、視聴が伸びなかった）
+  top: "新幹線で1時間半が"
+  main: "40分に!?"              # 品川〜名古屋 今の最速86分 → 計画40分（本編の冒頭）
+  bottom: "10センチ浮いて時速500キロ"
+  badge: "開業日は未定"          # 11月18日、社長は時期を示すのを年明け以降に延ばした
   line1: 次は超電導リニア        # 黄色の行（8字）
   line2: 山梨で時速500キロ       # 水色の行（数字は半角で、見た目は8字ほど）。2026年9月の試乗会の速度
   prompt: "Vivid cinematic key visual for a Japanese technology news thumbnail, 16:9, bright daylight with a clear blue sky. On the left, a large Japanese national flag waving. In the center, a sleek white high-speed maglev train with a very long pointed aerodynamic nose and a thin dark blue stripe, a generic original design with no markings, floating slightly above a U-shaped concrete guideway with a glowing cyan gap of light underneath, huge and glowing with a soft white rim light, sparkling with light, speed streaks behind it. In the background on the right, green forested mountains of Yamanashi, Japan, and a tall concrete viaduct under a clear sky. High contrast, saturated colors, sharp focus, the lower 40% of the frame is simpler for text. No text, no letters, no logos, no faces."
+thumbnail_alt:
+  - {name: b, style: kieru, top: "JR東海のリニア", main: "時速500キロ", bottom: "技術は完成…開業はいつ？", badge: "山梨で試乗"}
+  - {name: tsugi, line1: "次は超電導リニア", line2: "山梨で時速500キロ"}   # 前の型
 description: |
   2026年9月、山梨リニア実験線で、JR東海の超電導リニアの新しい試験車が、試乗した記者たちを乗せて時速500キロで走りました。会社の幹部は「営業運転に関わる技術は完成済み」と説明し、3月には国の評価委員会が技術開発の終了を了承しています。それでも、品川・名古屋間の開業の時期は決まっていません。11月18日、社長は開業時期を示すのを年明け以降に延ばし、総工事費の見通しは11兆円です。そして南アルプストンネルは、山梨側から県境の61メートル手前で、今年4月から掘るのを止めています。10センチ浮いて走る仕組み、液体ヘリウムのいらない高温超電導磁石、静岡の大井川の水、工事費・電気・電磁波の疑問、運賃と一般の人が乗れる方法、中国・ドイツ・アメリカの動きまで、事実だけでまとめました。
 

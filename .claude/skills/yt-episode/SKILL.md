@@ -34,6 +34,7 @@ argument-hint: "[テーマ / slug / 空欄=テーマから探す] [--until scrip
 | 9 | 画像 | `yt-produce <slug> images` | **有料**：同上。コンタクトシートで破綻が多い |
 | 10 | 本編 | `yt-produce <slug> final` | — |
 | 11 | サムネ・概要欄 | `yt-produce <slug> thumb` → `ep.py youtube` | **有料1件**：同上 |
+| 11b | ショート2本 | `yt-produce <slug>` の6（`ep.py shorts`） | — （無料） |
 | 12 | QA | `yt-qa <slug>` | 完了。オーナーに成果物とチェックリストを渡す |
 
 ## 進め方の原則
