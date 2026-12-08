@@ -21,6 +21,7 @@
     python3 tools/ep.py pricing <slug> <stage>       有料リクエストの料金資料を表示
     python3 tools/ep.py contact <slug>               生成画像のコンタクトシート（review/contact-*.jpg）
     python3 tools/ep.py thumbnail <slug>             サムネイル（youtube/thumbnail.png）を合成
+    python3 tools/ep.py thumbai <slug> [--only a,b]  文字まで入った AI 一枚絵のサムネ（meta の thumbnail_ai。有料・--yes）と ChatGPT 用プロンプト
     python3 tools/ep.py youtube <slug>               概要欄（チャプター入り）・タグ・字幕用テキストを書き出す
     python3 tools/ep.py shorts <slug> [--only ID]    youtube/shorts.yaml の区間から縦のショート（output/shorts/）と投稿文
                                   [--plan]       素材が無い回は区間と投稿文だけ（YouTube の「ショートを作成」用）
@@ -1244,9 +1245,16 @@ def cmd_lint(args):
     warns = []
     if not lo <= total <= hi:
         warns.append(f"ナレーション合計 {total}字（目標 {lo}〜{hi}字）")
+    opening = 0                                  # 最初の30秒（約185字）は1ショット3〜5秒（15〜30字）で切る（storyboard-guide.md）
+    if ep.scenes and ep.scenes[0]["type"] != VIDEO:
+        warns.append(f"{ep.scenes[0]['id']}: 1ショット目はサムネの主役の動く実写（type: video）にしてください（建物の写真・地図から始めない）")
     for s in ep.scenes:
         n = len(s["spoken"])
-        if n < smin or n > smax:
+        first30 = opening < 185
+        opening += n
+        if first30 and n > 34:
+            warns.append(f"{s['id']}: 最初の30秒のショットが {n}字（15〜30字で切る）「{displayed(s['text'])[:24]}…」")
+        elif not first30 and (n < smin or n > smax):
             warns.append(f"{s['id']}: {n}字（目安 {smin}〜{smax}字）「{displayed(s['text'])[:24]}…」")
         if re.search(r"[A-Za-z]{2,}", s["spoken"]) and "[[" not in s["text"]:
             warns.append(f"{s['id']}: 英字があります。読みを [[表記|よみ]] で指定してください: {re.findall(r'[A-Za-z][A-Za-z0-9]+', s['spoken'])[:4]}")
@@ -1900,6 +1908,113 @@ def cmd_thumbnail(args):
         wait_build(args.slug, bid)
         return
     compose_thumbnail(args.slug)
+
+
+# ---- AI 一枚絵のサムネ（ChatGPT と同じ OpenAI の画像モデルで、文字まで1枚で描く。参考チャンネルの型）
+
+THUMB_AI_BASE = (
+    "A YouTube thumbnail for a Japanese technology news channel, 16:9 landscape. "
+    "Photorealistic, hyper-detailed commercial key visual with vivid saturated colors, bright midday sunlight, "
+    "a deep blue sky with a few white clouds, high contrast and sharp focus. "
+    "{scene} "
+    "In the background: a clean modern Japanese factory or facility, and a large Japanese national flag "
+    "(a plain white field with a single red disc, nothing else on it) waving prominently in the upper right. "
+    "{fuji}"
+    "The main subject is huge, fully visible and sharp, placed in the upper 60% of the frame, with glowing cyan-blue light accents. "
+)
+THUMB_AI_TEXT = {
+    # 下に2行（黄色→水色）。参考チャンネルでいちばん多い型
+    "bottom2": (
+        "In the lower 38% of the frame, exactly two lines of enormous Japanese text, centered, each line spanning nearly the full width. "
+        "Line 1: 「{line1}」 in an ultra-bold heavy Japanese gothic typeface, bright yellow-to-orange vertical gradient fill, "
+        "thick black outline, thin white outer outline and a soft drop shadow. "
+        "Line 2: 「{line2}」 in the same typeface, bright cyan-to-deep-blue vertical gradient fill, thick black outline, "
+        "thin white outer outline and a soft drop shadow. "
+    ),
+    # 赤い札＋白い箱（参考チャンネルの新しい型：「人手不足／国産の人型ロボット」）
+    "label": (
+        "In the lower-left 40% of the frame, two stacked text boxes, slightly tilted: "
+        "first a red rectangular label with 「{line1}」 in ultra-bold white Japanese gothic letters, "
+        "then below it a larger white rectangular box with 「{line2}」 in ultra-bold black Japanese gothic letters, "
+        "both boxes with a thin black border and a drop shadow. "
+    ),
+}
+THUMB_AI_RULES = (
+    "Render every Japanese character exactly as given, with no missing, extra or altered characters, no translation and no romaji. "
+    "No other text anywhere in the image. No logos, brand names, emblems, signage, license plates or watermarks. "
+    "No recognizable real person; any worker is small, seen from behind, face not visible."
+)
+
+
+def thumb_ai_items(meta: dict) -> list[dict]:
+    return [t for t in (meta.get("thumbnail_ai") or []) if t.get("line1") and t.get("scene")]
+
+
+def thumb_ai_prompt(t: dict) -> str:
+    text = THUMB_AI_TEXT[t.get("layout", "bottom2")].format(line1=t["line1"], line2=t.get("line2", ""))
+    fuji = "Snow-capped Mount Fuji rises in the far distance. " if t.get("fuji") else ""
+    return prompt_text(THUMB_AI_BASE.format(scene=t["scene"].strip(), fuji=fuji) + text + THUMB_AI_RULES)
+
+
+def write_thumb_ai_prompts(slug: str, items: list[dict]) -> Path:
+    """ChatGPT（画像生成）にそのまま貼れる形でも残す。オーナーが ChatGPT で作るときは API の料金がかからない。"""
+    d = ep_dir(slug)
+    lines = ["# AI サムネのプロンプト（ChatGPT にそのまま貼る）", "",
+             "ChatGPT で「画像を作成」を選び、下の枠の中を1つずつ貼る。横長（16:9）で出なければ「16:9 の横長で」と付け足す。",
+             "出来た画像は、文字が1字ずつ正しいか（とくに数字と送りがな）を確かめてから使う。",
+             f"API で作るとき: `python3 tools/ep.py thumbai {slug}`（有料・承認後に --yes）→ youtube/thumbnail-ai-<name>.jpg", ""]
+    for t in items:
+        lines += [f"## {t.get('name', '?')}：{t['line1']} ／ {t.get('line2', '')}", "", "```", thumb_ai_prompt(t), "```", ""]
+    p = d / "youtube" / "thumbnail-prompts.md"
+    p.write_text("\n".join(lines), encoding="utf-8")
+    return p
+
+
+def cmd_thumbai(args):
+    """meta.yaml の thumbnail_ai から、文字まで入った1枚絵のサムネを OpenAI で作る（有料・1案1枚）。"""
+    from PIL import Image
+    slug, cfg = args.slug, load_config()
+    items = thumb_ai_items(load_meta(slug))
+    if args.only:
+        items = [t for t in items if t.get("name") in args.only.split(",")]
+    if not items:
+        raise EpError("youtube/meta.yaml に thumbnail_ai（name・line1・line2・scene）がありません")
+    print(f"プロンプト: {rel(write_thumb_ai_prompts(slug, items), ROOT)}（ChatGPT に貼る用）")
+    oi = cfg["images"]["openai"]
+    state = load_state(slug)
+    done = state.setdefault("thumb_ai", {})
+    todo = []
+    for t in items:
+        key = h8(thumb_ai_prompt(t), oi["model"])
+        src = ep_dir(slug) / "media" / "images" / f"thumb-ai-{t['name']}-{key}.png"
+        if src.exists() and not args.force:
+            print(f"  {t['name']}: 作成済み（再利用）")
+        else:
+            todo.append((t, key, src))
+    if todo and not args.yes:
+        print(f"有料: {len(todo)}枚 → OpenAI {oi['model']} 1536x1024 quality={oi.get('thumbnail_quality', 'high')}"
+              f"（1枚＝これまでのサムネ背景1枚と同じ）。承認後に --yes を付けて再実行してください。")
+        sys.exit(3)
+    for t, key, src in todo:
+        img, usage = gen.openai_image(thumb_ai_prompt(t), oi["model"], "1536x1024", oi.get("thumbnail_quality", "high"))
+        src.parent.mkdir(parents=True, exist_ok=True)
+        src.write_bytes(img)
+        done[t["name"]] = {"key": key, "file": src.name}
+        state.setdefault("usage", []).append({"what": f"thumb-ai-{t['name']}", "model": oi["model"], "usage": usage})
+        save_state(slug, state)
+    for t in items:
+        key = h8(thumb_ai_prompt(t), oi["model"])
+        src = ep_dir(slug) / "media" / "images" / f"thumb-ai-{t['name']}-{key}.png"
+        if not src.exists():
+            continue
+        im = Image.open(src).convert("RGB")
+        w, h = im.size
+        nh = int(w * 9 / 16)                     # 1536x1024 → 中央を 16:9 に（上下を少し切る）
+        top = max(0, (h - nh) // 2)
+        im = im.crop((0, top, w, top + nh)).resize((1280, 720), Image.LANCZOS)
+        dst = ep_dir(slug) / "youtube" / f"thumbnail-ai-{t['name']}.jpg"
+        im.save(dst, "JPEG", quality=92)       # YouTube のサムネは 2MB まで
+        print(f"サムネイル（AI）: {rel(dst, ROOT)}  ← 文字が正しいか必ず目で確かめる")
 
 
 def durations_key(slug: str, ep=None) -> str:
@@ -2569,10 +2684,13 @@ def cmd_scriptcheck(args):
     check(order == list(FIXED), "固定の章が順番どおり：弱点と疑問 → いつ買えて、いくらなのか → では世界は", f"今: {order}")
     check(3 <= len(topic) <= 5, f"本編の章（テーマ固有）が3〜5章（{len(topic)}章: {'、'.join(topic)}）")
     check(all(n in names for n in UNTITLED), "見出しなしブロック（フック・自己紹介と約束・答え・CTA）がある")
-    check(300 <= len(hook) <= 520, f"フックの長さ {len(hook)}字（400〜450字が目安）")
-    check(re.search(r"\d{4}年|\d+月\d+日", hook[:120]), "フックの冒頭に日付")
-    check(re.search(r"[都道府県市町村区]", hook[:160]), "フックの冒頭に地名")
-    check(re.search(r"ではありません|でもありません", hook), "ひねり「〜ではありません」")
+    check(250 <= len(hook) <= 380, f"フックの長さ {len(hook)}字（280〜330字・約50秒が目安。2026-12-08 改）")
+    first = re.split(r"[。！？]", hook, maxsplit=1)[0]
+    check(len(first) <= 32 and not re.match(r"\d{4}年", first),
+          f"最初の1文でサムネの約束を言う（30字以内・日付より先）：「{first[:40]}」")
+    check(re.search(r"\d{4}年|\d+月\d+日", hook[:130]), "フックの冒頭に日付")
+    check(re.search(r"[都道府県市町村区]", hook[:170]), "フックの冒頭に地名")
+    check(re.search(r"ただし|ではありません|でもありません", hook[:110]), "ひねり「ただし、〜ではありません」が15秒以内（冒頭110字以内）")
     check(re.search(r"後でお話し|後でします|後ほど", hook), "伏線「その理由は後でお話しします」")
     check(re.search(r"私の答え|答えをお話し", hook), "答えの予告「最後に私の答えを」")
     intro = sec("自己紹介と約束") + hook
@@ -2580,11 +2698,12 @@ def cmd_scriptcheck(args):
     check(maxim and maxim[:8] in intro, "自己紹介で格言を言う")
     check(maxim and maxim[:8] in sec("答え"), "答えで格言を回収する")
     check(all(k in intro for k in ("会社の名前", "作っている場所", "今どこまで来ているか")), "3つの約束（会社の名前・作っている場所・今どこまで来ているか）")
-    early = full[:1600]
-    check(re.search(r"コメント", early), "序盤（1〜2分）の一言コメントの呼びかけ")
+    mid = "".join(sec(n) for n in topic[:2])
+    check(re.search(r"コメント", mid), "途中の二択（本編の章の1〜2つ目＝5〜7分目にコメントの問い）")
     bridges = [n for n in topic + ["弱点と疑問", "いつ買えて、いくらなのか"] if re.search(r"でしょうか[？?]?\s*$", sec(n).strip()[-60:])]
     check(len(bridges) >= len(topic), f"章末の「では、〜でしょうか？」（{len(bridges)}/{len(topic) + 2}章）")
     weak = sec("弱点と疑問")
+    check(len(weak) <= 800, f"弱点と疑問 {len(weak)}字（650〜750字。3点まで・1つ目はお金か中国）")
     check(re.search(r"(1|一)つ目", weak) and re.search(r"(2|二)つ目", weak) and re.search(r"(3|三)つ目", weak), "弱点を「1つ目・2つ目・3つ目」と数える")
     check(re.search(r"ネットでは|ネットで|と言われ|思う方も|思った方も", weak + hook + "".join(sec(n) for n in topic[:1])), "ネットの誇張・誤解の訂正")
     when = sec("いつ買えて、いくらなのか")
@@ -2983,6 +3102,8 @@ def main():
     p = sub.add_parser("record"); p.add_argument("slug"); p.add_argument("build"); p.set_defaults(f=cmd_record)
     p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)
     p = sub.add_parser("thumbnail"); p.add_argument("slug"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_thumbnail)
+    p = sub.add_parser("thumbai"); p.add_argument("slug"); p.add_argument("--only"); p.add_argument("--yes", action="store_true")
+    p.add_argument("--force", action="store_true"); p.set_defaults(f=cmd_thumbai)
     p = sub.add_parser("youtube"); p.add_argument("slug"); p.set_defaults(f=cmd_youtube)
     p = sub.add_parser("shorts"); p.add_argument("slug"); p.add_argument("--only"); p.add_argument("--plan", action="store_true")
     p.set_defaults(f=cmd_shorts)

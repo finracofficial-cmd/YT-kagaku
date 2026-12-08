@@ -61,6 +61,9 @@ argument-hint: "<slug> [animatic|voice|images|videos|final|thumb|all]"
 
 ## 5. サムネイル・概要欄
 
+0. **AI 一枚絵（第1案）**：`python3 tools/ep.py thumbai $0` → 見積もり → 承認後 `--yes`（meta の thumbnail_ai 1案1枚）。
+   `youtube/thumbnail-ai-<name>.jpg` を**1枚ずつ開いて**、文字が1字ずつ正しいか・ロゴ/看板の文字/実在の顔が無いか・日の丸が正しいかを見る。
+   違えばその案だけ `--only <name> --force --yes`（1回まで）。それでも崩れる案は使わない。`youtube/thumbnail-prompts.md` は ChatGPT 用。
 1. `python3 tools/ep.py thumbnail $0 --yes`（背景画像 1枚・OpenAI 高品質。承認後）→ `youtube/thumbnail.png` を見て確認。
    既定は「〇〇が消える!?」型（meta.yaml の thumbnail に style: kieru・top/main/bottom/badge）。`thumbnail_alt` の別案
    （thumbnail-b.png・thumbnail-tsugi.png）も同じ背景で作られる（YouTube の「テストと比較」用・追加料金なし）。

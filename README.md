@@ -25,7 +25,7 @@
                      実写：提携・公式の映像（区間を切り出し・権利台帳に記録）＋Pexels で補う   無料
                   ④ 本編（Hypit）：言葉に合わせてショットを切り替え、ズーム、白フラッシュ＋
                      シュッ、章タイトル・文字・数字・パネル・枠つき写真・地図 → 1080p MP4     無料（ローカル）
-                  ⑤ サムネ背景（1枚）＋2行の極太文字を合成、概要欄・タグを書き出し          有料1枚
+                  ⑤ AI 一枚絵のサムネ2〜3案（文字まで画像生成）＋予備の合成サムネ、概要欄・タグ  有料3〜4枚
  /yt-qa           尺・音量・黒画面・コマ一覧・サムネ・概要欄を検査 → 公開前チェックリスト  無料
 ```
 
@@ -122,6 +122,7 @@ python3 tools/ep.py footage <url>             # 提携・公式の映像を取�
 python3 tools/ep.py gen <slug> sources        # 提携・公式の映像/写真の取得と切り出し＋Pexels（無料）
 python3 tools/ep.py contact <slug>            # 写真・カードのコンタクトシート
 python3 tools/ep.py build <slug> final && python3 tools/ep.py wait <slug>
+python3 tools/ep.py thumbai <slug> --yes      # AI 一枚絵（meta の thumbnail_ai）。ChatGPT 用プロンプトは youtube/thumbnail-prompts.md
 python3 tools/ep.py thumbnail <slug> --yes
 python3 tools/ep.py youtube <slug>
 python3 tools/ep.py qa <slug>

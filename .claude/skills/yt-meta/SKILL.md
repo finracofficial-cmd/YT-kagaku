@@ -24,8 +24,10 @@ argument-hint: "<slug>"
    チャットに各案の**おすすめ度（★1〜3）と理由**、最後に**1位**を出す。1位を `title`、残りを `title_candidates` に入れ、
    5観点の採点（各0〜2点）は meta.yaml のコメントに残す。事実の範囲を超える誇張は不可（facts.md と照合。
    「誰も不可能だと思った」「新発明」の言い換えは title-formulas.md）。
-2. **サムネ**：`thumbnail.line1`（黄色の行・5〜9字。「次は〇〇」など主役）、`line2`（水色の行・5〜9字。
-   場所/世界初/数字）、`prompt`（背景画像。thumbnail-rules.md の型で、日の丸・主役の物体・現地の風景を具体的に。英語）。
+2. **サムネ**（thumbnail-rules.md）：
+   - `thumbnail_ai`：**AI 一枚絵を2〜3案**（name・line1・line2・scene、必要なら layout: label・fuji: true）。第1案。
+   - `thumbnail`：`style: kieru`（top・main・bottom・badge）と `prompt`（背景画像・英語）。文字を合成する予備の型。
+   - `thumbnail_alt`：kieru の別案1つ。数字・言い切りは facts.md と照合し、根拠をコメントで書く。
 3. **概要欄** `description`：description-template.md の順番どおり（要約段落 → 職人の段落 → `{{CHAPTERS}}` →
    出典 → ご注意 → ハッシュタグ5個）。`{{CHAPTERS}}` はそのまま残す（config の publish.chapters が false なら消える）。
    出典は facts.md のうち台本で使ったものだけ、URL つき。架空のキャラクター・合成音声・AI画像の注記は必ず入れる。
