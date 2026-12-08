@@ -23,6 +23,7 @@
     python3 tools/ep.py thumbnail <slug>             サムネイル（youtube/thumbnail.png）を合成
     python3 tools/ep.py youtube <slug>               概要欄（チャプター入り）・タグ・字幕用テキストを書き出す
     python3 tools/ep.py shorts <slug> [--only ID]    youtube/shorts.yaml の区間から縦のショート（output/shorts/）と投稿文
+                                  [--plan]       素材が無い回は区間と投稿文だけ（YouTube の「ショートを作成」用）
     python3 tools/ep.py qa <slug>                    完成動画の検査（尺・音量・黒画面・コマ一覧）
     python3 tools/ep.py render <slug> [--minutes 4]   本編を章の切れ目で区切って書き出し→つなぐ→字幕・音量（止まっても続きから）
     python3 tools/ep.py subs <slug> [--burn]         字幕（ASS・SRT）を作る。--burn で書き出し済みの本編に焼き込み直す（再レンダリング不要）
@@ -2249,13 +2250,18 @@ def cmd_shorts(args):
         cues = [byn[n] for n in range(n0, n1 + 1)]
         a = max(cues[0][1] - 0.05, 0.0)
         b = cues[-1][2] + 0.3
-        raw = short_raw(slug, sp["id"], a, b)
-        out = compose_short(slug, sp, cues, raw, a)
-        secs = probe_duration(out)
-        print(f"ショート {sp['id']}: {rel(out, ROOT)}（{secs:.1f}秒）" + ("  ※60秒を超えています" if secs > 60.5 else ""))
+        span = f"{int(a // 60)}:{a % 60:04.1f}〜{int(b // 60)}:{b % 60:04.1f}"
+        if args.plan:          # 素材が手元に無い回：区間と文だけ（YouTube の「ショートを作成」で本編から切り出す）
+            secs, where = b - a, f"本編の {span}（YouTube アプリの本編の「リミックス」→「ショートに編集」で切り出す。60秒まで）"
+        else:
+            raw = short_raw(slug, sp["id"], a, b)
+            out = compose_short(slug, sp, cues, raw, a)
+            secs, where = probe_duration(out), f"`output/shorts/{slug}-{sp['id']}.mp4`（本編の {span}）"
+            print(f"ショート {sp['id']}: {rel(out, ROOT)}（{secs:.1f}秒）" + ("  ※60秒を超えています" if secs > 60.5 else ""))
         text = "".join(c[3] for c in cues)
         credits = short_credits(slug, text)
-        body = [sp.get("description", "").strip(), "",
+        desc = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", (sp.get("description") or "").strip())   # 折り返しの空白を詰める
+        body = [desc, "",
                 "▶ 本編（約22分）は、画面下の動画リンク（関連動画）から。",
                 "", "※語り手は架空の人物で、音声は合成音声です。数字や発言の出典は本編の概要欄にまとめています。"]
         if credits:
@@ -2263,8 +2269,12 @@ def cmd_shorts(args):
         if music:
             body += ["", "▼音楽", music.group(1).strip()]
         body += ["", " ".join(sp.get("hashtags") or ["#Shorts", "#日本の新技術"])]
-        md += [f"## {sp['id']}（{secs:.0f}秒）`output/shorts/{slug}-{sp['id']}.mp4`", "",
+        md += [f"## {sp['id']}（{secs:.0f}秒）", "", f"- 動画：{where}",
+               f"- 画面の文字（上の帯）：{' ／ '.join(sp.get('band') or [])}　最後：{sp.get('end', '')} → 続きは本編で", "",
                f"**タイトル**：{sp.get('title', '')}", "", "**説明**：", "", "```", "\n".join(body).strip(), "```", ""]
+    if args.plan:
+        md[2] = ("この回は素材（音声・映像）がこの環境に無いため、本編から YouTube の「ショートを作成」で切り出す。"
+                 "区間・画面に入れる文字・タイトル・説明は下のとおり。")
     if not args.only:
         (d / "youtube" / "shorts.md").write_text("\n".join(md), encoding="utf-8")
         print(f"投稿用の文: {rel(d / 'youtube/shorts.md', ROOT)}")
@@ -2974,7 +2984,8 @@ def main():
     p = sub.add_parser("contact"); p.add_argument("slug"); p.set_defaults(f=cmd_contact)
     p = sub.add_parser("thumbnail"); p.add_argument("slug"); p.add_argument("--yes", action="store_true"); p.set_defaults(f=cmd_thumbnail)
     p = sub.add_parser("youtube"); p.add_argument("slug"); p.set_defaults(f=cmd_youtube)
-    p = sub.add_parser("shorts"); p.add_argument("slug"); p.add_argument("--only"); p.set_defaults(f=cmd_shorts)
+    p = sub.add_parser("shorts"); p.add_argument("slug"); p.add_argument("--only"); p.add_argument("--plan", action="store_true")
+    p.set_defaults(f=cmd_shorts)
     p = sub.add_parser("qa"); p.add_argument("slug"); p.add_argument("--video"); p.set_defaults(f=cmd_qa)
     p = sub.add_parser("render"); p.add_argument("slug"); p.add_argument("--minutes", type=float, default=4.0)
     p.set_defaults(f=cmd_render)
