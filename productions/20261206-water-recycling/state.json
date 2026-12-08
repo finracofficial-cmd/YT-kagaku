@@ -213,9 +213,10 @@
       "stage": "short",
       "paid_requests": 0,
       "submitted": "2026-12-08T10:02:45",
-      "status": "submitted",
+      "status": "complete",
       "run": "productions/20261206-water-recycling/runs/preview.svrun",
-      "placeholder_voice": false
+      "placeholder_voice": false,
+      "finished": "2026-12-08T10:13:14.987Z"
     }
   ],
   "durations": {

@@ -2260,7 +2260,7 @@ def cmd_shorts(args):
             print(f"ショート {sp['id']}: {rel(out, ROOT)}（{secs:.1f}秒）" + ("  ※60秒を超えています" if secs > 60.5 else ""))
         text = "".join(c[3] for c in cues)
         credits = short_credits(slug, text)
-        desc = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])", "", (sp.get("description") or "").strip())   # 折り返しの空白を詰める
+        desc = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])|(?<=[。、」）]) +", "", (sp.get("description") or "").strip())   # 折り返しの空白を詰める
         body = [desc, "",
                 "▶ 本編（約22分）は、画面下の動画リンク（関連動画）から。",
                 "", "※語り手は架空の人物で、音声は合成音声です。数字や発言の出典は本編の概要欄にまとめています。"]
