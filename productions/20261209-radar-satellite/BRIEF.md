@@ -16,9 +16,9 @@
 
 ## 進捗
 - [x] テーマ決定（/yt-theme）— EP4 の次回予告（16点＋海外の対比）
-- [ ] 事実シート（/yt-research）
-- [ ] 台本（/yt-script）
-- [ ] ファクトチェック（/yt-factcheck）
+- [x] 事実シート（/yt-research）2026-12-09 パートA・B・C を統合
+- [x] 台本（/yt-script）7,449字・約20分。読者レビュー A12・B11 → 改稿1
+- [x] ファクトチェック（/yt-factcheck）137件・修正15・要確認0
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
 - [ ] タイトル・サムネ文字・概要欄（/yt-meta）
 - [ ] ビデオコンテ（ep.py animatic）
