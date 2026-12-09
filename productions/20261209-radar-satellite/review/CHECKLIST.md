@@ -1,7 +1,7 @@
 # 公開前チェック: 日本の新技術が「夜と雲で見えない衛星」を過去のものにするかもしれない…九州の町工場25社以上と作る、180キロのレーダー衛星
 
 - 完成動画: `output/20261209-radar-satellite.mp4`（1080p30・20分02秒・約667MB）
-- アップロード用（400MB以内・HEVC）: `output/20261209-radar-satellite-1080p-send.mp4`（{{SEND_SPEC}}）
+- アップロード用（400MB以内・HEVC）: `output/20261209-radar-satellite-1080p-send.mp4`（約378MB・HEVC 2.3Mbps・20分02秒）
 - サムネイル: `youtube/thumbnail.png`（「夜と雲の死角が／消える!?／夜も雲の下も見えるレーダー衛星」＋赤札「九州の町工場25社以上」）
   - 「テストと比較」用の別案: `youtube/thumbnail-b.png`（「雲の下も夜も／見える衛星／傘のように開くアンテナ」）・`youtube/thumbnail-tsugi.png`（「次は夜も見える衛星／九州の町工場から」）
   - AI一枚絵（参考チャンネルと同じ、文字まで1枚で描く型）のプロンプト3案: `youtube/thumbnail-prompts.md`（ChatGPT に貼る。APIで作るのは承認後）

@@ -27,4 +27,5 @@
 - [x] 本編レンダリング（ep.py render・5区間）20分02秒・-14.1 LUFS・黒画面0・無音0
 - [x] サムネイル（ep.py thumbnail）消える!?型＋別案2（背景1枚）
 - [x] 概要欄確定（ep.py youtube）4,606字・権利台帳・出典全件73件
-- [ ] QA（/yt-qa）→ オーナー最終確認 → 公開
+- [x] QA（/yt-qa）→ review/CHECKLIST.md。ショート2本（hook 53秒・world 51秒）
+- [ ] オーナー最終確認 → 公開
