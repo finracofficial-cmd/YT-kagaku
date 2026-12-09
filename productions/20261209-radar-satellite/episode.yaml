@@ -22,8 +22,8 @@ chapters:
     visual:
       type: video
       stock: satellite orbit earth
-      provider: pexels
-      pick: 1
+      provider: pixabay
+      pick: 2
       headline: {text: 夜も雲も見える衛星, style: plain}
       label: 人工衛星（イメージ）
       prompt: A small satellite orbiting above the Earth at sunrise, thin blue atmosphere, black space.
@@ -49,9 +49,9 @@ chapters:
   - text: 細かさは46センチ。
     visual:
       type: video
-      stock: earth at night from space
+      stock: earth from space
       provider: pexels
-      pick: 3
+      pick: 0
       bignum: {value: '46', unit: センチ, label: マス目の細かさ（高精細モード）}
       prompt: The Earth rotating in space, half in shadow, black background.
   - text: '[[A4|エーよん]]の紙を縦に1枚半並べたほどのマス目で描きます。'
@@ -144,9 +144,9 @@ chapters:
   - text: この失敗の後、会社は14機を打ち上げ、ロケットの打ち上げはすべて成功しています。これまでに打ち上げたのは18機。
     visual:
       type: video
-      stock: satellite orbit earth
-      provider: pixabay
-      pick: 2
+      stock: earth from orbit iss
+      provider: pexels
+      pick: 4
       panel:
         title: QPS研究所の衛星
         items: [打ち上げた数 18機, 失敗の後の14機は すべて成功, 動いている 11機（10月半ば）]
@@ -209,7 +209,7 @@ chapters:
   scenes:
   - text: 真夜中の能登半島。2024年1月、能登半島地震。1月5日の深夜1時10分、[[QPS研究所|キューピーエスけんきゅうじょ]]の衛星は、[[輪島市|わじまし]]を46センチの細かさで撮りました。
     transition: flash
-    visual: {type: title, stock: night sky clouds moon, provider: pexels, pick: 4, prompt: Time-lapse of dark clouds moving across the night sky over the sea.}
+    visual: {type: title, stock: night coast japan town, provider: pexels, pick: 3, prompt: Time-lapse of dark clouds moving across the night sky over the sea.}
   - text: 会社は、能登の画像を、国の行政機関と報道機関に提供しています。報道によれば、このとき役割分担ができました。
     visual: {type: map, pref: 石川県, name: 輪島市, sub: 2024年1月5日 深夜1時10分に撮影（会社の発表）}
   - text: '[[JAXA|ジャクサ]]の大型衛星「だいち2号」が、広い範囲から被害の場所を見つけます。その場所を、[[QPS|キューピーエス]]の衛星が細かく撮るのです。'
@@ -219,7 +219,7 @@ chapters:
       link: {left: 大きな衛星 広く探す, right: 小さな衛星 細かく撮る}
       label: 石川県輪島市（2024年2月）
   - text: 大きな衛星と小さな衛星は、得意が違います。後継の「だいち4号」は、3メートルの細かさで、幅200キロを一度に撮れます。
-    visual: {type: video, stock: earth clouds from space, provider: pexels, pick: 3, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+    visual: {type: video, stock: earth from space, provider: pexels, pick: 0, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
   - text: '[[QPS|キューピーエス]]の衛星は、幅は約7キロですが、46センチまで見分けます。'
     visual:
       type: compare
@@ -275,7 +275,7 @@ chapters:
   scenes:
   - text: なぜ衛星は重かったのか。カメラの衛星は、太陽の光で地上を写します。レーダーの衛星は、自分で電波を出し、はね返ってきた電波をとらえて画像を作ります。
     transition: flash
-    visual: {type: title, stock: earth clouds from space, provider: pexels, pick: 4, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+    visual: {type: title, stock: earth from space, provider: pexels, pick: 8, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
   - text: 自分で照らすので、夜でも、雲があっても撮れるのです。ところが、電波で細かく写すのは簡単ではありません。
     visual:
       type: compare
@@ -478,7 +478,7 @@ chapters:
   - text: けれど、向きが違う斜面や、木の影響を受ける場所は難しかったといいます。
     visual: {type: video, stock: mountain forest aerial, provider: pexels, pick: 1, prompt: Bird's-eye view of pine forest slopes and a winding river valley.}
   - text: 試作の1機が宇宙で動くことと、何十機を毎年同じ品質で作り、打ち上げ続けることは、まったく別の仕事です。では、肝心の値段と時期はどうなのでしょうか？
-    visual: {type: video, stock: cnc machining, provider: pexels, pick: 4, prompt: 'A high-precision CNC machine in operation, close-up.'}
+    visual: {type: video, stock: cnc machine milling, provider: pexels, pick: 2, prompt: 'A high-precision CNC machine in operation, close-up.'}
 - title: いつ買えて、いくらなのか
   scenes:
   - text: いつ買えて、いくらなのか。いつ買えて、いくらなのか。正直にお話しします。
@@ -500,7 +500,7 @@ chapters:
         items: [1機 約20億円（計算）, 設計寿命 5年]
       note: 単純計算で約18機分。ただし374億円は開発費の全体なので、単純には比べられない
   - text: ただし、374億円は開発にかかったお金の全体なので、1機の値段とはそのまま比べられません。それに、だいち2号は7年の運用で目標を果たし、今も観測を続けています。
-    visual: {type: video, stock: earth at night from space, provider: pexels, pick: 8, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+    visual: {type: video, stock: earth from space, provider: pexels, pick: 1, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
   - text: 小さな衛星の設計寿命は5年。数を保つには、打ち上げを続けるしかありません。
     visual: {type: video, stock: satellite orbit earth, provider: pexels, pick: 1, prompt: 'A small satellite orbiting above the Earth at sunrise, thin blue atmosphere, black space.'}
   - text: 一番大きなお客さんは、国です。防衛省は、約2,800億円の事業を、三菱電機などが作った会社と契約しました。
@@ -622,7 +622,7 @@ chapters:
   - text: まとめると、数で先を行くヨーロッパ、細かさを競うアメリカ、大きな計画の中国です。
     visual:
       type: video
-      stock: earth clouds from space
+      stock: earth from space
       provider: pexels
       pick: 3
       panel:
