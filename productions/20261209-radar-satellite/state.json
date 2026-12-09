@@ -104,10 +104,33 @@
     "vid-8a960ec6.video": "stock",
     "vid-f98dac66.video": "stock",
     "vid-d50c3d85.video": "stock",
-    "vid-fb51e806.video": "stock"
+    "vid-fb51e806.video": "stock",
+    "thumb-bg.image": "openai"
   },
-  "builds": [],
-  "durations": {},
+  "builds": [
+    {
+      "id": "bld_20261209T033513835Z_F92D6F9CE1",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-09T03:35:16",
+      "status": "submitted",
+      "run": "productions/20261209-radar-satellite/runs/preview.svrun",
+      "placeholder_voice": false
+    }
+  ],
+  "durations": {
+    "vo-6fc1c02b": 58.827755,
+    "vo-f14cd369": 160.757551,
+    "vo-f42086a6": 47.229388,
+    "vo-58b0797b": 132.519184,
+    "vo-306d49b6": 108.512653,
+    "vo-12bd5fc6": 168.045714,
+    "vo-de0b6521": 116.924082,
+    "vo-76f308ea": 148.27102,
+    "vo-03f35ec8": 132.597551,
+    "vo-ae946374": 76.747755,
+    "vo-089f3df5": 38.269388
+  },
   "video_credits": {
     "vid-28075243": {
       "query": "satellite orbit earth",
@@ -718,5 +741,28 @@
       "page_url": "https://www.pexels.com/video/the-earth-is-shown-in-this-image-27034711/",
       "user": "Nino Souza"
     }
-  }
+  },
+  "placeholder_voice": false,
+  "parts": {
+    "aaaf05d6": "bld_20261209T033513835Z_F92D6F9CE1"
+  },
+  "usage": [
+    {
+      "what": "thumb-bg",
+      "model": "gpt-image-2",
+      "usage": {
+        "input_tokens": 202,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 202
+        },
+        "output_tokens": 5488,
+        "output_tokens_details": {
+          "image_tokens": 5488,
+          "text_tokens": 0
+        },
+        "total_tokens": 5690
+      }
+    }
+  ]
 }
