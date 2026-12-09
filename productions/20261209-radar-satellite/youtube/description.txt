@@ -1,0 +1,56 @@
+2026年11月27日の深夜、曇り空の福岡県太宰府市が、宇宙から写されました。カメラではなく、衛星が自分で当てた電波のはね返りで描いた画像です。撮ったのは、福岡市のQPS研究所の小型レーダー衛星「QPS-SAR」19号機。直径3.6メートルのアンテナを約80センチに畳んで打ち上げ、宇宙でバネの力で開きます。会社によれば、北部九州を中心に25社以上の協力企業と作り、これまでに18機を打ち上げました。60代の3人がマンションの一室で始めた会社の歩み、能登と熊本の地震での夜の観測、アンテナの骨と網を作る九州の町工場、本業の赤字と国の補助金、約2,800億円の防衛省の事業、打ち上げまで入れて1機およそ20億円という値段、そしてフィンランドのICEYE・アメリカ・中国との差まで、事実だけでまとめました。
+
+東京・大田区の町工場で四十五年、旋盤で金属を削ってきた松本健三です。この動画では、小さなレーダー衛星は本当に「夜と雲で見えない宇宙の目」を過去のものにするのか、そして九州の町工場と作る衛星が、1機ずつの試作から何十機をそろえる量産へ、どこまで来ていて、何が足りないのかをお話しします。町工場の目で見る 日本の新技術は、日本の会社が生んだ新しい技術を、作る現場の目でまっすぐ伝えるチャンネルです。
+
+▼出典（主なもの。全件は固定コメントにまとめています）
+・QPS研究所「プロジェクト」 https://i-qps.net/project/
+・QPS研究所「会社概要」 https://i-qps.net/company/
+・QPS研究所「QPS-SAR19号機『ヤマツミ-Ⅱ』が打ち上げられ、初交信に成功しました」(2026-11-14) https://i-qps.net/news/4163/
+・QPS研究所「QPS-SAR19号機『ヤマツミ-Ⅱ』による初画像（ファーストライト）として、高精細モード画像を公開」(2026-11-30) https://i-qps.net/news/4208/
+・QPS研究所「事業計画及び成長可能性に関する事項」(2023-12-06) https://www2.jpx.co.jp/disc/55950/140120231205599247.pdf
+・QPSホールディングス「事業計画及び成長可能性に関する事項（2026/5期 決算説明資料）」(2026-07-14) https://ssl4.eir-parts.net/doc/464A/tdnet/2851803/00.pdf
+・QPSホールディングス「防衛省『衛星コンステレーションの整備・運営等事業』における画像データ取得業務の委託契約締結のお知らせ」(2026-02-20) https://ssl4.eir-parts.net/doc/464A/tdnet/2766384/00.pdf
+・QPSホールディングス「第三者割当による新株式の発行並びに主要株主及び主要株主である筆頭株主の異動に関するお知らせ」(2026-03-06) https://ssl4.eir-parts.net/doc/464A/tdnet/2773454/00.pdf
+・ログミーFinance「QPSホールディングス 2027年5月期第1四半期決算説明」(2026-10-14) https://finance.logmi.jp/articles/385984
+・QPS研究所「令和6年能登半島地震エリアに関する衛星画像提供について」(2024-01-05) https://i-qps.net/news/1614/
+・マイナビニュース TECH+「地球観測衛星は元日の能登半島地震をどう見たのか？」(2024-05-25) https://news.mynavi.jp/techplus/article/20240525-2952279/
+・QPS研究所「令和8年熊本地震のための緊急観測について」(2026-08-05) https://i-qps.net/news/3906/
+・内閣府「第7回 宇宙開発利用大賞」地域特別賞（円陣スペースエンジニアリングチーム） https://www8.cao.go.jp/space/prize/seventh/14.pdf
+・Forbes JAPAN（BrandVoice）「世界を驚かす宇宙産業クラスターを九州に築く、QPS研究所の挑戦」(2024-11-12) https://forbesjapan.com/articles/detail/74593
+・JAXA「陸域観測技術衛星２号(ALOS-2)プロジェクト終了審査の結果について」(2022-04-22) https://www.mext.go.jp/content/20220422-mxt_uchukai01-000022172_2.pdf
+・日刊工業新聞 ニュースイッチ「九州大発の宇宙ベンチャー、10分刻みの世界地図構築へ」(2018-04-23) https://newswitch.jp/p/12714
+・ICEYE「Three new ICEYE satellites, including one for MDA CHORUS™, successfully launched」(2026-12-04) https://www.iceye.com/newsroom/press-releases/three-new-iceye-satellites-including-one-for-mda-chorus-successfully-launched
+・ICEYE「ICEYE leads a new era of sovereign intelligence from space with €1B funding round」(2026-06-09) https://iceye.com/newsroom/press-releases/iceye-leads-a-new-era-of-sovereign-intelligence-from-space-with-1b-funding-round
+・Rheinmetall「Rheinmetall and ICEYE win billion-euro contract for space reconnaissance」(2025-12-18) https://www.rheinmetall.com/en/media/news-watch/news/2025/12/2025-12-18-rheinmetall-and-iceye-win-billion-euro-contract-for-space-reconnaissance
+・Via Satellite「Capella, Iceye US, and Umbra Receive NRO Commercial SAR Contracts」(2026-08-05) https://www.satellitetoday.com/government-military/2026/08/05/capella-iceye-us-and-umbra-receive-nro-commercial-sar-contracts/
+・米財務省 プレスリリース jy1220 (2023-01-26) https://home.treasury.gov/news/press-releases/jy1220
+・内閣府 宇宙開発戦略推進事務局「各国の宇宙開発動向」(2026年9月) https://www8.cao.go.jp/space/comittee/dai124/sankou1.pdf
+・space connect「Synspective 14号機の打ち上げ」(2026-11-27) https://space-connect.jp/synspective-strix14/
+・パナソニック ホールディングス「ガラス型ペロブスカイト太陽電池の本格量産計画を一年前倒し」(2026-10-20) https://news.panasonic.com/jp/press/jn261020-1
+
+▼ご注意
+・松本健三はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。QPS研究所の画像・映像は使っていません。映像は映像素材サイトの素材、レーダー画像の例は海外の会社が自由な利用条件で公開したものです。衛星の姿の一部とサムネイルはAIで生成したイメージで、実在の機体ではありません。
+・機数・試算・コストの比較などの数字は、ことわりのない限り会社の発表と、それをもとにした計算です。目標は目標として紹介しています。
+・内容は2026年12月9日時点の公開情報にもとづきます。特定の銘柄への投資を勧めるものではありません。
+
+#QPS研究所 #レーダー衛星 #宇宙ビジネス #九州 #町工場の目で見る日本の新技術
+
+地図データ: Map of Japan by Victor Cazanave (svg-maps), CC BY 4.0
+
+▼映像・写真提供
+・写真：NASA Johnson Space Center / Public domain（Wikimedia Commons）
+・写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）
+・写真：NASA / Public domain（Wikimedia Commons）
+・写真：Ippukucho / CC BY 3.0（Wikimedia Commons）
+・写真：Thomas Woodtli / CC BY-SA 2.0（Wikimedia Commons）
+・写真：Hurohukidaikon / CC BY 4.0（Wikimedia Commons）
+・写真：Motamota / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Tim Vickerman / Public domain（Wikimedia Commons）
+・写真：Peka / CC BY-SA 4.0（Wikimedia Commons）
+・写真：STA3816 / CC BY-SA 4.0（Wikimedia Commons）
+・写真：Heartoftheworld / CC BY-SA 3.0（Wikimedia Commons）
+・写真：Felipe Skroski / CC BY 2.0（Wikimedia Commons）
+・写真：Capella Space / CC BY 4.0（Wikimedia Commons）
+
+▼音楽
+・"Deep Relaxation" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/

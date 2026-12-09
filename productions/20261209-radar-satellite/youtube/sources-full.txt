@@ -1,0 +1,74 @@
+▼出典（全件。動画で使った事実の出典）
+・QPS研究所「プロジェクト」（SAR衛星の特徴／衛星 QPS-SAR／打上げレポート／技術力・創業者コラム） https://i-qps.net/project/
+・QPS研究所「会社概要」（代表・創業者紹介／沿革／パートナー企業／受賞歴） https://i-qps.net/company/
+・QPS研究所「プロダクト」（主要諸元：周波数・電力・観測モード） https://i-qps.net/product/
+・QPS研究所 ニュース「[打上げ予定日変更] QPS-SAR20号機『ワダツミ-Ⅱ』…2026年11月3日以降に打上げ予定」初出 2026-10-13／更新 2026-10-28 https://i-qps.net/news/4116/
+・QPS研究所 ニュース「2026年11月3日（日本時間）にQPS-SAR20号機『ワダツミ-Ⅱ』が打ち上げられ、初交信に成功しました」2026-11-03 https://i-qps.net/news/4144/
+・QPS研究所 ニュース「QPS-SAR20号機『ワダツミ-Ⅱ』による初画像（ファーストライト）として、高精細モード画像を公開」2026-11-25 https://i-qps.net/news/4179/
+・QPS研究所 ニュース「2026年11月14日（日本時間）にQPS-SAR19号機『ヤマツミ-Ⅱ』が打ち上げられ、初交信に成功しました」2026-11-14 https://i-qps.net/news/4163/
+・QPS研究所 ニュース「QPS-SAR19号機『ヤマツミ-Ⅱ』のアンテナ展開成功のお知らせ」2026-11-14 https://i-qps.net/news/4164/
+・QPS研究所 ニュース「QPS-SAR19号機『ヤマツミ-Ⅱ』による初画像（ファーストライト）として、高精細モード画像を公開」2026-11-30 https://i-qps.net/news/4208/
+・QPS研究所 ニュース「小型SAR衛星3号機および4号機『アマテル-I、-II』 衛星打上げについて」2022-10-12 https://i-qps.net/news/850/
+・QPS研究所 ニュース「QPS研究所創業20周年に寄せて」（大西俊輔の署名文）2025-06-16 https://i-qps.net/news/2855/
+・QPS研究所 ニュース「【移転レポート】『次へ繋ぐ』―QPSグループ新オフィスのご紹介」2026-07-14 https://i-qps.net/news/3803/
+・QPS研究所 ニュース「QPS研究所の新研究開発拠点『Q-SIP』についてお知らせ　〜衛星開発・製造の事業強化に向けてまもなく稼働開始〜」2024-10-28 https://i-qps.net/news/2278/
+・QPS研究所 ニュース「内閣府主催『第7回宇宙開発利用大賞』NPO法人円陣スペースエンジニアリングチーム(e-SET）が地域特別賞受賞」2026-03-18 https://i-qps.net/news/3491/
+・QPS研究所 ニュース「令和8年熊本地震のための緊急観測について」2026-08-05 https://i-qps.net/news/3906/
+・QPS研究所「事業計画及び成長可能性に関する事項」2023-12-06（東証開示PDF）https://www2.jpx.co.jp/disc/55950/140120231205599247.pdf
+・QPS研究所「事業計画及び成長可能性に関する事項（2025/5期 決算説明資料）」2025-07-11（東証開示PDF）https://www2.jpx.co.jp/disc/55950/140120250709511074.pdf
+・QPSホールディングス「有価証券届出書（参照方式）」2026-03-06（EDINET）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XPF3.pdf
+・ログミーFinance「QPSホールディングス 2027年5月期第1四半期決算説明」開催 2026-10-14 https://finance.logmi.jp/articles/385984
+・ログミーFinance「QPSホールディングス 2026年5月期決算説明」開催 2026-07-15 https://finance.logmi.jp/articles/385377
+・内閣府「第7回 宇宙開発利用大賞」受賞事例（地域特別賞：NPO法人円陣スペースエンジニアリングチーム）2026-03 https://www8.cao.go.jp/space/prize/seventh/14.pdf
+・久留米市「久留米市商工労働ニュース 66号（2022年 秋）」p.3「久留米市で宇宙産業に携わる企業」https://www.city.kurume.fukuoka.jp/1090sangyou/2020shoukougyou/3070news/files/vol.66_P03.pdf
+・福岡県「株式会社QPS研究所の新研究開発拠点『Q-SIP』を視察しました」2025-08-28 https://www.pref.fukuoka.lg.jp/contents/qps-20250828.html
+・九州大学 プレスリリース「九州大学名誉教授 八坂哲雄様より (株)QPS研究所の株式200万株をご寄附いただく契約を締結しました」2025-08-07 https://www.kyushu-u.ac.jp/f/62927/25_0807_03.pdf
+・Forbes JAPAN（BrandVoice＝広告記事、EY Japan提供）「世界を驚かす宇宙産業クラスターを九州に築く、QPS研究所の挑戦」2024-11-12 https://forbesjapan.com/articles/detail/74593
+・TNCテレビ西日本（福岡TNCニュース）「久留米の町工場から宇宙へ…民間ロケット『カイロス3号』に託した“小さな箱”　打ち上げ失敗も『次につながる一歩』福岡」2026-03-05 https://news.tnc.co.jp/news/articles/NID2026030529451
+・RKB毎日放送「幸せを届ける衛星　福岡発宇宙ベンチャー企業の挑戦」2022-01-23 https://rkb.jp/article/60013/
+・有限会社カネクラ加工 ホームページ https://kanekura-kk.jimdofree.com/
+・SatNews「Rocket Lab Completes 100th Electron Launch with 11th Mission for iQPS」2026-11-16 https://satnews.com/2026/11/16/rocket-lab-completes-100th-electron-launch-with-11th-mission-for-iqps/
+・福岡県 記者発表資料「『NPO法人円陣スペースエンジニアリングチーム（e-SET）』が第７回宇宙開発利用大賞『地域特別賞』を受賞！～４月１５日（水）に服部知事、藏内議長を訪問します～」2026-04-13 https://www.pref.fukuoka.lg.jp/press-release/esethyoukei.html
+・QPSホールディングス「事業計画及び成長可能性に関する事項（2026/5期 決算説明資料）」2026-07-14 https://ssl4.eir-parts.net/doc/464A/tdnet/2851803/00.pdf
+・株探「QPSHD、今期営業は黒字浮上へ」2026-07-14 https://s.kabutan.jp/news/k202607140108/
+・QPSホールディングス 適時開示「『衛星コンステレーションの整備・運営等事業』落札に関するお知らせ」2025-12-25 https://ssl4.eir-parts.net/doc/464A/tdnet/2735159/00.pdf
+・QPSホールディングス 適時開示「（開示事項の経過）防衛省『衛星コンステレーションの整備・運営等事業』における画像データ取得業務の委託契約締結のお知らせ」2026-02-20 https://ssl4.eir-parts.net/doc/464A/tdnet/2766384/00.pdf
+・防衛省「衛星コンステレーションの整備・運営等事業 事業契約の内容の公表について」2026-02-20 https://www.mod.go.jp/j/budget/release/pfi/satellite_constellation/pdf/20260220_02.pdf
+・QPSホールディングス 適時開示「第三者割当による新株式の発行並びに主要株主及び主要株主である筆頭株主の異動に関するお知らせ」2026-03-06 https://ssl4.eir-parts.net/doc/464A/tdnet/2773454/00.pdf
+・QPS研究所 ニュース「国土交通省 中小企業イノベーション創出推進事業（SBIR）に採択されました」2024-04-25 https://i-qps.net/news/1969/
+・QPS研究所 ニュース「令和6年能登半島地震エリアに関する衛星画像提供について」2024-01-05 https://i-qps.net/news/1614/
+・国土技術政策総合研究所（梅原剛・上仙靖・徳武祐斗）「SAR衛星画像を活用した道路被災状況把握の適用性に関する研究 〜令和６年能登半島地震における検証〜」国総研レポート2025 https://www.nilim.go.jp/lab/bcg/siryou/2025report/ar2025hp027.pdf
+・マイナビニュース TECH+（秋山文野）「地球観測衛星は元日の能登半島地震をどう見たのか？ - 衛星リモセンの必要性」2024-05-25 https://news.mynavi.jp/techplus/article/20240525-2952279/
+・QPS研究所 ニュース「QPS研究所は日本工営と霧島新燃岳の噴火状況を衛星で調査」2025-07-23 https://i-qps.net/news/3023/
+・QPS研究所 ニュース「民間企業3社・久留米市と5者間の官民連携による水害対策の実証実験協定を締結」2025-09-30 https://i-qps.net/news/3156/
+・QPS研究所 ニュース「米国Rocket Lab社とさらに小型SAR衛星3機分の打上げに関して契約を締結〜衛星コンステレーション計画を拡大させ、膨らむデータ需要に応える〜」2026-07-30 https://i-qps.net/news/3883/
+・QPS研究所 適時開示「小型SAR衛星QPS-SAR５号機の状況に関するお知らせ」2024-09-11 https://ssl4.eir-parts.net/doc/5595/tdnet/2500693/00.pdf
+・QPS研究所 適時開示「小型SAR衛星QPS-SAR５号機の復旧状況に関するお知らせ」2025-07-11 https://ssl4.eir-parts.net/doc/5595/tdnet/2654409/00.pdf
+・QPS研究所 ニュース「小型SAR衛星QPS-SAR5号機『ツクヨミ-Ⅰ』商用運用の再開に関するお知らせ」2026-02-12 https://i-qps.net/news/3446/
+・QPS研究所 ニュース「QPS-SAR2号機『イザナミ』の運用に関するお知らせ」2024-04-12 https://i-qps.net/news/1936/
+・JST サイエンスポータル「イプシロン6号機打ち上げ失敗」2022-10-12 https://scienceportal.jst.go.jp/newsflash/20221012_n01/
+・文部科学省「イプシロンロケット6号機の打上げ失敗の原因究明について」https://www.mext.go.jp/a_menu/kaihatu/space/jigyou/detail/1347482_00010.htm
+・JAXA（文部科学省 宇宙開発利用部会 第66回 資料66-1）「陸域観測技術衛星２号(ALOS-2)プロジェクト終了審査の結果について」2022-04-22 https://www.mext.go.jp/content/20220422-mxt_uchukai01-000022172_2.pdf
+・JAXA（同部会 第86回 資料86-2-2）「先進レーダ衛星『だいち4号』(ALOS-4)の開発状況について」2024-04-23 https://www.mext.go.jp/content/20240423-mxt_uchukai01-000035589_4.pdf
+・JAXA（同部会 第91回資料）「先進レーダ衛星『だいち4号』（ALOS-4）の打上げ以降の経過について」2024-10-28 https://www.mext.go.jp/content/20241028-mxt_uchukai01-000038568_1.pdf
+・内閣府 宇宙政策委員会 第94回 資料1-4（令和4年度 宇宙関係予算 概算要求の概要）https://www8.cao.go.jp/space/comittee/dai94/siryou1_4.pdf
+・日刊工業新聞 ニュースイッチ「九州大発の宇宙ベンチャー、10分刻みの世界地図構築へ」2018-04-23 https://newswitch.jp/p/12714
+・QPS研究所 ニュース「[打上げ予定日変更] 小型SAR衛星QPS-SAR19号機『ヤマツミ-Ⅱ』…2026年11月14日以降に打上げ予定」2026-11-03 https://i-qps.net/news/4102/
+・JAXA（同部会 第75回 資料75-1-1別添）「イプシロンロケット6号機 打上げ失敗の原因究明に係る報告書」2023-05-24 https://www.mext.go.jp/content/20230524-mxt_uchukai01-000029982_3.pdf
+・QPS研究所 ニュース「QPS研究所、KSAT（Kongsberg Satellite Services）社と更なる長期的パートナーシップ契約を締結」2026-06-03 https://i-qps.net/news/3668/
+・ICEYE プレスリリース「Three new ICEYE satellites, including one for MDA CHORUS™, successfully launched」2026-12-04 https://www.iceye.com/newsroom/press-releases/three-new-iceye-satellites-including-one-for-mda-chorus-successfully-launched
+・ICEYE プレスリリース「ICEYE leads a new era of sovereign intelligence from space with €1B funding round」2026-06-09 https://iceye.com/newsroom/press-releases/iceye-leads-a-new-era-of-sovereign-intelligence-from-space-with-1b-funding-round
+・Rheinmetall プレスリリース「Rheinmetall and ICEYE win billion-euro contract for space reconnaissance」2025-12-18 https://www.rheinmetall.com/en/media/news-watch/news/2025/12/2025-12-18-rheinmetall-and-iceye-win-billion-euro-contract-for-space-reconnaissance
+・IHI ニュースリリース（PR TIMES配信）「IHIの衛星コンステレーション計画においてデータ取得開始」2026-05-28 https://prtimes.jp/main/html/rd/p/000000321.000089117.html
+・Via Satellite「NOAA Eliminates Certain Restrictions on Commercial Remote Sensing Companies」2023-08-07 https://www.satellitetoday.com/government-military/2023/08/07/noaa-eliminates-certain-restrictions-on-commercial-remote-sensing-companies/
+・米商務省 宇宙商業局（NOAA）「NOAA Eliminates Restrictive Operating Conditions From Commercial Remote Sensing Satellite Licenses」2023-08-07 https://space.commerce.gov/noaa-eliminates-restrictive-operating-conditions-from-commercial-remote-sensing-satellite-licenses/
+・space connect（日本の宇宙ビジネス専門メディア）Synspective の14号機打ち上げの記事 2026-11-27 https://space-connect.jp/synspective-strix14/
+・米財務省 プレスリリース jy1220「Treasury Sanctions Russian Proxy Wagner Group as a Transnational Criminal Organization」2023-01-26 https://home.treasury.gov/news/press-releases/jy1220
+・China Daily（新華社配信）「China builds large commercial radar satellite constellation」2024-12-24 https://www.chinadaily.com.cn/a/202412/24/WS676a04f0a310f1265a1d4870.html
+・Via Satellite「Capella, Iceye US, and Umbra Receive NRO Commercial SAR Contracts」2026-08-05 https://www.satellitetoday.com/government-military/2026/08/05/capella-iceye-us-and-umbra-receive-nro-commercial-sar-contracts/
+・内閣府宇宙開発戦略推進事務局「各国の宇宙開発動向」2026年9月（2026年8月時点）宇宙政策委員会 第124回 参考資料1 https://www8.cao.go.jp/space/comittee/dai124/sankou1.pdf
+・内閣府 宇宙政策委員会 第108回 資料3「宇宙戦略基金の創設」 https://www8.cao.go.jp/space/comittee/dai108/siryou3.pdf
+・防衛省（お知らせ）「衛星コンステレーションの整備・運営等事業 民間事業者の選定について」2025-12-24 https://www.mod.go.jp/j/press/news/2025/12/24a.pdf
+・パナソニック ホールディングス ニュースリリース「パナソニックHD、ガラス型ペロブスカイト太陽電池の本格量産計画を一年前倒し、2029年4月より長浜拠点で生産開始」2026-10-20 https://news.panasonic.com/jp/press/jn261020-1
+・パナソニック ストーリー「窓や壁がエネルギーを生み出す ガラス型ペロブスカイト太陽電池、本格量産への挑戦」2026-11-24 https://news.panasonic.com/jp/stories/19179
+・資源エネルギー庁 新エネルギー課「ペロブスカイト太陽電池の導入促進について」2026年4月 https://www.env.go.jp/content/000395593.pdf
