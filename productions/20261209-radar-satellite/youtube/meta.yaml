@@ -30,12 +30,12 @@ thumbnail_ai:                    # 文字まで入った AI 一枚絵（参考�
   - name: a                      # 下に2行（黄→水色）。第1案
     line1: "夜も雲も見える衛星"
     line2: "九州の町工場から"     # 北部九州を中心に25社以上（会社によれば）。組立は福岡市近郊
-    scene: "The main subject: a huge compact radar satellite in orbit high in the sky, a small cube-shaped body with two solar panels and a large gleaming silver umbrella-like parabolic dish antenna made of thin curved spring ribs and fine metal mesh, fully deployed (a generic original design with no markings). A bright cyan radar beam shoots from the dish straight down through a thick layer of dark storm clouds, lighting up a small Japanese town at night below the clouds. On the ground at the right, a modest Japanese machine shop with its shutter open, workers small and seen from behind."
+    scene: "The main subject: a huge compact radar satellite in orbit high in the sky, a small cube-shaped body with two solar panels and a large gleaming silver umbrella-like parabolic dish antenna made of thin curved spring ribs and fine metal mesh, fully deployed (a generic original design with no markings). A bright cyan radar beam shoots from the dish straight down through a thick layer of dark storm clouds, revealing a small Japanese town hidden in the deep shadow beneath the clouds. On the ground at the right, a modest Japanese machine shop with its shutter open, workers small and seen from behind."
   - name: b                      # 赤い札＋白い箱
     layout: label
     line1: "夜でも撮れる"
     line2: "九州の町工場の衛星"
-    scene: "The main subject: a huge compact radar satellite with a large gleaming silver umbrella-like parabolic mesh dish antenna (a generic original design with no markings), floating above a sea of thick clouds, with the right half of the scene at night under a starry sky and the left half in bright daylight. Glowing cyan radar waves ripple down from the dish through the clouds. Far below, the coastline and green hills of Kyushu with a small factory."
+    scene: "The main subject: a huge compact radar satellite with a large gleaming silver umbrella-like parabolic mesh dish antenna (a generic original design with no markings), floating above a sea of thick clouds; the sky behind it is split diagonally, bright sunny blue on the left and a deep starry night on the right. Glowing cyan radar waves ripple down from the dish through the clouds. Far below, the coastline and green hills of Kyushu with a small factory."
   - name: c                      # 下に2行。仕組み（傘のように開くアンテナ）を主役に
     line1: "夜と雲の死角が消える!?"
     line2: "傘のように開くアンテナ"   # 直径約80cmに畳んで、宇宙でバネの力で約2秒で3.6mに開く（会社によれば）
