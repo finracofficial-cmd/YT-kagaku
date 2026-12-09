@@ -116,6 +116,15 @@
       "status": "submitted",
       "run": "productions/20261209-radar-satellite/runs/preview.svrun",
       "placeholder_voice": false
+    },
+    {
+      "id": "bld_20261209T035423069Z_5CE4A6D54E",
+      "stage": "part",
+      "paid_requests": 0,
+      "submitted": "2026-12-09T03:54:43",
+      "status": "submitted",
+      "run": "productions/20261209-radar-satellite/runs/preview.svrun",
+      "placeholder_voice": false
     }
   ],
   "durations": {
@@ -744,7 +753,8 @@
   },
   "placeholder_voice": false,
   "parts": {
-    "aaaf05d6": "bld_20261209T033513835Z_F92D6F9CE1"
+    "aaaf05d6": "bld_20261209T033513835Z_F92D6F9CE1",
+    "1ca457a2": "bld_20261209T035423069Z_5CE4A6D54E"
   },
   "usage": [
     {
