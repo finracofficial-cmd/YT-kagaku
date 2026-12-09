@@ -166,6 +166,15 @@
       "run": "productions/20261209-radar-satellite/runs/preview.svrun",
       "placeholder_voice": false,
       "finished": "2026-12-09T06:25:49.808Z"
+    },
+    {
+      "id": "bld_20261209T064416810Z_D924E57D67",
+      "stage": "short",
+      "paid_requests": 0,
+      "submitted": "2026-12-09T06:44:18",
+      "status": "submitted",
+      "run": "productions/20261209-radar-satellite/runs/preview.svrun",
+      "placeholder_voice": false
     }
   ],
   "durations": {
@@ -838,5 +847,10 @@
       "ch10": 32366,
       "ch11": 34686
     }
+  },
+  "final_raw": "productions/20261209-radar-satellite/build/final-parts.mkv",
+  "final_video": "productions/20261209-radar-satellite/output/20261209-radar-satellite.mp4",
+  "shorts": {
+    "e52d39be": "bld_20261209T064416810Z_D924E57D67"
   }
 }
