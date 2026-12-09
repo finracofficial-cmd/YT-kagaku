@@ -1,0 +1,689 @@
+# 絵コンテ（映像と読み上げの正本）。書き方は channel/style/storyboard-guide.md、例は templates/episode.example.yaml
+# text は script.md の文そのまま（変えない）。素材の優先順: Wikimedia Commons（自由ライセンス）→ 無料の実写（Pexels の stock・provider・pick）
+# → AI写真（prompt。有料・承認制）。video の prompt は無料素材が取れないときの代わり（通常は描かれない）。
+# 素材の権利（2026-12-09・厳守）:
+#  - QPS研究所の画像・映像は使わない（サイトに「当社の許諾を得ずに…利用されることのないよう」、プレス素材は報道関係者向けのパスワード制）。
+#    テレビ・新聞などの報道の映像と写真、ロケット・ラボ、JAXA、福岡県、そのほかの会社の素材も使わない。オーナーが正式な許諾を得たら差し替える。
+#  - 使うもの: Pexels（stock・provider・pick）と、Wikimedia Commons の CC BY / CC BY-SA / パブリックドメイン（source に owner・basis・credit）。
+#    レーダー画像は、アメリカの Umbra 社・Capella 社が CC BY 4.0 で公開したものだけ。必ず label に「例（アメリカ・〇〇社）」と書き、
+#    QPS の画像や太宰府の画像としては見せない。NASA の「TROPICS Rocket Launch」の写真は使わない（ロケット・ラボの写真の可能性）。
+#    NASA の写真は宇宙ステーションからの地球（パブリックドメイン。ロゴ・人物なし）。JAXA の宇宙飛行士が撮った写真は使わない。
+#  - AI 写真（prompt だけの photo）は有料。本編で6枚まで（s027・s032・s058・s059・s065・s131）。特定の機体に見えない一般的な設計、
+#    ロゴ・文字・国旗なし、顔のわかる人物なし。label に「イメージ」。実在の人物の顔は作らない（人物は name の札だけ）。
+#  - 図表カードの数字と注記は research/facts.md と一致させる（会社によれば／目標／計算）。「世界一」とは言わない。
+# 権利台帳は ep.py youtube が youtube/sources.md に出す（公開前にオーナーが全件確認）。
+slug: 20261209-radar-satellite
+title: 小型レーダー衛星は「夜と雲で見えない宇宙の目」を過去のものにするのか…九州の町工場25社以上と作る、夜も雲の下も見える衛星
+next: ペロブスカイト太陽電池…パナソニックが長浜で『発電する窓』を量産へ
+chapters:
+- title: null
+  scenes:
+  - text: 夜でも雲の下でも見える衛星を、九州の町工場が支えています。
+    visual:
+      type: video
+      stock: satellite orbit earth
+      provider: pexels
+      pick: 1
+      headline: {text: 夜も雲も見える衛星, style: plain}
+      label: 人工衛星（イメージ）
+      prompt: A small satellite orbiting above the Earth at sunrise, thin blue atmosphere, black space.
+  - text: 2026年11月27日、
+    visual: {type: video, stock: night sky clouds moon, provider: pexels, pick: 5, prompt: A moonlit cloudy night sky with dramatic clouds drifting.}
+  - text: 福岡県[[太宰府市|だざいふし]]。曇り空の深夜に、
+    visual: {type: map, pref: 福岡県, name: 太宰府市, sub: 2026年11月27日 23時33分・くもり}
+  - text: この町が宇宙から写されました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/The_Korea_Strait_separates_Busan%2C_Korea%2C_and_Fukuoka%2C_Japan_%28iss072e436132%29.jpg/1920px-The_Korea_Strait_separates_Busan%2C_Korea%2C_and_Fukuoka%2C_Japan_%28iss072e436132%29.jpg', owner: NASA Johnson Space Center, basis: Public domain（Wikimedia Commons）, credit: 写真：NASA Johnson Space Center / Public domain（Wikimedia Commons）}
+      label: 夜の福岡と釜山（国際宇宙ステーションからカメラで・NASA）
+  - text: ただし、カメラで撮った写真ではありません。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/25_cm_SAR_image_of_the_downtown_skyline_of_Cleveland%2C_Ohio.jpg/1920px-25_cm_SAR_image_of_the_downtown_skyline_of_Cleveland%2C_Ohio.jpg', owner: 'Umbra Lab, Inc.', basis: CC BY 4.0（Wikimedia Commons）, credit: '写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）'}
+      frame: blur
+      headline: {text: カメラの写真ではない, style: glitch}
+      label: レーダー画像の例（アメリカ・Umbra社）
+  - text: 衛星が自分で電波を当て、はね返りで描いた画像です。
+    visual: {type: video, stock: satellite dish, provider: pexels, pick: 9, prompt: 'A satellite orbiting the Earth against a starry background, bright sun flare.'}
+  - text: 細かさは46センチ。
+    visual:
+      type: video
+      stock: earth at night from space
+      provider: pexels
+      pick: 3
+      bignum: {value: '46', unit: センチ, label: マス目の細かさ（高精細モード）}
+      prompt: The Earth rotating in space, half in shadow, black background.
+  - text: '[[A4|エーよん]]の紙を縦に1枚半並べたほどのマス目で描きます。'
+    visual: {type: video, stock: paper documents office, provider: pexels, pick: 6, prompt: 'A stack of white paper sheets on a desk, soft daylight.'}
+  - text: カメラの衛星は、夜と雲の下を写せません。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/ISS-45_Japan_night_view.jpg/1920px-ISS-45_Japan_night_view.jpg', owner: NASA, basis: Public domain（Wikimedia Commons）, credit: 写真：NASA / Public domain（Wikimedia Commons）}
+      label: カメラで撮った夜の日本（国際宇宙ステーションから・NASA）
+  - text: 会社によれば、地球のおよそ75パーセントは、いつ見ても夜か悪天候の下にあります。
+    visual:
+      type: video
+      stock: earth at night from space
+      provider: pexels
+      pick: 1
+      bignum: {value: 約75, unit: '%', label: いつ見ても夜か悪天候（会社によれば）}
+      prompt: The night side of the Earth seen from orbit, city lights glowing under thin clouds.
+  - text: ここで不思議なのは、アンテナの作り手です。骨はバネの会社、網は車の内装などを縫う会社でした。その理由は後でお話しします。
+    transition: flash
+    visual:
+      type: video
+      stock: sewing machine
+      provider: pexels
+      pick: 3
+      link: {left: 骨＝バネの会社, right: 網＝縫う会社}
+      prompt: Close-up of hands guiding fabric through a heavy-duty sewing machine, warm light.
+  - text: 動画の最後に、小さなレーダー衛星は「夜と雲で見えない宇宙の目」を過去のものにするのか、私の答えをお話しします。
+    visual: {type: video, stock: earth at night from space, provider: pixabay, pick: 3, prompt: 'The night side of the Earth seen from orbit, city lights glowing under thin clouds.'}
+- title: マンションの一室から
+  scenes:
+  - text: マンションの一室から。2005年6月。会社によれば、60代の3人が、マンションの小さな一室にホワイトボードを1枚置いて、会社を始めました。
+    transition: flash
+    visual: {type: title, stock: apartment building night, provider: pexels, pick: 9, prompt: A quiet residential apartment building at night with a few lit windows.}
+  - text: 中心は、ロケットと大型の通信衛星を作ってきた、九州大学の名誉教授、[[八坂哲雄|やさかてつお]]さん。
+    visual:
+      type: video
+      stock: radio telescope
+      provider: pexels
+      pick: 0
+      name: {name: 八坂 哲雄, role: 九州大学 名誉教授（創業者）}
+      prompt: A large dish antenna in a field of purple flowers under a cloudy sky.
+  - text: ほかの2人も、無人の飛行機の研究者と、[[三菱重工業|みつびしじゅうこうぎょう]]でロケットを作ってきた技術者でした。
+    visual: {type: video, stock: drone flying, provider: pexels, pick: 5, prompt: A small drone flying in the sky at sunset.}
+  - text: 目的は、「九州に宇宙産業を根付かせる」こと。九州大学では1995年から小さな衛星を作っていて、会社はその技術を受け継いで生まれました。
+    visual:
+      type: video
+      stock: fukuoka
+      provider: pexels
+      pick: 0
+      headline: {text: 九州に宇宙産業を根付かせる, style: marker}
+      label: 福岡市
+      prompt: A calm river and low-rise cityscape in Fukuoka, Japan, daylight.
+  - text: 創業者たちは九州じゅうの会社を回り、宇宙の技術を伝えてきたと、会社は書いています。
+    visual: {type: video, stock: lathe machining, provider: pexels, pick: 8, prompt: 'A craftsman''s hands working at a metal lathe, close-up, warm light.'}
+  - text: 普通に考えれば、無謀な挑戦です。60代の3人が、マンションの一室から、九州に宇宙産業を根付かせようというのですから。
+    visual: {type: video, stock: apartment building night, provider: pexels, pick: 1, frame: dark, prompt: A night cityscape with residential buildings and lit windows.}
+  - text: 会社の名前は、[[QPS研究所|キューピーエスけんきゅうじょ]]。英語の名前の頭文字で、「九州の宇宙の先駆者」という意味です。本社は、福岡市中央区[[長浜|ながはま]]にあります。
+    visual: {type: map, pref: 福岡県, name: QPS研究所, sub: 本社 福岡市中央区長浜, note: iQPS＝Institute for Q-shu Pioneers of Space（九州の宇宙の先駆者）}
+  - text: 今の社長は、[[大西俊輔|おおにししゅんすけ]]さん。九州大学の大学院生のころから、50キロ級の衛星づくりで学生のリーダーを務め、2014年に打ち上げを成功させました。
+    visual:
+      type: video
+      stock: soldering circuit board
+      provider: pexels
+      pick: 2
+      name: {name: 大西 俊輔, role: 社長, org: QPS研究所}
+      prompt: Hands working on an electronic circuit board with a soldering iron, close-up.
+  - text: 2013年に入社し、半年後に社長になっています。[[八坂|やさか]]さんは、大学の恩師です。
+    visual: {type: video, stock: engineering students workshop, provider: pexels, pick: 0, frame: grid, prompt: 'Hands of an engineering student working on a breadboard circuit, close-up.'}
+  - text: 小さなレーダー衛星の開発に乗り出したのは2015年。最初の画像が撮れたのは、2021年3月の2号機でした。創業から約16年です。
+    visual:
+      type: timeline
+      title: 創業から最初の画像まで
+      items:
+      - {when: 2005年, text: 創業}
+      - {when: 2015年, text: 開発に着手}
+      - {when: 2019年, text: 1号機}
+      - {when: 2021年, text: 最初の画像（2号機）}
+      - {when: 2022年, text: 2機を失う}
+      - {when: 2026年, text: 18機目}
+      now: 3
+  - text: 2022年10月12日、鹿児島県の[[内之浦|うちのうら]]。社長はこの打ち上げを、「九州で製造された衛星を九州から打上げるという機会」だったと書いています。
+    visual: {type: quote, text: この度の打上げは九州で製造された衛星を九州から打上げるという機会でもあり、福岡市内で開催されたパブリックビューイングで皆様と一緒に見守っておりました。, who: 大西俊輔 社長, role: QPS研究所, note: 2022年10月12日 イプシロンロケット6号機の打ち上げの後（会社の発表）}
+  - text: けれど[[JAXA|ジャクサ]]のイプシロンロケット6号機は、姿勢が乱れ、打ち上げから7分足らずで[[指令破壊|しれいはかい]]されました。3号機と4号機、2機の衛星が失われました。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/UchinouraSpaceCenterControlCenterAndParabolaAntenna.JPG/1920px-UchinouraSpaceCenterControlCenterAndParabolaAntenna.JPG', owner: Ippukucho, basis: CC BY 3.0（Wikimedia Commons）, credit: 写真：Ippukucho / CC BY 3.0（Wikimedia Commons）}
+      frame: blur
+      label: 内之浦宇宙空間観測所（鹿児島県肝付町）
+  - text: この失敗の後、会社は14機を打ち上げ、ロケットの打ち上げはすべて成功しています。これまでに打ち上げたのは18機。
+    visual:
+      type: video
+      stock: satellite orbit earth
+      provider: pixabay
+      pick: 2
+      panel:
+        title: QPS研究所の衛星
+        items: [打ち上げた数 18機, 失敗の後の14機は すべて成功, 動いている 11機（10月半ば）]
+        side: left
+      prompt: A satellite with solar panels orbiting above the night side of the Earth.
+  - text: 会社の発表では、10月半ばの時点で11機が動いていて、11月にさらに2機を打ち上げました。
+    visual: {type: video, stock: earth clouds from space, provider: pexels, pick: 0, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+  - text: 衛星を組み立てる工場は、福岡市の近くにあります。場所は公表されていません。
+    visual: {type: photo, prompt: 'A deployable mesh antenna folded into a compact silver drum about 80 centimeters wide and 15 centimeters tall, resting on a white workbench in a bright clean room, two technicians in white cleanroom suits seen from behind at a distance, soft white light, clean and precise, generic original design, no logos, no text.', label: 組み立ての拠点（イメージ・場所は非公表）}
+  - text: 広さは約4,500平方メートルで、それまでの工場の10倍以上です。会社によれば、作れる衛星の数は、年4機から最大10機に増えました。
+    visual:
+      type: video
+      stock: clean room
+      provider: pexels
+      pick: 0
+      link: {left: 年4機, right: 最大 年10機}
+      label: イメージ
+      prompt: A wide bright high-tech manufacturing hall with white machines, clean and quiet.
+  - text: 私の工場でも、機械を1台入れるたびに、段取りを全部やり直しました。広さが10倍の工場を回すのは、それだけで大仕事です。
+    visual: {type: video, stock: lathe machining, provider: pexels, pick: 0, frame: blur, prompt: 'A craftsman''s hands working at a metal lathe, close-up, warm light.'}
+  - text: では、夜でも雲の下でも見えるこの衛星は、何に使われているのでしょうか？
+    visual: {type: video, stock: night sky clouds moon, provider: pexels, pick: 2, prompt: Moonlight shining through moving clouds at night.}
+- title: null
+  scenes:
+  - text: 私は東京・[[大田区|おおたく]]の町工場で四十五年、[[旋盤|せんばん]]で金属を削ってきました。工場では、こう教わりました。「試作は腕、量産は技術。」
+    transition: flash
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 5
+      headline: {text: 試作は腕、量産は技術, style: marker}
+      prompt: A craftsman's hands working at a metal lathe, close-up, warm light.
+  - text: 今日は、九州の町工場が支える、小さなレーダー衛星の話です。1機ずつの試作を抜けて、何十機をそろえる量産にたどり着けるのか。
+    visual:
+      type: photo
+      prompt: Several identical small satellite bodies, each about 80 centimeters wide, being assembled side by side on stands in a bright clean room, technicians in white cleanroom suits seen from behind, folded silver antennas on a cart, cool white light, generic original design, no logos, no text.
+      link: {left: 1機ずつの試作, right: 何十機の量産}
+      label: イメージ
+  - text: 会社の名前、作っている場所、今どこまで来ているか。この3つは必ずお伝えします。
+    visual:
+      type: video
+      stock: fukuoka
+      provider: pexels
+      pick: 7
+      panel:
+        title: 毎回お伝えすること
+        items: [会社の名前, 作っている場所, 今どこまで来ているか]
+        side: right
+      prompt: A bridge over a river with an urban skyline in a Japanese city, daylight.
+  - text: 始める前に、ひとつ聞かせてください。[[QPS研究所|キューピーエスけんきゅうじょ]]という名前を、今日より前に聞いたことがありましたか。あるか、ないか、一言コメントで教えてください。
+    visual: {type: video, stock: smartphone typing, provider: pexels, pick: 4, prompt: 'Hands typing a message on a smartphone, close-up, soft light.'}
+  - text: 九州の方は、地元の工場が衛星の部品を作っていると知っていたかどうかも、ぜひ教えてください。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Itoshima%2C_Fukuoka_%2831153034130%29.jpg/1920px-Itoshima%2C_Fukuoka_%2831153034130%29.jpg', owner: Thomas Woodtli, basis: CC BY-SA 2.0（Wikimedia Commons）, credit: 写真：Thomas Woodtli / CC BY-SA 2.0（Wikimedia Commons）}
+      frame: blur
+      label: 福岡県糸島市
+- title: 真夜中の能登半島
+  scenes:
+  - text: 真夜中の能登半島。2024年1月、能登半島地震。1月5日の深夜1時10分、[[QPS研究所|キューピーエスけんきゅうじょ]]の衛星は、[[輪島市|わじまし]]を46センチの細かさで撮りました。
+    transition: flash
+    visual: {type: title, stock: night sky clouds moon, provider: pexels, pick: 4, prompt: Time-lapse of dark clouds moving across the night sky over the sea.}
+  - text: 会社は、能登の画像を、国の行政機関と報道機関に提供しています。報道によれば、このとき役割分担ができました。
+    visual: {type: map, pref: 石川県, name: 輪島市, sub: 2024年1月5日 深夜1時10分に撮影（会社の発表）}
+  - text: '[[JAXA|ジャクサ]]の大型衛星「だいち2号」が、広い範囲から被害の場所を見つけます。その場所を、[[QPS|キューピーエス]]の衛星が細かく撮るのです。'
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/R6_noto_earthquake_wajima_hotel-as-distribution-center_2024-02-17_1.jpg/1920px-R6_noto_earthquake_wajima_hotel-as-distribution-center_2024-02-17_1.jpg', owner: Hurohukidaikon, basis: CC BY 4.0（Wikimedia Commons）, credit: 写真：Hurohukidaikon / CC BY 4.0（Wikimedia Commons）}
+      link: {left: 大きな衛星 広く探す, right: 小さな衛星 細かく撮る}
+      label: 石川県輪島市（2024年2月）
+  - text: 大きな衛星と小さな衛星は、得意が違います。後継の「だいち4号」は、3メートルの細かさで、幅200キロを一度に撮れます。
+    visual: {type: video, stock: earth clouds from space, provider: pexels, pick: 3, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+  - text: '[[QPS|キューピーエス]]の衛星は、幅は約7キロですが、46センチまで見分けます。'
+    visual:
+      type: compare
+      title: 大きな衛星と小さな衛星
+      left:
+        title: だいち4号（大型）
+        items: [細かさ 3メートル, 幅 200キロ]
+      right:
+        title: QPS研究所（小型）
+        items: [細かさ 46センチ, 幅 約7キロ]
+      note: 広く見る大型と、細かく見る小型。得意が違う（QPS は高精細モード）
+  - text: 夜の火山も撮っています。2025年7月3日、[[霧島連山|きりしまれんざん]]の[[新燃岳|しんもえだけ]]が噴火しました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Shinmoedake_crater.jpg/1920px-Shinmoedake_crater.jpg', owner: Motamota, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Motamota / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 霧島連山・新燃岳の火口（写真）
+  - text: その約10時間後、夜の11時半に、衛星は火口を撮り、噴き出したものが広がった範囲を読み取りました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Tanna_Island%2C_Vanuatu_%282024-08-22-21-55-31_UMBRA-05%29.tiff/1920px-Tanna_Island%2C_Vanuatu_%282024-08-22-21-55-31_UMBRA-05%29.tiff.jpg', owner: 'Umbra Lab, Inc.', basis: CC BY 4.0（Wikimedia Commons）, credit: '写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）'}
+      frame: blur
+      label: 火山のレーダー画像の例（アメリカ・Umbra社、バヌアツ）
+  - text: そして2026年7月28日、熊本県[[美里町|みさとまち]]で震度6強を観測した地震です。
+    transition: flash
+    visual: {type: map, pref: 熊本県, name: 美里町, sub: 2026年7月28日 震度6強}
+  - text: 会社によれば、発生の直後から15回、そのうち9回は48時間以内に、緊急の観測をしました。
+    visual: {type: number, value: '15', unit: 回, label: 熊本の地震での緊急の観測, sub: うち9回は48時間以内, note: 会社の発表（2026年8月）}
+  - text: '[[八代市|やつしろし]]では、崩れた歩道橋や、駅で脱線して横倒しになった[[貨車|かしゃ]]が、画像から見分けられたと会社は公表しています。九州で作った衛星が、九州の被災地を見たのです。'
+    visual: {type: video, stock: freight train, provider: pexels, pick: 3, label: 貨物列車（イメージ）, prompt: 'Aerial view of a long freight train with cargo containers, daylight.'}
+  - text: 福岡県[[久留米市|くるめし]]では、衛星の画像と、浸水の深さを測るセンサーを組み合わせて、浸水の広がりを遠くからつかむ実証も始まりました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/View_of_Kurume_City.JPG/1920px-View_of_Kurume_City.JPG', owner: Tim Vickerman, basis: Public domain（Wikimedia Commons）, credit: 写真：Tim Vickerman / Public domain（Wikimedia Commons）}
+      frame: blur
+      label: 福岡県久留米市
+  - text: 防衛省が民間の衛星から画像を買う事業でも、この会社がレーダー画像を担っています。
+    visual: {type: video, stock: ship ocean aerial, provider: pexels, pick: 0, prompt: Aerial view of a large ship on a deep blue ocean.}
+  - text: 私の工場でも、夜中に止まった機械は、朝になって見ても原因がわからないことがありました。起きたその時の様子が見えるかどうかで、直す早さはまるで違います。
+    visual: {type: video, stock: factory at night, provider: pexels, pick: 4, prompt: 'An industrial factory at night with lights, quiet.'}
+  - text: ここで、皆さんに聞いてみたいことがあります。広く見渡す大きな衛星を1機持つのと、細かく見る小さな衛星をたくさん持つのと。
+    visual:
+      type: video
+      stock: radio telescope
+      provider: pexels
+      pick: 8
+      link: {left: 大きな衛星 1機, right: 小さな衛星 たくさん}
+      prompt: Aerial view of a large satellite dish at sunset.
+  - text: もし、どちらか一方にしかお金を使えないとしたら、皆さんはどちらを選びますか。一言でコメントに書いてください。
+    visual: {type: video, stock: smartphone typing, provider: pexels, pick: 2, prompt: 'Hands typing a message on a smartphone, close-up, soft light.'}
+  - text: では、なぜ、これまでのレーダー衛星は、あれほど大きく重かったのでしょうか？
+    visual: {type: video, stock: radio telescope, provider: pexels, pick: 3, prompt: 'A big dish antenna standing in a field among trees, daylight.'}
+- title: なぜ衛星は重かったのか
+  scenes:
+  - text: なぜ衛星は重かったのか。カメラの衛星は、太陽の光で地上を写します。レーダーの衛星は、自分で電波を出し、はね返ってきた電波をとらえて画像を作ります。
+    transition: flash
+    visual: {type: title, stock: earth clouds from space, provider: pexels, pick: 4, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+  - text: 自分で照らすので、夜でも、雲があっても撮れるのです。ところが、電波で細かく写すのは簡単ではありません。
+    visual:
+      type: compare
+      title: 光で写すか、電波で写すか
+      left:
+        title: カメラの衛星
+        items: [太陽の光で写す, 夜は写せない, 雲の下は写せない]
+      right:
+        title: レーダーの衛星
+        items: [自分で電波を当てる, 夜も撮れる, 雲があっても撮れる]
+  - text: 衛星は宇宙を動きながら電波を受け取り、アンテナを、実際よりずっと大きなアンテナのように働かせます。これを「[[合成開口|ごうせいかいこう]]」と呼びます。
+    visual: {type: video, stock: satellite in space, provider: pexels, pick: 2, prompt: 'A small satellite above the curved horizon of the Earth, white clouds below, black space.'}
+  - text: それでも、はっきり写すには、大きなアンテナとたくさんの電気が要ります。
+    visual: {type: video, stock: radio telescope, provider: pexels, pick: 6, prompt: A row of large radio telescope dishes in a wide desert plain under clouds.}
+  - text: 会社によれば、そのためレーダー衛星は1トンや2トン以上が普通で、小さくするのは無理だと言われてきました。
+    visual:
+      type: video
+      stock: radio telescope
+      provider: pexels
+      pick: 5
+      headline: {text: 1トンや2トン以上が普通, sub: 会社によれば, style: band}
+      prompt: A large mesh dish antenna in the middle of a grassy field, cloudy sky.
+  - text: '[[QPS研究所|キューピーエスけんきゅうじょ]]の答えは、開くアンテナでした。直径3.6メートルのお椀の形のアンテナを、打ち上げのときは直径約80センチ、高さ約15センチに畳みます。'
+    transition: flash
+    visual:
+      type: compare
+      title: 開くアンテナ（会社の資料）
+      left:
+        title: 打ち上げのとき
+        items: [直径 約80センチ, 高さ 約15センチ]
+      right:
+        title: 宇宙で開くと
+        items: [直径 3.6メートル, お椀の形]
+      note: 直径で約4.5倍に開く（計算）
+  - text: 宇宙に出るとバネの力で開き、会社によれば、わずか2秒で広がります。ちょうど、ボタンひとつで開く傘のようなものです。
+    visual:
+      type: photo
+      prompt: A small radar satellite in low Earth orbit with a fully deployed silver umbrella-like mesh parabolic antenna, about 3.6 meters wide and several times larger than the compact cube-shaped satellite body, thin radial ribs supporting a fine metal mesh, Earth's blue ocean and white clouds far below, black space, crisp sunlight, generic original design, no logos, no text, no flags.
+      bignum: {value: 約2, unit: 秒, label: 畳んだアンテナが開くまで（会社によれば）}
+      label: 小型レーダー衛星（イメージ）
+  - text: 骨は薄い板のバネで、布の代わりに金属の網を張っています。骨の数は、2号機までは24本。3号機からは36本に増やしました。
+    visual: {type: photo, prompt: 'A detailed engineering scale model of a small satellite with a fully opened umbrella-like mesh dish antenna on a white table, thin flat spring ribs radiating from the center like the ribs of an umbrella, fine metal mesh stretched between the ribs, compact box-shaped body at the center, soft studio light, plain white background, generic original design, no logos, no text.', frame: grid, label: 開いたアンテナの骨と網（イメージ）}
+  - text: アンテナは約30キロに重くなりましたが、お椀の形が良くなり、画質が大きく上がったといいます。衛星全体でも180キロ台で、大型の5分の1以下です。
+    visual:
+      type: compare
+      title: 衛星の重さ
+      left:
+        title: 大型のレーダー衛星
+        items: [重さ 1トン以上, 作るのに 5年以上]
+      right:
+        title: QPS研究所の衛星
+        items: [重さ 180キロ台, 作るのに 1年〜1年半]
+      note: 会社の比較表（2025年）から。重さは5分の1以下（計算）
+  - text: 旋盤でも、細くて長いものほど、刃を当てると逃げてたわみます。軽くて、しかも形が狂わない。
+    visual: {type: video, stock: lathe machining, provider: pexels, pick: 3, prompt: 'Close-up of a spinning metal part on a lathe, metal shavings, warm light.'}
+  - text: これは、ものづくりで一番難しい注文のひとつです。では、この傘の骨と網を、いったい誰が作っているのでしょうか？
+    visual: {type: video, stock: umbrella opening, provider: pexels, pick: 6, prompt: 'Close-up of an open umbrella moving in the wind, ribs visible.'}
+- title: 糸島のバネ、大川の針
+  scenes:
+  - text: '[[糸島|いとしま]]のバネ、[[大川|おおかわ]]の針。ここで、最初にお話しした不思議の答えです。アンテナの骨を作ったのは、福岡県[[糸島市|いとしまし]]のバネの会社です。'
+    transition: flash
+    visual: {type: title, stock: coil spring, provider: pexels, pick: 1, prompt: 'Close-up of a machine bending steel wire, metal parts moving, factory light.'}
+  - text: 金属の網を縫うのは、福岡県[[大川市|おおかわし]]の[[カネクラ加工|カネクラかこう]]。本来は、木の製品から車の内装の部品まで、木材の加工や[[縫製|ほうせい]]を手がける会社です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Okawa_cityscape_from_Shinden-Ohashi.jpg/1920px-Okawa_cityscape_from_Shinden-Ohashi.jpg', owner: Peka, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：Peka / CC BY-SA 4.0（Wikimedia Commons）}
+      label: 福岡県大川市
+  - text: 会社の資料によれば、この網は「1ミリのたるみもない」鏡の面を作るために、立体的に縫い上げられています。
+    visual: {type: photo, prompt: 'Extreme close-up of gloved hands carefully stitching an ultra-fine gold-colored metal mesh onto a thin curved metal spring rib with a needle, on a white workbench, shallow depth of field, soft clean light, precise craftsmanship, hands only, no faces, no text.', label: 金属の網を縫う（イメージ）}
+  - text: 衛星全体の設計と組み立て、調整に関わってきたのは、[[久留米市|くるめし]]の機械の会社です。報道によれば、ふだんはベルトコンベヤーなどを作っています。
+    visual: {type: video, stock: conveyor belt factory, provider: pexels, pick: 0, label: ベルトコンベヤー（イメージ）, prompt: 'An automated factory conveyor belt in action, close-up.'}
+  - text: 大西社長は、インタビューの中でこう話しています。「バネメーカーや部品加工企業、縫製業などの企業と共に何百回も試験を重ねて実現させました。」
+    visual: {type: quote, text: バネメーカーや部品加工企業、縫製業などの企業と共に何百回も試験を重ねて実現させました。, who: 大西俊輔 社長, role: QPS研究所, note: Forbes JAPAN のインタビュー（広告記事・2024年11月）}
+  - text: なぜ、バネや縫い物の会社だったのか。会社は、九州のものづくりの土台は自動車産業を中心に育ったと説明しています。
+    visual: {type: video, stock: car factory robots, provider: pexels, pick: 0, prompt: Robotic arms on a car assembly line in a factory.}
+  - text: 衛星の本体は自社で設計から組み立てまで管理し、50キロ圏内に経験のある協力企業が多いことが、速さの強みだと言います。
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 0, prompt: 'A CNC milling machine cutting metal with an operator nearby, factory light.'}
+  - text: まとめ役は、[[久留米市|くるめし]]など[[筑後|ちくご]]地域の中小企業の集まり、「[[円陣|えんじん]]スペースエンジニアリングチーム」です。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Kurume_Panorama_01.jpg/1920px-Kurume_Panorama_01.jpg', owner: STA3816, basis: CC BY-SA 4.0（Wikimedia Commons）, credit: 写真：STA3816 / CC BY-SA 4.0（Wikimedia Commons）}
+      frame: blur
+      label: 福岡県久留米市
+  - text: 2022年の時点で13社。精密部品、歯車、[[金型|かながた]]、熱処理、ゴムなどの会社です。宇宙に挑み始めたのは2007年、九州大学との連携がきっかけでした。
+    visual:
+      type: video
+      stock: gears
+      provider: pexels
+      pick: 2
+      panel:
+        title: 円陣スペースエンジニアリングチーム
+        items: [13社（2022年の時点）, 精密部品・歯車・金型, 熱処理・ゴム など, 2007年から宇宙に挑む]
+        side: right
+      prompt: Close-up of industrial machine components and gears in operation.
+  - text: 内閣府は、この集まりが、わずか一年弱での衛星の開発を支えたと評価しています。
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 6, prompt: Precision engineering with a CNC machine in a small workshop.}
+  - text: 2026年3月には、[[宇宙開発利用大賞|うちゅうかいはつりようたいしょう]]で新しくできた「地域特別賞」の、第1号に選びました。ドラマになぞらえて、「[[下町|したまち]]衛星」と呼ばれることもあります。
+    visual:
+      type: video
+      stock: lathe machining
+      provider: pexels
+      pick: 6
+      headline: {text: 下町衛星, sub: 宇宙開発利用大賞「地域特別賞」第1号（2026年3月）, style: box}
+      prompt: A precision CNC milling machine in action, metal chips flying.
+  - text: 会社によれば、協力企業は、北部九州を中心に全国25社以上。2022年の報道では、福岡の町工場21社の技術が詰まっていると紹介されました。
+    visual:
+      type: map
+      pref: [福岡県, 佐賀県]
+      name: 協力企業 25社以上
+      sub: 北部九州を中心に全国（会社によれば）
+      note: 2022年の報道では「福岡の町工場21社」
+  - text: '[[粕屋町|かすやまち]]の部品の会社は、量産に向けて、いくつもの工場の機械の仕組みをそろえました。部品ができるまでの時間は、22パーセント縮まりました。'
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 5, prompt: 'A precision CNC machine shaping a metal part, close-up.'}
+  - text: これこそ量産の仕事です。1個をうまく削る腕より、どの工場のどの機械でも同じものが出てくる段取りのほうが、ずっと難しいのです。
+    visual: {type: video, stock: conveyor belt factory, provider: pexels, pick: 3, frame: grid, prompt: An automated industrial production line with identical parts moving.}
+  - text: そして2026年11月14日、ニュージーランド。
+    transition: flash
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/ISS-40_Hawke%27s_Bay%2C_New_Zealand_-_M%C4%81hia_Peninsula.jpg/1920px-ISS-40_Hawke%27s_Bay%2C_New_Zealand_-_M%C4%81hia_Peninsula.jpg', owner: NASA, basis: Public domain（Wikimedia Commons）, credit: 写真：NASA / Public domain（Wikimedia Commons）}
+      label: ニュージーランド・マヒア半島（国際宇宙ステーションから・NASA）
+  - text: ロケット・ラボ社の小型ロケット「エレクトロン」の、通算100回目の打ち上げで、19号機が宇宙へ向かいました。
+    visual: {type: video, stock: earth at night from space, provider: pexels, pick: 2, prompt: Sunrise over the curved horizon of the Earth seen from orbit.}
+  - text: 大西社長は、[[射場|しゃじょう]]で見届けています。最初にお話しした[[太宰府|だざいふ]]の画像は、この19号機が撮ったものです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Overhead_view_of_Dazaifu_metro_ruin_taken_from_Mt.Iwaya_that_is_281ms_high_located_in_about_3kms_to_the_south.jpg/1920px-Overhead_view_of_Dazaifu_metro_ruin_taken_from_Mt.Iwaya_that_is_281ms_high_located_in_about_3kms_to_the_south.jpg', owner: Heartoftheworld, basis: CC BY-SA 3.0（Wikimedia Commons）, credit: 写真：Heartoftheworld / CC BY-SA 3.0（Wikimedia Commons）}
+      frame: blur
+      label: 福岡県太宰府市の大宰府政庁跡のあたり（ふつうの写真）
+  - text: 打ち上げから16日後の公開でした。2号機のときは、最初の画像まで37日かかっています。では、この町工場の衛星に、弱点はないのでしょうか？
+    visual:
+      type: video
+      stock: satellite in space
+      provider: pexels
+      pick: 2
+      link: {left: 2号機 37日, right: 19号機 16日}
+      prompt: A small satellite above the curved horizon of the Earth, white clouds below, black space.
+- title: 弱点と疑問
+  scenes:
+  - text: 弱点と疑問。ここからは厳しい話です。小さな衛星で本当に大丈夫なのか、と思った方もいるでしょう。
+    transition: flash
+    visual: {type: title, stock: storm clouds timelapse, provider: pexels, pick: 0, prompt: Dramatic dark storm clouds rolling over a landscape.}
+  - text: まず、誤解されやすい点を2つ正しておきます。「もう10分ごとに、地球のどこでも見える」「細かさは世界一」。どちらも違います。
+    visual:
+      type: bullets
+      title: よくある誤解（どちらも違う）
+      items: [もう10分ごとに、地球のどこでも見える, 細かさは世界一]
+  - text: 平均10分から20分おきに見られるのは、36機がそろったときの目標です。
+    visual: {type: video, stock: earth at night from space, provider: pexels, pick: 5, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+  - text: 46センチは、日本の民間のレーダー衛星で最高だと会社は言いますが、海外にはもっと細かい衛星があります。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Panama_Canal%2C_Panama_%282023-11-18-14-58-49_UMBRA-05%29.tiff/1920px-Panama_Canal%2C_Panama_%282023-11-18-14-58-49_UMBRA-05%29.tiff.jpg', owner: 'Umbra Lab, Inc.', basis: CC BY 4.0（Wikimedia Commons）, credit: '写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）'}
+      frame: blur
+      label: 海外のレーダー画像の例（アメリカ・Umbra社、パナマ運河）
+  - text: 1つ目は、お金です。2026年5月期、本業のもうけは8.3億円の赤字でした。
+    visual:
+      type: video
+      stock: calculator
+      provider: pexels
+      pick: 5
+      headline: {text: 本業は8.3億円の赤字, sub: 2026年5月期, style: band}
+      prompt: Close-up of a hand using a calculator on a desk with documents.
+  - text: 最終的に11.5億円の黒字になったのは、国の[[宇宙戦略基金|うちゅうせんりゃくききん]]から17.2億円の補助金を受けたからです。
+    visual:
+      type: compare
+      title: 2026年5月期のもうけ（会社の決算）
+      left:
+        title: 本業（営業利益）
+        items: [8.3億円の赤字]
+      right:
+        title: 最終利益
+        items: [11.5億円の黒字, 補助金 17.2億円などによる]
+      note: 国の宇宙戦略基金からの補助金を「営業外収益」として受け取った
+  - text: 売上の柱は防衛省の事業です。会社自身も、民間の伸びが大きくならないおそれを、リスクに挙げています。
+    visual: {type: video, stock: paper documents office, provider: pexels, pick: 4, prompt: Close-up of a person looking through business documents at a desk.}
+  - text: 2つ目は、失敗と、外国のロケット頼みです。1号機は画像まで届かず、3号機と4号機はロケットごと失い、6号機は高度を保てず早く落ちました。
+    visual:
+      type: video
+      stock: satellite orbit earth
+      provider: pixabay
+      pick: 2
+      panel:
+        title: これまでのつまずき
+        items: [1号機 画像まで届かず, 3・4号機 ロケットごと失う, 6号機 早く落ちる, 5号機 通信機の故障（のちに復旧）]
+        side: right
+      prompt: A satellite with solar panels orbiting above the night side of the Earth.
+  - text: 5号機は通信機が壊れ、16.4億円の損失を出した後に、ようやく復旧しています。
+    visual: {type: video, stock: radio telescope, provider: pexels, pick: 2, prompt: 'A large radio antenna in the middle of a forest, seen through leaves.'}
+  - text: 打ち上げた18機のうち11機は、アメリカのロケット・ラボ社のロケットで、ニュージーランドから運ばれました。会社自身も、「打上げ事業者の数は十分とは言えません」と書いています。
+    visual: {type: quote, text: 打上げ事業者の数は十分とは言えません。, who: QPSホールディングス, role: 会社の資料, note: 打ち上げた18機のうち11機は、ロケット・ラボ社のロケットでニュージーランドから}
+  - text: 3つ目は、画像の読みにくさです。レーダーの画像は白黒の濃淡で、写真のようにひと目ではわかりません。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Bingham_Copper_Mine_%282024-08-28-18-05-35_UMBRA-08%29.tiff/1920px-Bingham_Copper_Mine_%282024-08-28-18-05-35_UMBRA-08%29.tiff.jpg', owner: 'Umbra Lab, Inc.', basis: CC BY 4.0（Wikimedia Commons）, credit: '写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）'}
+      frame: blur
+      label: レーダー画像の例（アメリカ・Umbra社、銅山）
+  - text: 国の研究所の検証では、電波の向きにほぼ正面を向いた斜面なら、25メートル四方ほどの崩れを見分けられました。
+    visual: {type: video, stock: mountain forest aerial, provider: pexels, pick: 8, prompt: Drone footage of a mountain range covered with green trees.}
+  - text: けれど、向きが違う斜面や、木の影響を受ける場所は難しかったといいます。
+    visual: {type: video, stock: mountain forest aerial, provider: pexels, pick: 1, prompt: Bird's-eye view of pine forest slopes and a winding river valley.}
+  - text: 試作の1機が宇宙で動くことと、何十機を毎年同じ品質で作り、打ち上げ続けることは、まったく別の仕事です。では、肝心の値段と時期はどうなのでしょうか？
+    visual: {type: video, stock: cnc machining, provider: pexels, pick: 4, prompt: 'A high-precision CNC machine in operation, close-up.'}
+- title: いつ買えて、いくらなのか
+  scenes:
+  - text: いつ買えて、いくらなのか。いつ買えて、いくらなのか。正直にお話しします。
+    transition: flash
+    visual: {type: title, stock: japanese coins, provider: pexels, pick: 3, prompt: 'Close-up of metal coins on a table, soft light.'}
+  - text: まず、これは皆さんがお店で買うものではありません。お客さんが買うのは、衛星が撮った画像です。画像1枚あたりの値段は、公表されていません。
+    visual: {type: video, stock: map on screen, provider: pexels, pick: 0, prompt: A world map on a smartphone screen held in a hand.}
+  - text: では、衛星1機はいくらか。会社によれば、作るのに約5億円、打ち上げに約10億円から15億円。会社の計画から計算すると、打ち上げまで入れて1機およそ20億円です。
+    visual: {type: number, value: 約20, unit: 億円, label: 衛星1機（打ち上げまで入れて）, sub: 作る 約5億円 ＋ 打ち上げ 約10〜15億円, note: 会社の計画（25〜27号機の投資予定額）から計算}
+  - text: '[[JAXA|ジャクサ]]の大型レーダー衛星「だいち2号」の総開発費は、374億円でした。単純計算で、小さな衛星の約18機分です。'
+    visual:
+      type: compare
+      title: 大型衛星と小さな衛星のお金
+      left:
+        title: だいち2号（JAXA）
+        items: [総開発費 374億円, 7年の運用で目標を達成]
+      right:
+        title: 小さな衛星（QPS研究所）
+        items: [1機 約20億円（計算）, 設計寿命 5年]
+      note: 単純計算で約18機分。ただし374億円は開発費の全体なので、単純には比べられない
+  - text: ただし、374億円は開発にかかったお金の全体なので、1機の値段とはそのまま比べられません。それに、だいち2号は7年の運用で目標を果たし、今も観測を続けています。
+    visual: {type: video, stock: earth at night from space, provider: pexels, pick: 8, prompt: 'The Earth seen from orbit, white clouds over blue ocean, black space.'}
+  - text: 小さな衛星の設計寿命は5年。数を保つには、打ち上げを続けるしかありません。
+    visual: {type: video, stock: satellite orbit earth, provider: pexels, pick: 1, prompt: 'A small satellite orbiting above the Earth at sunrise, thin blue atmosphere, black space.'}
+  - text: 一番大きなお客さんは、国です。防衛省は、約2,800億円の事業を、三菱電機などが作った会社と契約しました。
+    visual:
+      type: video
+      stock: ship ocean aerial
+      provider: pexels
+      pick: 6
+      panel:
+        title: 防衛省の衛星の事業
+        items: ['約2,800億円', 三菱電機などが作った会社と契約, QPS研究所は協力企業]
+        side: left
+      prompt: Aerial view of ships on a calm sea, daylight.
+  - text: '[[QPS研究所|キューピーエスけんきゅうじょ]]はその協力企業です。会社が見込む約5年分の売上は、約700億円。1年あたり約140億円で、2026年5月期の年間売上38億円の3倍を超えます。'
+    visual:
+      type: video
+      stock: japan city night aerial
+      provider: pexels
+      pick: 8
+      bignum: {value: 約700, unit: 億円, label: 会社が見込む約5年分の売上（防衛省の事業）}
+      prompt: Aerial view of a Japanese city at dusk with a lit tower.
+  - text: 時期はどうか。会社の目標は、2028年5月までに24機、2030年に36機です。
+    visual:
+      type: timeline
+      title: 機数の目標（会社）
+      items:
+      - {when: 2018年, text: 報道「2024年にも36機」}
+      - {when: 2026年, text: 18機を打ち上げ}
+      - {when: 2028年5月, text: 24機（目標）}
+      - {when: 2030年, text: 36機（目標）}
+      now: 1
+  - text: 2018年の報道では「2024年にも36機」でしたから、目標は約6年、後ろにずれています。
+    visual: {type: video, stock: clock, provider: pexels, pick: 0, prompt: Close-up of a clock face with moving hands.}
+  - text: 会社の試算では、同じ場所を撮れる間隔は、8機で1時間から3時間おき、24機なら30分から1時間おきです。
+    visual:
+      type: compare
+      title: 同じ場所を撮れる間隔（会社の試算）
+      left:
+        title: 8機
+        items: [1〜3時間おき]
+      right:
+        title: 24機
+        items: [30分〜1時間おき]
+      note: 平均10〜20分おきは36機がそろったときの目標
+  - text: そして会社によれば、今は、撮ってから画像を届けるまで、24時間ほどかかっています。
+    visual: {type: number, value: 約24, unit: 時間, label: 撮ってから画像を届けるまで（今）, note: 会社の資料（2026年）}
+  - text: 私の考えを言います。当分は、国が一番のお客さんであり続けるはずです。それでも、大型の衛星1機分のお金で、十数機の目が作れます。
+    visual: {type: video, stock: lathe machining, provider: pexels, pick: 8, frame: cork, prompt: 'A craftsman''s hands working at a metal lathe, close-up, warm light.'}
+  - text: それを九州の工場が毎年送り出せるなら、日本にとって大きな意味があると私は思います。
+    visual: {type: video, stock: factory at night, provider: pexels, pick: 0, prompt: 'Drone view of an industrial park at dusk, lights coming on.'}
+  - text: 皆さんの町の役場が、衛星の画像を防災に使うか迷っていたとします。私は「まず、ふだんの川や斜面の見回りで使ってみてください」と答えます。
+    visual: {type: video, stock: river japan, provider: pexels, pick: 9, prompt: A calm river flowing through autumn mountains in Japan.}
+  - text: ふだん見慣れていない画像は、いざという時に読めないからです。では、世界の競争はどうなっているのでしょうか？
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Maui_Fires%2C_Kihei%2C_North_%282023-08-10-09-12-57_UMBRA-06_GEC%29.tiff/1920px-Maui_Fires%2C_Kihei%2C_North_%282023-08-10-09-12-57_UMBRA-06_GEC%29.tiff.jpg', owner: 'Umbra Lab, Inc.', basis: CC BY 4.0（Wikimedia Commons）, credit: '写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）'}
+      frame: blur
+      label: 災害のレーダー画像の例（アメリカ・Umbra社、ハワイの山火事）
+- title: では世界は
+  scenes:
+  - text: では世界は、夜と雲の下を見る小さな衛星の競争の中で、日本はどこにいるのでしょうか？
+    transition: flash
+    visual: {type: title, stock: earth at night from space, provider: pixabay, pick: 4, prompt: 'The night side of the Earth seen from orbit, city lights glowing under thin clouds.'}
+  - text: 国内のライバルは、シンスペクティブです。2026年11月27日、同じニュージーランドから14機目を打ち上げました。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Mahia_Peninsula_from_near_Waikokopu.jpg/1920px-Mahia_Peninsula_from_near_Waikokopu.jpg', owner: Felipe Skroski, basis: CC BY 2.0（Wikimedia Commons）, credit: 写真：Felipe Skroski / CC BY 2.0（Wikimedia Commons）}
+      label: ニュージーランド・マヒア半島
+  - text: ヨーロッパの先頭は、フィンランドの[[ICEYE|アイサイ]]です。12月4日までに、お客さんの分も含めて87機を打ち上げました。[[QPS|キューピーエス]]の18機の約5倍です。
+    visual:
+      type: bars
+      title: 打ち上げた小型レーダー衛星の数
+      unit: 機
+      items:
+      - {label: ICEYE, value: 87, display: 87機}
+      - {label: QPS研究所, value: 18, display: 18機}
+      - {label: シンスペクティブ, value: 14, display: 14機}
+      highlight: 1
+      note: 打ち上げた累計（ICEYE は12月4日まで・お客さんの分を含む。動いている数ではない）
+  - text: 6月には、10億ユーロを超える資金調達を発表しました。為替にもよりますが、日本円で1,500億円を超えます。
+    visual: {type: video, stock: helsinki, provider: pexels, pick: 3, label: フィンランド・ヘルシンキ, prompt: 'A sunny harbor and city skyline in Helsinki, Finland.'}
+  - text: ドイツ軍も、防衛大手との[[合弁会社|ごうべんがいしゃ]]と、約17億ユーロの契約を結びました。日本でも[[IHI|アイエイチアイ]]が、[[ICEYE|アイサイ]]製の衛星2基の運用を始めています。
+    visual: {type: video, stock: radio telescope, provider: pexels, pick: 0, prompt: A large dish antenna in a field of purple flowers under a cloudy sky.}
+  - text: アメリカでは、アンブラという会社が、16センチの細かさの画像を公開しました。アメリカが2023年に、民間のレーダー衛星への規制をゆるめた直後のことです。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Melbourne%2C_Australia_%282024-01-19-00-32-34_UMBRA-06%29.tiff/1920px-Melbourne%2C_Australia_%282024-01-19-00-32-34_UMBRA-06%29.tiff.jpg', owner: 'Umbra Lab, Inc.', basis: CC BY 4.0（Wikimedia Commons）, credit: '写真：Umbra Lab, Inc. / CC BY 4.0（Wikimedia Commons）'}
+      frame: blur
+      label: アンブラ社のレーダー画像の例（アメリカ・Umbra社）
+  - text: 偵察衛星を扱う国の役所も、アンブラなど3社と、画像を買う契約を結んでいます。
+    visual:
+      type: photo
+      source: {url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CAPELLA_C06_SP_GEO_HH_20221017032649_20221017032714_-_Thumbnail_image.png/1280px-CAPELLA_C06_SP_GEO_HH_20221017032649_20221017032714_-_Thumbnail_image.png', owner: Capella Space, basis: CC BY 4.0（Wikimedia Commons）, credit: 写真：Capella Space / CC BY 4.0（Wikimedia Commons）}
+      frame: dark
+      label: レーダー画像の例（アメリカ・Capella社）
+  - text: 中国では、報道によれば、北京の会社の「[[女媧星座|じょかせいざ]]」が、2024年12月の時点で12機。将来は114機の計画で、細かさは最大1メートルとしています。
+    visual: {type: video, stock: beijing, provider: pexels, pick: 0, label: 中国・北京, prompt: 'Wide view of historic buildings in Beijing, China, daylight.'}
+  - text: アメリカは2023年、ロシアの企業にウクライナのレーダー画像を渡したとして、中国の衛星会社を制裁しています。
+    visual: {type: video, stock: night sky clouds moon, provider: pexels, pick: 9, prompt: Eerie moonlight through dark clouds at night.}
+  - text: お金の差もあります。内閣府の比較では、宇宙関係の政府予算は、アメリカ8.37兆円、中国は推定3.56兆円、日本は1.04兆円。
+    visual:
+      type: bars
+      title: 宇宙関係の政府予算（内閣府の比較）
+      unit: 兆円
+      items:
+      - {label: アメリカ, value: 8.37, display: 8.37兆円}
+      - {label: 中国（推定）, value: 3.56, display: 3.56兆円}
+      - {label: 日本, value: 1.04, display: 1.04兆円}
+      highlight: 2
+      note: 内閣府（2026年9月版）。年度・為替がずれるので単純には比べられない
+  - text: 単純には比べられませんが、アメリカは日本の約8倍です。この差を、皆さんはどう見ますか。
+    visual:
+      type: video
+      stock: japan city night aerial
+      provider: pexels
+      pick: 0
+      headline: {text: アメリカは日本の約8倍, style: glitch}
+      prompt: Time-lapse of a city at night, lights and traffic.
+  - text: まとめると、数で先を行くヨーロッパ、細かさを競うアメリカ、大きな計画の中国です。
+    visual:
+      type: video
+      stock: earth clouds from space
+      provider: pexels
+      pick: 3
+      panel:
+        title: 小さなレーダー衛星の競争
+        items: [ヨーロッパ 数で先を行く, アメリカ 細かさを競う, 中国 大きな計画]
+        side: left
+      prompt: The Earth seen from orbit, white clouds over blue ocean, black space.
+  - text: '[[QPS|キューピーエス]]は、打ち上げた数でまだ[[ICEYE|アイサイ]]の5分の1ほど。国内のシンスペクティブと合わせても、半分に届きません。'
+    visual: {type: video, stock: satellite dish, provider: pexels, pick: 9, prompt: 'A satellite orbiting the Earth against a starry background, bright sun flare.'}
+  - text: けれど九州の町工場と組んで、作れる数を年最大10機まで広げ、追いかけています。
+    visual: {type: video, stock: clean room, provider: pexels, pick: 2, label: イメージ, prompt: 'A modern high-tech factory floor with rows of machines, bright light.'}
+  - text: 町工場の世界でも、数で勝てない相手には、決めた日に決めた数を必ず納めることで、信用を積むしかありませんでした。
+    visual: {type: video, stock: packing boxes warehouse, provider: pexels, pick: 1, frame: cork, prompt: Boxes neatly arranged on warehouse racks.}
+- title: null
+  scenes:
+  - text: ここで、最初にお約束した3つをまとめます。会社は[[QPS研究所|キューピーエスけんきゅうじょ]]。
+    transition: flash
+    visual:
+      type: video
+      stock: fukuoka
+      provider: pexels
+      pick: 5
+      panel:
+        title: お約束した3つ
+        items: [会社 QPS研究所, 場所 福岡市と北部九州の25社以上, 今 18機を打ち上げ]
+        side: left
+      prompt: A Japanese city at night with a lit tower and highway traffic.
+  - text: 本社は福岡市、組み立ては福岡市の近く。部品は、北部九州を中心とした25社以上の会社が作っています。
+    visual: {type: video, stock: gears, provider: pexels, pick: 0, prompt: Close-up of rotating metal cogwheels.}
+  - text: 打ち上げは18機。10月半ばの時点で11機が動いていて、11月にさらに2機を打ち上げました。
+    visual: {type: video, stock: satellite orbit earth, provider: pexels, pick: 1, prompt: 'A small satellite orbiting above the Earth at sunrise, thin blue atmosphere, black space.'}
+  - text: 試作は腕、量産は技術。画像が撮れなかった1号機から7年。2026年5月までの1年で、6機を作り上げるところまで来ました。
+    visual: {type: video, stock: lathe machining, provider: pexels, pick: 0, prompt: 'A craftsman''s hands working at a metal lathe, close-up, warm light.'}
+  - text: 広い範囲を一度に見渡す仕事では、当分、大型の衛星の時代が続きます。けれど、夜中の災害や、同じ場所を何度も見張る仕事では、小さな衛星の数と安さが効いてきます。
+    visual: {type: video, stock: clouds from above, provider: pexels, pick: 6, prompt: A breathtaking aerial view of a sea of clouds.}
+  - text: 「夜と雲で見えない宇宙の目」は、少しずつ過去のものになっていく。私はそう考えます。
+    visual:
+      type: photo
+      prompt: A small radar satellite with a deployed silver mesh dish antenna flying above a vast sea of clouds at night, moonlit cloud tops, faint orange city lights glowing through gaps in the clouds far below, deep blue and silver tones, calm and hopeful, generic original design, no logos, no text.
+      headline: {text: 少しずつ過去のものに, style: plain}
+      label: イメージ
+  - text: 目標の24機を同じ品質で作り、打ち上げ続けることができれば、その日は近づきます。つまずけば、大きな衛星を助ける、頼もしい脇役で終わるでしょう。
+    visual: {type: video, stock: clean room, provider: pexels, pick: 1, label: イメージ, prompt: 'A worker in a white cleanroom suit in a bright clean room, seen from behind.'}
+  - text: 大西社長の言葉です。「引き続き、九州発の宇宙技術で世界の社会課題に立ち向かい、未来を支える新たなインフラを築いてまいります。」
+    visual: {type: quote, text: 引き続き、九州発の宇宙技術で世界の社会課題に立ち向かい、未来を支える新たなインフラを築いてまいります。, who: 大西俊輔 社長, role: QPS研究所, note: 20号機の最初の画像の発表（2026年11月25日）}
+  - text: 答えが出るのは、36機をめざす2030年ごろ、あと4年ほど先です。
+    visual: {type: video, stock: earth at night from space, provider: pexels, pick: 0, prompt: 'The night side of the Earth seen from orbit, city lights glowing under thin clouds.'}
+- title: null
+  scenes:
+  - text: さて、皆さんにお聞きします。夜も見える宇宙の目は、国が自分で持つべきか、民間から買うべきか。「国」か「民間」か、一言でコメントに書いてください。
+    visual:
+      type: video
+      stock: smartphone typing
+      provider: pexels
+      pick: 0
+      headline: {text: 国か、民間か, style: glitch}
+      prompt: Close-up of hands holding a smartphone, soft light.
+  - text: 次回は、発電する窓です。パナソニックが2029年4月、滋賀県[[長浜市|ながはまし]]で、ペロブスカイト太陽電池の量産を始める計画です。
+    transition: flash
+    visual: {type: video, stock: solar panels building, provider: pexels, pick: 0, label: イメージ, prompt: 'A city skyline seen through a large glass window, daylight.'}
+  - text: 原料のヨウ素は日本が世界2位。強みを生かせるのか。次に取り上げてほしい技術も、コメントで教えてください。
+    visual: {type: video, stock: solar panels building, provider: pexels, pick: 4, prompt: Aerial view of solar panels on a modern building roof.}
+  - text: 町工場の目で見る、日本の新技術でした。また来週お会いしましょう。この話が面白いと思った方は、チャンネル登録をお願いします。
+    visual: {type: video, stock: lathe machining, provider: pexels, pick: 5, prompt: 'A craftsman''s hands working at a metal lathe, close-up, warm light.'}

@@ -19,7 +19,7 @@
 - [x] 事実シート（/yt-research）2026-12-09 パートA・B・C を統合
 - [x] 台本（/yt-script）7,449字・約20分。読者レビュー A12・B11 → 改稿1
 - [x] ファクトチェック（/yt-factcheck）137件・修正15・要確認0
-- [ ] 絵コンテ episode.yaml（/yt-storyboard）
+- [x] 絵コンテ episode.yaml（/yt-storyboard）
 - [x] タイトル・サムネ文字・概要欄（/yt-meta）3案（1位 型A）・消える!?型＋AI一枚絵3案のプロンプト
 - [ ] ビデオコンテ（ep.py animatic）
 - [ ] 音声（ep.py build voice）→ 試聴OK
