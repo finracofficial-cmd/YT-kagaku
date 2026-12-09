@@ -2139,11 +2139,14 @@ def cmd_youtube(args):
     transcript = "\n".join(displayed(s["text"]) for s in ep.scenes)
     (d / "youtube/transcript.txt").write_text(transcript + "\n", encoding="utf-8")
     # 台本（完成動画と同じ文・章の見出しと開始時刻つき。人に渡す・コメントに貼る用）
-    untitled = {0: "冒頭", 1: "自己紹介と約束"}
     parts = [meta["title"], ""]
     starts = chapter_starts(args.slug)
+    n_fixed_seen = 0
     for i, (t, ch) in enumerate(starts):
-        head = ch["title"] or untitled.get(i) or ("おわりに" if i == len(starts) - 1 else "答え")
+        # 見出しのない章：冒頭／自己紹介と約束（EP5 から最初の章の後ろ）／答え／おわりに
+        n_fixed_seen += ch["title"] in ("では世界は",)
+        head = ch["title"] or ("冒頭" if i == 0 else "おわりに" if i == len(starts) - 1
+                               else "答え" if n_fixed_seen else "自己紹介と約束")
         parts += [f"【{fmt_ts(t)} {head}】", *(displayed(s["text"]) for s in ch["scenes"]), ""]
     (d / "youtube/script.txt").write_text("\n".join(parts).rstrip() + "\n", encoding="utf-8")
     warn = []
