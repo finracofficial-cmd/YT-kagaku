@@ -1,26 +1,48 @@
 # /yt-meta が埋める。tools/ep.py youtube が title.txt / description.txt / tags.txt を書き出す。
-title: ""
-title_candidates: []        # 採点つきの候補（A/Bテスト用）
+# タイトルは3パターン（型A・型B・型E）で1案ずつ。オーナーの決まり（channel/style/title-formulas.md）。2026-12-09
+# 採点（各0〜2点：構図・地名/大企業名・数字/固有名詞・絵が浮かぶ・誇張なし）
+#   型A  9点（構図2＝「夜と雲で見えない衛星」はカメラの衛星という誰でも知る王者の弱点・九州2・180キロ/25社以上2・絵2・誇張1＝本編の答えは「夜中の災害や同じ場所を見張る仕事では少しずつ」。「かもしれない」で可能性に留める）
+#   型E  9点（構図1＝見出し型・太宰府/福岡2・深夜/曇り2・絵2・誇張2＝19号機の初画像の会社発表そのもの）
+#   型B  8点（構図1＝作った型・九州2・25社以上/20億円2・絵1・誇張2＝1機約20億円は会社の計画からの計算、と本編で言う）
+# 伸びた2本（EP1・EP2）は型A。王者（カメラの衛星＝夜と雲に弱い）が誰にでもわかるので、型Aを1位にした。
+# 「バネの会社・縫製の会社」はフックの謎の答えなので、タイトル・サムネ・概要欄の頭には書かない。
+# 「世界一」「10分ごと」は使わない（facts.md 冒頭の決まり）。QPS の画像を使っていないので「この画像」とは書かない。
+title: "日本の新技術が「夜と雲で見えない衛星」を過去のものにするかもしれない…九州の町工場25社以上と作る、180キロのレーダー衛星"   # 1位・型A・★★★・9点
+title_candidates:           # A/Bテスト候補
+  - "真夜中・曇り空の太宰府を宇宙から撮った\"夜も見える衛星\"…福岡のQPS研究所、九州の町工場と作る小型レーダー衛星"   # 型E・★★☆・9点
+  - "九州の町工場が「夜も雲の下も見える衛星」を作った…1機約20億円、いつ何機そろって、何に使えるのか"   # 型B・★☆☆・8点
+  # 台本を書いたときの仮タイトル
+  - "小型レーダー衛星は「夜と雲で見えない宇宙の目」を過去のものにするのか…九州の町工場25社以上と作る、夜も雲の下も見える衛星"
 intro_chapter: はじめに      # チャプターを入れる設定（config の publish.chapters）のときの最初の名前
 thumbnail:
-  line1: ""                 # 黄色の行（5〜9字）例: 次はダイヤ半導体
-  line2: ""                 # 水色の行（5〜9字）例: 福島に世界初の工場
-  prompt: ""                # 背景画像のプロンプト（英語）。thumbnail-rules.md の型（日の丸・主役・現地）
+  style: kieru                   # 「〇〇が消える!?」型（予備。第1案は AI 一枚絵：thumbnail_ai）
+  top: "夜と雲の死角が"
+  main: "消える!?"               # 本編の答えは「夜中の災害や同じ場所を見張る仕事では、少しずつ過去のものになるはず」。タイトルも「かもしれない」
+  bottom: "夜も雲の下も見えるレーダー衛星"
+  badge: "九州の町工場25社以上"   # 会社によれば（北部九州を中心に全国25社以上）
+  line1: 夜も見える衛星          # 黄色の行（7字）
+  line2: 九州の町工場から        # 水色の行（8字）
+  prompt: "Vivid cinematic key visual for a Japanese technology news thumbnail, 16:9, bright daylight with a deep blue sky. In the upper center, a huge compact radar satellite in orbit: a small cube-shaped body about the size of a desk with two solar panels, and a large gleaming silver umbrella-like parabolic dish antenna made of thin curved ribs and fine metal mesh, fully deployed (a generic original design with no markings), with a soft cyan glow. A bright cyan radar beam shoots from the dish down through a thick layer of dark storm clouds to a small Japanese town and a modest factory on the ground in the lower right. On the left, a large Japanese national flag (a plain white field with a single red disc) waving. Green hills of Kyushu in the distance. High contrast, saturated colors, sharp focus, the lower 40% of the frame is simpler for text. No text, no letters, no logos, no faces, no people."
+thumbnail_alt:                   # YouTube Studio の「テストと比較」用（背景は同じ・無料）
+  - {name: b, style: kieru, top: "雲の下も夜も", main: "見える衛星", bottom: "傘のように開くアンテナ", badge: "九州の町工場25社以上"}
+  - {name: tsugi, line1: "次は夜も見える衛星", line2: "九州の町工場から"}   # 前の型（「次は〇〇」2行）
+thumbnail_ai:                    # 文字まで入った AI 一枚絵（参考チャンネルの型。ep.py thumbai・有料1案1枚／ChatGPT 用は youtube/thumbnail-prompts.md）
+  - name: a                      # 下に2行（黄→水色）。第1案
+    line1: "夜も雲も見える衛星"
+    line2: "九州の町工場から"     # 北部九州を中心に25社以上（会社によれば）。組立は福岡市近郊
+    scene: "The main subject: a huge compact radar satellite in orbit high in the sky, a small cube-shaped body with two solar panels and a large gleaming silver umbrella-like parabolic dish antenna made of thin curved spring ribs and fine metal mesh, fully deployed (a generic original design with no markings). A bright cyan radar beam shoots from the dish straight down through a thick layer of dark storm clouds, lighting up a small Japanese town at night below the clouds. On the ground at the right, a modest Japanese machine shop with its shutter open, workers small and seen from behind."
+  - name: b                      # 赤い札＋白い箱
+    layout: label
+    line1: "夜でも撮れる"
+    line2: "九州の町工場の衛星"
+    scene: "The main subject: a huge compact radar satellite with a large gleaming silver umbrella-like parabolic mesh dish antenna (a generic original design with no markings), floating above a sea of thick clouds, with the right half of the scene at night under a starry sky and the left half in bright daylight. Glowing cyan radar waves ripple down from the dish through the clouds. Far below, the coastline and green hills of Kyushu with a small factory."
+  - name: c                      # 下に2行。仕組み（傘のように開くアンテナ）を主役に
+    line1: "夜と雲の死角が消える!?"
+    line2: "傘のように開くアンテナ"   # 直径約80cmに畳んで、宇宙でバネの力で約2秒で3.6mに開く（会社によれば）
+    scene: "The main subject: a compact radar satellite in orbit unfolding a huge silver parabolic mesh dish antenna like an umbrella opening, its thin curved spring ribs snapping outward in a radial burst with motion trails and sparkles (a generic original design with no markings). Below it, the blue curve of the Earth with swirling white clouds over the islands of Japan."
 description: |
-  ここに要約段落（日付・地名・組織名・数字。最後は「〜まで、事実だけでまとめました。」）
-
-  ここに職人の段落（「〈経歴〉、〈名前〉です。この動画では、〜をお話しします。〈チャンネル名〉は、〜」）
-
-  {{CHAPTERS}}
-
-  ▼出典
-  ・
-
-  ▼ご注意
-  ・〈名前〉はこのチャンネルの語り手として作った架空の人物です。音声は合成音声です。映像は会社・機関の公式素材と映像素材サイトの素材が中心で、一部はAIで生成したイメージです。
-
-  #技術名 #会社名 #分野 #地名 #チャンネル名
+  （ファクトチェックのあとで書く）
 tags: []
 upload:
-  altered_content: true     # 実在の場所等をAIで写実的に描いた回は true
+  altered_content: true     # 衛星・町の様子をAIで写実的に描いたイメージを含む（実在の場所の再現ではないが、念のため true）
   notes: ""
