@@ -2327,7 +2327,10 @@ def compose_short(slug: str, sp: dict, cues: list, raw: Path, a: float) -> Path:
     (tdir / "caps.ffconcat").write_text("\n".join(lines) + "\n", encoding="utf-8")
     vy = cards.SHORT_VIDEO_Y
     te = max(dur - 0.15, 0)
-    fc = (f"[0:v]fps=30,tpad=stop_mode=clone:stop_duration={SHORTS_TAIL},split[a][b];"
+    # 止め絵は終わりの 0.25 秒前のコマから（区間の終わりが次の章の白いフラッシュにかかると、最後のコマが白く飛ぶため）
+    hold = 0.25 if dur > 1 else 0.0
+    fc = (f"[0:v]fps=30,trim=end={dur - hold:.3f},setpts=PTS-STARTPTS,"
+          f"tpad=stop_mode=clone:stop_duration={SHORTS_TAIL + hold:.3f},split[a][b];"
           f"[a]scale=-2:1920,crop=1080:1920,boxblur=28:2,eq=brightness=-0.22:saturation=0.85[bg];"
           f"[b]scale=1080:608:flags=lanczos[v];[bg][v]overlay=0:{vy}[m1];"
           f"[1:v]format=rgba[band];[m1][band]overlay=0:0[m2];"
