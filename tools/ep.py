@@ -2361,6 +2361,8 @@ def cmd_shorts(args):
     music = re.search(r"▼音楽\n(.+?)(?:\n\n|\Z)", desc_full, re.S)
     md = [f"# ショート（{meta.get('title', slug)}）", "",
           "縦 1080×1920。アップロード後、各ショートの「関連動画」に本編を設定する（本編を公開してから）。", ""]
+    main_mp4 = d / "output" / f"{slug}.mp4"
+    main_len = f"約{round(probe_duration(main_mp4) / 60)}分" if main_mp4.exists() else "本編"   # 本編の実際の長さ（回ごとに違う）
     for sp in spec.get("shorts") or []:
         if args.only and sp["id"] != args.only:
             continue
@@ -2380,7 +2382,7 @@ def cmd_shorts(args):
         credits = short_credits(slug, text)
         desc = re.sub(r"(?<=[^\x00-\x7f]) +(?=[^\x00-\x7f])|(?<=[。、」）]) +", "", (sp.get("description") or "").strip())   # 折り返しの空白を詰める
         body = [desc, "",
-                "▶ 本編（約22分）は、画面下の動画リンク（関連動画）から。",
+                f"▶ 本編（{main_len}）は、画面下の動画リンク（関連動画）から。".replace("（本編）", ""),
                 "", "※語り手は架空の人物で、音声は合成音声です。数字や発言の出典は本編の概要欄にまとめています。"]
         if credits:
             body += ["", "▼映像・写真提供"] + [f"・{c}" for c in credits]
