@@ -2295,6 +2295,9 @@ def short_raw(slug: str, sid: str, a: float, b: float) -> Path:
     return out
 
 
+WEAK_SHORT_OPENINGS = ("では", "さて", "ここで", "まず", "それでは", "次に")   # 章のつなぎ。ショートの1文目に来ると離れやすい
+
+
 def compose_short(slug: str, sp: dict, cues: list, raw: Path, a: float) -> Path:
     """縦 1080×1920：ぼかした本編を背景に、上に3行の帯、中央に本編、下に大きな字幕、最後に「続きは本編で」。"""
     d = ep_dir(slug)
@@ -2371,6 +2374,10 @@ def cmd_shorts(args):
             continue
         n0, n1 = sp["cues"]
         cues = [byn[n] for n in range(n0, n1 + 1)]
+        first = cues[0][3].strip()
+        if first.startswith(WEAK_SHORT_OPENINGS) or first.endswith(("？", "?")):
+            # EP3 の world（出だし「では世界は…日本はどこにいるのでしょうか？」）は 51.6% がスワイプで離れた
+            print(f"※ショート {sp['id']} の出だし「{first}」が弱い：最初の1文は数字か主張（つなぎの言葉・問いかけで始めない）")
         a = max(cues[0][1] - 0.05, 0.0)
         b = cues[-1][2] + 0.3
         span = f"{int(a // 60)}:{a % 60:04.1f}〜{int(b // 60)}:{b % 60:04.1f}"
