@@ -20,7 +20,7 @@
 - [x] 台本（/yt-script）7,449字・約20分。読者レビュー A12・B11 → 改稿1
 - [x] ファクトチェック（/yt-factcheck）137件・修正15・要確認0
 - [ ] 絵コンテ episode.yaml（/yt-storyboard）
-- [ ] タイトル・サムネ文字・概要欄（/yt-meta）
+- [x] タイトル・サムネ文字・概要欄（/yt-meta）3案（1位 型A）・消える!?型＋AI一枚絵3案のプロンプト
 - [ ] ビデオコンテ（ep.py animatic）
 - [ ] 音声（ep.py build voice）→ 試聴OK
 - [ ] 画像（ep.py build images）→ コンタクトシートOK
