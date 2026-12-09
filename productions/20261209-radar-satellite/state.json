@@ -1,116 +1,29 @@
 {
   "outputs": {
-    "img-156fb354.image": "openai",
-    "img-05566ffc.image": "openai",
-    "img-7fd377ea.image": "openai",
-    "img-0c1cc825.image": "openai",
-    "img-79c8c6a8.image": "openai",
-    "img-6bd42452.image": "openai"
+    "vo-f42086a6.audio": "elevenlabs",
+    "vo-6fc1c02b.audio": "elevenlabs",
+    "vo-f14cd369.audio": "elevenlabs",
+    "vo-306d49b6.audio": "elevenlabs",
+    "vo-58b0797b.audio": "elevenlabs",
+    "vo-de0b6521.audio": "elevenlabs",
+    "vo-76f308ea.audio": "elevenlabs",
+    "vo-12bd5fc6.audio": "elevenlabs",
+    "vo-089f3df5.audio": "elevenlabs",
+    "vo-ae946374.audio": "elevenlabs",
+    "vo-03f35ec8.audio": "elevenlabs"
   },
   "builds": [],
-  "durations": {},
-  "usage": [
-    {
-      "what": "img-156fb354",
-      "model": "gpt-image-2",
-      "usage": {
-        "input_tokens": 165,
-        "input_tokens_details": {
-          "image_tokens": 0,
-          "text_tokens": 165
-        },
-        "output_tokens": 1372,
-        "output_tokens_details": {
-          "image_tokens": 1372,
-          "text_tokens": 0
-        },
-        "total_tokens": 1537
-      }
-    },
-    {
-      "what": "img-05566ffc",
-      "model": "gpt-image-2",
-      "usage": {
-        "input_tokens": 168,
-        "input_tokens_details": {
-          "image_tokens": 0,
-          "text_tokens": 168
-        },
-        "output_tokens": 1372,
-        "output_tokens_details": {
-          "image_tokens": 1372,
-          "text_tokens": 0
-        },
-        "total_tokens": 1540
-      }
-    },
-    {
-      "what": "img-7fd377ea",
-      "model": "gpt-image-2",
-      "usage": {
-        "input_tokens": 158,
-        "input_tokens_details": {
-          "image_tokens": 0,
-          "text_tokens": 158
-        },
-        "output_tokens": 1372,
-        "output_tokens_details": {
-          "image_tokens": 1372,
-          "text_tokens": 0
-        },
-        "total_tokens": 1530
-      }
-    },
-    {
-      "what": "img-0c1cc825",
-      "model": "gpt-image-2",
-      "usage": {
-        "input_tokens": 149,
-        "input_tokens_details": {
-          "image_tokens": 0,
-          "text_tokens": 149
-        },
-        "output_tokens": 1372,
-        "output_tokens_details": {
-          "image_tokens": 1372,
-          "text_tokens": 0
-        },
-        "total_tokens": 1521
-      }
-    },
-    {
-      "what": "img-79c8c6a8",
-      "model": "gpt-image-2",
-      "usage": {
-        "input_tokens": 147,
-        "input_tokens_details": {
-          "image_tokens": 0,
-          "text_tokens": 147
-        },
-        "output_tokens": 1372,
-        "output_tokens_details": {
-          "image_tokens": 1372,
-          "text_tokens": 0
-        },
-        "total_tokens": 1519
-      }
-    },
-    {
-      "what": "img-6bd42452",
-      "model": "gpt-image-2",
-      "usage": {
-        "input_tokens": 151,
-        "input_tokens_details": {
-          "image_tokens": 0,
-          "text_tokens": 151
-        },
-        "output_tokens": 1372,
-        "output_tokens_details": {
-          "image_tokens": 1372,
-          "text_tokens": 0
-        },
-        "total_tokens": 1523
-      }
-    }
-  ]
+  "durations": {
+    "vo-f42086a6": 47.229388,
+    "vo-6fc1c02b": 58.827755,
+    "vo-f14cd369": 160.757551,
+    "vo-306d49b6": 108.512653,
+    "vo-58b0797b": 132.519184,
+    "vo-de0b6521": 116.924082,
+    "vo-76f308ea": 148.27102,
+    "vo-12bd5fc6": 168.045714,
+    "vo-089f3df5": 38.269388,
+    "vo-ae946374": 76.747755,
+    "vo-03f35ec8": 132.597551
+  }
 }
