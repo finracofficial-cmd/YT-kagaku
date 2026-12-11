@@ -26,20 +26,22 @@ thumbnail:
 thumbnail_alt:                   # YouTube Studio の「テストと比較」用（背景は同じ・無料）
   - {name: b, style: kieru, top: "断水の避難所に", main: "水を回す箱", bottom: "100Lで約100人がシャワー", badge: "熊本に234台"}
   - {name: tsugi, line1: "次は水を回す箱", line2: "熊本に234台"}   # 前の型（「次は〇〇」2行）
-thumbnail_ai:                    # 文字まで入った AI 一枚絵（参考チャンネルの型。ep.py thumbai・有料1案1枚／ChatGPT 用は youtube/thumbnail-prompts.md）
-  - name: a                      # 下に2行（黄→水色）
-    line1: "水道管が消える!?"
-    line2: "100Lで約100人シャワー"   # 会社の発表（本編で「会社によれば」）
-    scene: "The main subject: a huge, compact, waist-high white and light-blue water recycling machine, a plain box-shaped unit with a few hoses (a generic original design with no markings), with a glowing loop of crystal-clear water arcing out of its top and flowing back into it, sparkling water droplets in the air. Beside it, a light-blue shower tent at a disaster evacuation shelter in a small Japanese town surrounded by green mountains."
-  - name: b                      # 赤い札＋白い箱
-    layout: label
-    line1: "断水"
-    line2: "水道いらずのシャワー"    # 水道につながない（本編の冒頭）。飲み水ではない
-    scene: "The main subject: a light-blue shower tent at a disaster evacuation shelter, with warm water pouring from a shower head inside, connected by hoses to a huge, compact, waist-high white and light-blue water recycling machine (a generic original design with no markings) that glows softly. A Japanese school gymnasium used as a shelter and green mountains in the background, on the right side of the frame."
-  - name: c
-    line1: "熊本に234台"            # WOTA BOX 156台＋WOSH 78台（会社の最終報告）
-    line2: "水を約98%再生する箱"    # 会社の発表
-    scene: "The main subject: a row of several compact, waist-high white and light-blue water recycling machines (a generic original design with no markings) lined up in front of an evacuation shelter, connected by hoses, each with a glowing loop of crystal-clear water above it, sparkling droplets in the air. Green mountains of Kumamoto in the background."
+thumbnail_ai:                    # 「〇〇が消える!?」型の AI 一枚絵（EP1・EP2 で伸びた型。ChatGPT 用は youtube/thumbnail-prompts.md、手順は channel/style/chatgpt-thumbnail.md）
+  - name: a                      # 合成版 thumbnail.png と同じ言葉
+    layout: kieru
+    top: "水道管が"
+    main: "消える!?"               # 本編では「〜かもしれない」。CHECKLIST の誇張確認の対象
+    bottom: "100Lで約100人がシャワー"   # 会社の発表（本編で「会社によれば」）
+    badge: "熊本に234台"
+    scene: "The main subject: a huge, compact, waist-high white and light-blue water recycling machine, a plain box-shaped unit with a few hoses (a generic original design with no markings), with a glowing loop of crystal-clear water arcing out of its top and flowing back into it, sparkling water droplets in the air. Beside it, a light-blue shower tent at a disaster evacuation shelter in a small Japanese town with green mountains."
+    vanish: "In the lower left background, a section of old rusty underground water pipes is cracking apart and dissolving into glittering dust."
+  - name: b                      # 数字版
+    layout: kieru
+    top: "水道につながずに"
+    main: "98%再生!?"              # 排水の約98%をその場で再生（会社によれば、A-F31）
+    bottom: "100Lで約100人がシャワー"
+    badge: "熊本に234台"
+    scene: "The main subject: a huge, compact, waist-high white and light-blue water recycling machine (a generic original design with no markings) in front of a Japanese school gymnasium used as an evacuation shelter, with a light-blue shower tent beside it. Grey used water flows into the machine through a clear hose and comes back out as sparkling crystal-clear water, forming a big glowing circular loop around the machine."
 description: |
   2026年7月30日、令和8年熊本地震で断水した熊本県宇城市の避難所に、水道につながないシャワーが立ちました。東京のWOTA株式会社の「WOTA BOX」は、会社によれば、使った水の約98%をその場で再生し、100リットルの水で約100人がシャワーを浴びられます。会社のまとめでは、101日間で熊本の91か所に、手洗い台と合わせてのべ234台が置かれました。一方、日本の水道管は約75万キロあり、今のペースで全部を新しくするには単純計算で約164年かかります。箱の中の水処理の仕組み、熊本の倉庫に届いた「能登から恩返し」の箱、飲み水ではないことや電気・手入れの弱点、税抜き498万円の参考価格と家庭用の実証、アメリカ・中国・シンガポール・カリブの島国まで、事実だけでまとめました。
 

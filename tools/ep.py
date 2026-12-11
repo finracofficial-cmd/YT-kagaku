@@ -1939,7 +1939,33 @@ THUMB_AI_TEXT = {
         "both boxes with a thin black border and a drop shadow. "
     ),
 }
+# 「〇〇が消える!?」型（EP1・EP2 で伸びた型）を一枚絵で：左に文字、右に主役。文字の配置は合成版（cards.thumbnail_kieru_html）と同じ
+THUMB_AI_BASE_KIERU = (
+    "A YouTube thumbnail for a Japanese technology news channel, landscape. "
+    "Photorealistic, hyper-detailed commercial key visual with vivid saturated colors, bright daylight, "
+    "a deep blue sky with a few white clouds, high contrast and sharp focus. "
+    "{scene} "
+    "{vanish}"
+    "Composition: the main subject is huge, sharp and glowing with cyan-blue light accents, filling the right 55% of the frame. "
+    "A large Japanese national flag (a plain white field with a single red disc, nothing else on it) waves behind the main subject, "
+    "in the middle right. "
+    "{fuji}"
+    "The left 45% of the frame is simpler and slightly darker (a soft dark gradient from the left edge) so the text stands out. "
+)
+THUMB_AI_TEXT_KIERU = (
+    "Exactly four text elements, all in an ultra-bold heavy Japanese gothic typeface like a TV variety-show caption, with drop shadows: "
+    "(1) upper left: 「{top}」 in pure white with a thick black outline, about 12% of the frame height. "
+    "(2) directly below it on the left, the largest element of the whole image: 「{main}」, about 28% of the frame height "
+    "and up to 60% of the frame width, bright yellow-to-orange vertical gradient fill, a thick red outline and a thicker black outer outline, "
+    "tilted slightly up to the right. "
+    "(3) near the bottom: a full-width dark navy semi-transparent band, with 「{bottom}」 centered in it in a bright cyan-to-white "
+    "gradient fill with a black outline, spanning most of the width. "
+    "(4) upper right corner: a small red rectangular badge with a thick white border, tilted slightly counterclockwise, "
+    "with 「{badge}」 in white. "
+)
 THUMB_AI_RULES = (
+    "The picture will be cropped to 16:9 by cutting about 8% off the top and 8% off the bottom: keep every letter and the badge "
+    "at least 11% of the image height away from the top and bottom edges. "
     "Render every Japanese character exactly as given, with no missing, extra or altered characters, no translation and no romaji. "
     "No other text anywhere in the image. No logos, brand names, emblems, signage, license plates or watermarks. "
     "No recognizable real person; any worker is small, seen from behind, face not visible."
@@ -1947,12 +1973,23 @@ THUMB_AI_RULES = (
 
 
 def thumb_ai_items(meta: dict) -> list[dict]:
-    return [t for t in (meta.get("thumbnail_ai") or []) if t.get("line1") and t.get("scene")]
+    return [t for t in (meta.get("thumbnail_ai") or []) if (t.get("line1") or t.get("main")) and t.get("scene")]
+
+
+def thumb_ai_label(t: dict) -> str:
+    if t.get("layout") == "kieru":
+        return f"{t.get('top', '')}／{t['main']}／{t.get('bottom', '')}＋札「{t.get('badge', '')}」"
+    return f"{t['line1']} ／ {t.get('line2', '')}"
 
 
 def thumb_ai_prompt(t: dict) -> str:
-    text = THUMB_AI_TEXT[t.get("layout", "bottom2")].format(line1=t["line1"], line2=t.get("line2", ""))
     fuji = "Snow-capped Mount Fuji rises in the far distance. " if t.get("fuji") else ""
+    if t.get("layout") == "kieru":
+        vanish = (t.get("vanish") or "").strip()
+        base = THUMB_AI_BASE_KIERU.format(scene=t["scene"].strip(), vanish=f"{vanish} " if vanish else "", fuji=fuji)
+        text = THUMB_AI_TEXT_KIERU.format(top=t.get("top", ""), main=t["main"], bottom=t.get("bottom", ""), badge=t.get("badge", ""))
+        return prompt_text(base + text + THUMB_AI_RULES)
+    text = THUMB_AI_TEXT[t.get("layout", "bottom2")].format(line1=t["line1"], line2=t.get("line2", ""))
     return prompt_text(THUMB_AI_BASE.format(scene=t["scene"].strip(), fuji=fuji) + text + THUMB_AI_RULES)
 
 
@@ -1960,11 +1997,12 @@ def write_thumb_ai_prompts(slug: str, items: list[dict]) -> Path:
     """ChatGPT（画像生成）にそのまま貼れる形でも残す。オーナーが ChatGPT で作るときは API の料金がかからない。"""
     d = ep_dir(slug)
     lines = ["# AI サムネのプロンプト（ChatGPT にそのまま貼る）", "",
-             "ChatGPT で「画像を作成」を選び、下の枠の中を1つずつ貼る。横長（16:9）で出なければ「16:9 の横長で」と付け足す。",
-             "出来た画像は、文字が1字ずつ正しいか（とくに数字と送りがな）を確かめてから使う。",
+             "手順・チェック・直し方は `channel/style/chatgpt-thumbnail.md`（ChatGPT 用の指示書）。",
+             "ChatGPT で「画像を作成」を選び、下の枠の中を1つずつ貼る。横長で出す。出来たら上下を切って 1280×720 にする。",
+             "出来た画像は、文字が1字ずつ正しいか（とくに数字・送りがな・「!?」）を確かめてから使う。",
              f"API で作るとき: `python3 tools/ep.py thumbai {slug}`（有料・承認後に --yes）→ youtube/thumbnail-ai-<name>.jpg", ""]
     for t in items:
-        lines += [f"## {t.get('name', '?')}：{t['line1']} ／ {t.get('line2', '')}", "", "```", thumb_ai_prompt(t), "```", ""]
+        lines += [f"## {t.get('name', '?')}：{thumb_ai_label(t)}", "", "```", thumb_ai_prompt(t), "```", ""]
     p = d / "youtube" / "thumbnail-prompts.md"
     p.write_text("\n".join(lines), encoding="utf-8")
     return p

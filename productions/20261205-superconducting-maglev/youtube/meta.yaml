@@ -26,18 +26,24 @@ thumbnail:
 thumbnail_alt:
   - {name: b, style: kieru, top: "JR東海のリニア", main: "時速500キロ", bottom: "技術は完成…開業はいつ？", badge: "山梨で試乗"}
   - {name: tsugi, line1: "次は超電導リニア", line2: "山梨で時速500キロ"}   # 前の型
-thumbnail_ai:                    # 文字まで入った AI 一枚絵（参考チャンネルの型。ep.py thumbai・有料1案1枚／ChatGPT 用は youtube/thumbnail-prompts.md）
-  - name: a
-    line1: "名古屋まで40分"         # 品川〜名古屋 計画40分（M-F10。目標・計画）
-    line2: "時速500キロのリニア"
-    fuji: true                     # 山梨実験線（富士山の見える県）
-    scene: "The main subject: a huge, sleek white high-speed maglev train with a very long pointed aerodynamic nose and a thin dark blue stripe (a generic original design with no markings or logos), floating slightly above a U-shaped concrete guideway on a tall viaduct, a glowing cyan gap of light underneath it, motion streaks behind it. Green forested mountains of Yamanashi below."
-  - name: b                      # 赤い札＋白い箱
-    layout: label
-    line1: "開業日は未定"           # 11月18日、社長は時期を示すのを年明け以降に延ばした
-    line2: "10センチ浮く新幹線"     # 浮上の高さ約10センチ（本編の冒頭）
+thumbnail_ai:                    # 「〇〇が消える!?」型の AI 一枚絵（EP1・EP2 で伸びた型。ChatGPT 用は youtube/thumbnail-prompts.md、手順は channel/style/chatgpt-thumbnail.md）
+  - name: a                      # 合成版 thumbnail.png と同じ言葉（EP3 の差し替え用）
+    layout: kieru
+    top: "新幹線で1時間半が"
+    main: "40分に!?"              # 品川〜名古屋 計画40分（M-F10。計画）
+    bottom: "10センチ浮いて時速500キロ"
+    badge: "開業日は未定"          # 11月18日、社長は時期を示すのを年明け以降に延ばした
     fuji: true
-    scene: "The main subject: a huge, sleek white maglev train with a very long pointed nose (a generic original design with no markings or logos) emerging from a mountain tunnel portal onto a U-shaped concrete guideway, floating slightly with a glowing cyan gap of light underneath. Green forested mountains around it."
+    scene: "The main subject: a huge, sleek white high-speed maglev train with a very long pointed aerodynamic nose and a thin dark blue stripe (a generic original design with no markings or logos), floating slightly above a U-shaped concrete guideway on a tall viaduct, a glowing cyan gap of light underneath it, strong motion streaks behind it. Green forested mountains of Yamanashi below."
+  - name: b                      # 「消える!?」版
+    layout: kieru
+    top: "車輪の速さの限界が"      # 車輪とレールの摩擦で進む方式は雨の日の高速で時速300km台が限界（A-F68）
+    main: "消える!?"
+    bottom: "10センチ浮いて時速500キロ"
+    badge: "開業日は未定"
+    fuji: true
+    scene: "The main subject: a huge, sleek white high-speed maglev train with a very long pointed aerodynamic nose (a generic original design with no markings or logos), floating above a U-shaped concrete guideway with a clearly visible glowing cyan gap of light between the train and the guideway, motion streaks behind it. Green forested mountains of Yamanashi below."
+    vanish: "In the lower left background, a translucent ghost image of an ordinary steel train wheel on a steel rail is dissolving into glittering particles of light."
 description: |
   2026年9月、山梨リニア実験線で、JR東海の超電導リニアの新しい試験車が、試乗した記者たちを乗せて時速500キロで走りました。会社の幹部は「営業運転に関わる技術は完成済み」と説明し、3月には国の評価委員会が技術開発の終了を了承しています。それでも、品川・名古屋間の開業の時期は決まっていません。11月18日、社長は開業時期を示すのを年明け以降に延ばし、総工事費の見通しは11兆円です。そして南アルプストンネルは、山梨側から県境の61メートル手前で、今年4月から掘るのを止めています。10センチ浮いて走る仕組み、液体ヘリウムのいらない高温超電導磁石、静岡の大井川の水、工事費・電気・電磁波の疑問、運賃と一般の人が乗れる方法、中国・ドイツ・アメリカの動きまで、事実だけでまとめました。
 

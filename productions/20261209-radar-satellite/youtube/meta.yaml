@@ -27,20 +27,22 @@ thumbnail:
 thumbnail_alt:                   # YouTube Studio の「テストと比較」用（背景は同じ・無料）
   - {name: b, style: kieru, top: "雲の下も夜も", main: "見える衛星", bottom: "傘のように開くアンテナ", badge: "九州の町工場25社以上"}
   - {name: tsugi, line1: "次は夜も見える衛星", line2: "九州の町工場から"}   # 前の型（「次は〇〇」2行）
-thumbnail_ai:                    # 文字まで入った AI 一枚絵（参考チャンネルの型。ep.py thumbai・有料1案1枚／ChatGPT 用は youtube/thumbnail-prompts.md）
-  - name: a                      # 下に2行（黄→水色）。第1案
-    line1: "夜も雲も見える衛星"
-    line2: "九州の町工場から"     # 北部九州を中心に25社以上（会社によれば）。組立は福岡市近郊
-    scene: "The main subject: a huge compact radar satellite in orbit high in the sky, a small cube-shaped body with two solar panels and a large gleaming silver umbrella-like parabolic dish antenna made of thin curved spring ribs and fine metal mesh, fully deployed (a generic original design with no markings). A bright cyan radar beam shoots from the dish straight down through a thick layer of dark storm clouds, revealing a small Japanese town hidden in the deep shadow beneath the clouds. On the ground at the right, a modest Japanese machine shop with its shutter open, workers small and seen from behind."
-  - name: b                      # 赤い札＋白い箱
-    layout: label
-    line1: "夜でも撮れる"
-    line2: "九州の町工場の衛星"
-    scene: "The main subject: a huge compact radar satellite with a large gleaming silver umbrella-like parabolic mesh dish antenna (a generic original design with no markings), floating above a sea of thick clouds; the sky behind it is split diagonally, bright sunny blue on the left and a deep starry night on the right. Glowing cyan radar waves ripple down from the dish through the clouds. Far below, the coastline and green hills of Kyushu with a small factory."
-  - name: c                      # 下に2行。仕組み（傘のように開くアンテナ）を主役に
-    line1: "夜と雲の死角が消える!?"
-    line2: "傘のように開くアンテナ"   # 直径約80cmに畳んで、宇宙でバネの力で約2秒で3.6mに開く（会社によれば）
-    scene: "The main subject: a compact radar satellite in orbit unfolding a huge silver parabolic mesh dish antenna like an umbrella opening, its thin curved spring ribs snapping outward in a radial burst with motion trails and sparkles (a generic original design with no markings). Below it, the blue curve of the Earth with swirling white clouds over the islands of Japan."
+thumbnail_ai:                    # 「〇〇が消える!?」型の AI 一枚絵（EP1・EP2 で伸びた型。ChatGPT 用は youtube/thumbnail-prompts.md、手順は channel/style/chatgpt-thumbnail.md）
+  - name: a                      # 合成版 thumbnail.png と同じ言葉
+    layout: kieru
+    top: "夜と雲の死角が"
+    main: "消える!?"
+    bottom: "夜も雲の下も見えるレーダー衛星"
+    badge: "九州の町工場25社以上"   # 北部九州を中心に25社以上（会社によれば）
+    scene: "The main subject: a huge compact radar satellite in orbit high in the sky, a small cube-shaped body with two solar panels and a large gleaming silver umbrella-like parabolic dish antenna made of thin curved spring ribs and fine metal mesh, fully deployed (a generic original design with no markings). A bright cyan radar beam shoots from the dish down through a thick layer of dark storm clouds to a small Japanese town with a modest machine shop far below."
+    vanish: "Where the cyan beam passes, the dark storm clouds are torn open and dissolve into glittering particles of light, revealing the town clearly."
+  - name: b                      # 数字版（重さ）
+    layout: kieru
+    top: "1トン級の衛星が"        # 従来の大型は1トン以上（A-F27, A-F39）
+    main: "5分の1に!?"             # 180kg台＝5分の1以下（M-F02）
+    bottom: "重さ180キロ台のレーダー衛星"
+    badge: "九州の町工場25社以上"
+    scene: "The main subject: a huge compact radar satellite (a small cube-shaped body with two solar panels and a large gleaming silver umbrella-like parabolic mesh dish antenna, a generic original design with no markings) in orbit, in front of a much larger, bulky old-style radar satellite with long flat panel antennas that appears only as a pale translucent silhouette behind it. Below, a sea of white clouds and the green coastline of Kyushu."
 description: |
   2026年11月27日の深夜、曇り空の福岡県太宰府市が、宇宙から写されました。カメラではなく、衛星が自分で当てた電波のはね返りで描いた画像です。撮ったのは、福岡市のQPS研究所の小型レーダー衛星「QPS-SAR」19号機。直径3.6メートルのアンテナを約80センチに畳んで打ち上げ、宇宙でバネの力で開きます。会社によれば、北部九州を中心に25社以上の協力企業と作り、これまでに18機を打ち上げました。60代の3人がマンションの一室で始めた会社の歩み、能登と熊本の地震での夜の観測、アンテナの骨と網を作る九州の町工場、本業の赤字と国の補助金、約2,800億円の防衛省の事業、打ち上げまで入れて1機およそ20億円という値段、そしてフィンランドのICEYE・アメリカ・中国との差まで、事実だけでまとめました。
 

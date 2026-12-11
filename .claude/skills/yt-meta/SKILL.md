@@ -25,7 +25,7 @@ argument-hint: "<slug>"
    5観点の採点（各0〜2点）は meta.yaml のコメントに残す。事実の範囲を超える誇張は不可（facts.md と照合。
    「誰も不可能だと思った」「新発明」の言い換えは title-formulas.md）。
 2. **サムネ**（thumbnail-rules.md）：
-   - `thumbnail_ai`：**AI 一枚絵を2〜3案**（name・line1・line2・scene、必要なら layout: label・fuji: true）。第1案。
+   - `thumbnail_ai`：**AI 一枚絵を2案、`layout: kieru`**（name・top・main・bottom・badge・scene、任意で vanish・fuji: true）。a は合成版の `thumbnail` と同じ言葉、b は言い換えか数字版。書き方は `channel/style/thumbnail-rules.md`、オーナーが ChatGPT で作る手順は `channel/style/chatgpt-thumbnail.md`。
    - `thumbnail`：`style: kieru`（top・main・bottom・badge）と `prompt`（背景画像・英語）。文字を合成する予備の型。
    - `thumbnail_alt`：kieru の別案1つ。数字・言い切りは facts.md と照合し、根拠をコメントで書く。
 3. **概要欄** `description`：description-template.md の順番どおり（要約段落 → 職人の段落 → `{{CHAPTERS}}` →
